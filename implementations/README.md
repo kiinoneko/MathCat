@@ -11,3 +11,7 @@ python -m implementations.service < interfaces/examples/dijkstra.request.json
 ```
 
 成功は終了コード0、入力不正・未対応・検証欠損はJSONエラーを出して終了コード2。関数呼出しでは不正入力にValueError。数学的検証記録とデータ由来の申告は別物である。
+
+## 第002号
+
+[追加手法](../interfaces/extended.md)は各手法と同名のモジュール・関数で提供。例えば `from implementations.linear import linear` の後に `linear(op="det", a=[[1,2],[3,4]])` を呼ぶと `{"determinant": "-2"}` を得る。引数の不足・型不正ではTypeErrorまたはValueError。CLI経由なら検証記録も確認する。記号式の表記は[依存版](dependencies.md)に依存し、文字列を実行しない。

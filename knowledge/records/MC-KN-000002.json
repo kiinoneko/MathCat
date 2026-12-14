@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-KN-000002",
+  "kind": "definition",
+  "name": "有限次元ベクトル・行列演算と固有空間",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra"
+    ],
+    "msc2020": [
+      "15"
+    ],
+    "granularity": "root"
+  },
+  "definition": "成分和差、標準内積と2ノルム、行列積、行列式、固有対と正則系の解。固有ベクトルは固有空間の非零元。",
+  "formulas": [
+    "(x\\pm y)_i=x_i\\pm y_i,\\quad x^Ty=\\sum_i x_iy_i,\\quad\\",
+    "x\\",
+    "_2=\\sqrt{x^Tx}",
+    "(A+B)_{ij}=A_{ij}+B_{ij},\\quad(AB)_{ij}=\\sum_k A_{ik}B_{kj}",
+    "\\det A=\\sum_{\\sigma\\in S_n}\\mathrm{sgn}(\\sigma)\\prod_i A_{i\\sigma(i)}",
+    "Av=\\lambda v,\\ v\\ne0,\\quad Ax=b\\Rightarrow x=A^{-1}b\\ (\\det A\\ne0)"
+  ],
+  "conditions": [
+    "和差・内積は同形、積は内側次元一致。",
+    "行列式・固有対は正方、求解は正則かつ右辺の次元一致。"
+  ],
+  "assumptions": [
+    "有限の実数入力。単位と尺度の整合は利用者が確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000002.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "有限次元実行列、固有空間は複素数上。"
+  ],
+  "limitations": [
+    "固有対の実装は1次と2次。特異系の解分類は行わない。"
+  ],
+  "counterexamples": [
+    "零行列で右辺非零なら解なし。",
+    "上三角行列 [[1,1],[0,1]] の固有値1は重根だが独立な固有ベクトルは最大1本。"
+  ],
+  "examples": [
+    {
+      "description": "消去",
+      "input": {
+        "op": "solve",
+        "a": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "b": [
+          5,
+          4
+        ]
+      },
+      "expected": {
+        "solution": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/linear.py",
+    "symbol": "linear",
+    "method": "SymPyの厳密行列、LU求解、根号・複素数を含む表示文字列。"
+  },
+  "related": [
+    "MC-KN-000001"
+  ],
+  "applications": [
+    "座標変換、振動解析、概念地形の局所主軸。"
+  ],
+  "sources": [
+    "MC-SRC-000005"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000002.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第002号で範囲を限定し登録。"
+    }
+  ]
+}

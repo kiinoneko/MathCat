@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-KN-000004",
+  "kind": "definition",
+  "name": "多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis"
+    ],
+    "msc2020": [
+      "26"
+    ],
+    "granularity": "root"
+  },
+  "definition": "偏微分は一座標だけ動かした差商の極限。勾配はその列、ヘッセ行列は二階偏微分の表。局所展開の最低次項から極値を調べる。",
+  "formulas": [
+    "\\partial_i f(a)=\\lim_{t\\to0}\\frac{f(a+te_i)-f(a)}t",
+    "\\nabla f=(\\partial_i f)_i,\\quad H=(\\partial_i\\partial_j f)_{ij}",
+    "T_m(h)=\\sum_{",
+    "\\beta",
+    "\\le m}\\frac{\\partial^\\beta f(a)}{\\beta!}h^\\beta",
+    "\\nabla f(a)=0,\\ H(a)\\succ0\\implies a\\text{ is a strict local minimum}"
+  ],
+  "conditions": [
+    "実多項式、全空間の内点、制約なし。",
+    "多重指数は非負整数、階乗は成分階乗の積。"
+  ],
+  "assumptions": [
+    "有限の実数入力。単位と尺度の整合は利用者が確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000004.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "有限多項式の局所解析。"
+  ],
+  "limitations": [
+    "実装は5変数・総次数12まで。",
+    "退化時は判定保留の場合あり。打切りを超える項は返さない。"
+  ],
+  "counterexamples": [
+    "原点で x⁴ と −x⁴ と x³ は同じ零勾配・零ヘッセ行列だが極小、極大、非極値。"
+  ],
+  "examples": [
+    {
+      "description": "一変数",
+      "input": {
+        "terms": [
+          [
+            1,
+            2
+          ]
+        ],
+        "point": [
+          0
+        ],
+        "order": 2
+      },
+      "expected": {
+        "value": "0",
+        "partials": [
+          "2*x0"
+        ],
+        "gradient": [
+          "0"
+        ],
+        "hessian": [
+          [
+            "2"
+          ]
+        ],
+        "taylor": [
+          [
+            "1",
+            2
+          ]
+        ],
+        "classification": "minimum"
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/calculus.py",
+    "symbol": "calculus",
+    "method": "SymPyで項別微分と平行移動後の総次数選択。"
+  },
+  "related": [
+    "MC-MOD-000001"
+  ],
+  "applications": [
+    "近似、局所感度、概念地形の曲率。"
+  ],
+  "sources": [
+    "MC-SRC-000007"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000004.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第002号で範囲を限定し登録。"
+    }
+  ]
+}

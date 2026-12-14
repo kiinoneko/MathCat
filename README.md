@@ -6,6 +6,8 @@
 
 **設立指令 第001号：基盤整備完了（v0.1.0、2026-12-14）。** 数学全般を段階的に収容できる分類・登録・検証・外部連携の仕組みと、3件の試験登録を提供します。全数学の知識収集を完了したという意味ではありません。
 
+**拡充指令 第002号（2026-12-14）** 6分野の基礎演算を追加し、計9件を登録しました。[拡充報告書](operations/report-002.md)に検証範囲と残件、[追加手法](interfaces/extended.md)にPython・JSONの引数と出力をまとめています。
+
 ## 案内
 
 | 目的 | 参照先 |
@@ -45,7 +47,7 @@ python -m implementations.render --check
 python -m implementations.service < interfaces/examples/dijkstra.request.json
 ```
 
-Windowsでは環境の有効化を `.venv\Scripts\activate` に読み替えます。結果は [出力例](interfaces/examples/dijkstra.response.json) と一致します。数値結果は有理数文字列、未到達距離はnull。成功時終了コード0、入力不正・未対応・検証欠損は2です。
+Windowsでは環境の有効化を `.venv\Scripts\activate` に読み替えます。結果は [出力例](interfaces/examples/dijkstra.response.json) と一致します。この例の数値結果は有理数文字列、未到達距離はnull。成功時終了コード0、入力不正・未対応・検証欠損は2です。
 
 GitHub ActionsでもPython 3.11/3.12の検査を設定しています。各コミットの実行状態はActionsで確認してください。登録Schemaと出典・証跡を検査する仕組みは数学的証明の自動認定器ではありません。
 

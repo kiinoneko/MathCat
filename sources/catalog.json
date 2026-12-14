@@ -55,6 +55,84 @@
       "role": "local_derivation",
       "original_status": "説明用の独自構成・導出。新規定理や実証資料ではない。",
       "rights": "MathCat独自記述。配布ライセンス未指定。"
+    },
+    {
+      "id": "MC-SRC-000005",
+      "title": "SymPy 1.14.0 Matrix API",
+      "authors": [
+        "SymPy Development Team"
+      ],
+      "url": "https://docs.sympy.org/latest/modules/matrices/matrices.html",
+      "locator": "Matrix.dot, norm, det, eigenvects, LUsolve",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000006",
+      "title": "SciPy 1.17.0 scipy.sparse.csgraph",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/sparse.csgraph.html",
+      "locator": "breadth_first_order, depth_first_order, connected_components, bellman_ford, floyd_warshall",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000007",
+      "title": "SymPy 1.14.0",
+      "authors": [
+        "SymPy Development Team"
+      ],
+      "url": "https://docs.sympy.org/latest/modules/matrices/matrices.html",
+      "locator": "Poly.diff, Expr.series, hessian, Matrix.is_positive_definite / is_indefinite",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000008",
+      "title": "SymPy 1.14.0 sympy.stats",
+      "authors": [
+        "SymPy Development Team"
+      ],
+      "url": "https://docs.sympy.org/latest/modules/stats.html",
+      "locator": "P, E, variance, std, covariance, correlation",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000009",
+      "title": "SciPy 1.17.0 optimize.linprog",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
+      "locator": "目的・不等式制約・上下限の標準形。二次目的については内部導出を参照。",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000010",
+      "title": "SciPy 1.17.0 scipy.spatial.distance",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/spatial.distance.html",
+      "locator": "euclidean, cityblock, minkowski, is_valid_dm（三角不等式は独自に追加検査）",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }

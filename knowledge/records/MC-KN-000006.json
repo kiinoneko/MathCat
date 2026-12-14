@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-KN-000006",
+  "kind": "definition",
+  "name": "目的関数と制約・凸性・線形計画法・二次目的の勾配降下法",
+  "classification": {
+    "local": [
+      "MC-TAX-optimization"
+    ],
+    "msc2020": [
+      "90"
+    ],
+    "granularity": "root"
+  },
+  "definition": "制約集合上の目的の最小化。凸関数は線分上で端点を結ぶ弦以下。箱付き線形計画と制約なし二次目的を扱う。",
+  "formulas": [
+    "\\min\\{c^Tx:Ax\\le b,\\ l\\le x\\le u\\}",
+    "f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)\\quad(0\\le t\\le1)",
+    "f(x)=x^TQx/2+c^Tx,\\quad x_{k+1}=x_k-\\alpha(Qx_k+c)"
+  ],
+  "conditions": [
+    "線形計画は各座標に有限上下限。",
+    "二次目的は実対称Q。降下は正定値かつ固定幅が正で最大絶対行和の逆数以下。"
+  ],
+  "assumptions": [
+    "有限の実数入力。単位と尺度の整合は利用者が確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000006.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "有限箱内の線形最適化と制約なし二次最適化。"
+  ],
+  "limitations": [
+    "候補2000組、反復100回まで。",
+    "反復上限停止は最適性を保証しない。"
+  ],
+  "counterexamples": [
+    "f=x² で幅1なら非零初期値の符号が交互に変わり収束しない。",
+    "箱がないと実数上で x の最小値は存在しない。"
+  ],
+  "examples": [
+    {
+      "description": "箱の左端",
+      "input": {
+        "op": "lp",
+        "c": [
+          1
+        ],
+        "a": [],
+        "b": [],
+        "lower": [
+          -1
+        ],
+        "upper": [
+          2
+        ]
+      },
+      "expected": {
+        "feasible": true,
+        "minimum": "-1",
+        "point": [
+          "-1"
+        ]
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/optimization.py",
+    "symbol": "optimization",
+    "method": "独立な活性制約の列挙、半正定値検査、有理数反復。"
+  },
+  "related": [
+    "MC-MOD-000001"
+  ],
+  "applications": [
+    "資源配分、最小二乗、概念地形上の目的と制約の分離。"
+  ],
+  "sources": [
+    "MC-SRC-000009"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000006.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第002号で範囲を限定し登録。"
+    }
+  ]
+}
