@@ -254,7 +254,7 @@
 
 ## MC-KN-000016
 
-**実内積空間の直交と三平方の定理**　幾何学 · 理論のみ
+**実内積空間の直交と三平方の定理**　幾何学 · `least_squares`
 
 [登録と反例](MC-KN-000016.md) · [証明](../proofs/MC-KN-000016.md) · [接続データ](connections/MC-KN-000016.json)
 
@@ -264,6 +264,7 @@
 - これを前提とする項目　[平面回転から導く正弦・余弦の加法定理](relations.md#mc-kn-000017)　互いに直交する単位ベクトルを確認する。
 - 関連　[Cauchy–Schwarz不等式（実数有限次元）](relations.md#mc-kn-000001)
 - 関連　[距離の公理と擬距離・ユークリッド距離・マンハッタン距離・ミンコフスキー距離](relations.md#mc-kn-000007)
+- 関連　[線形写像の階数・零化次数定理](relations.md#mc-kn-000015)
 - 出典　[Linear Algebra Done Right, 4th edition](https://linear.axler.net/LADR4e.pdf)　定義6.10・定理6.12。逆向きは実内積での展開による。
 
 [索引に戻る](index.md)

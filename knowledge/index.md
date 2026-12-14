@@ -7,12 +7,12 @@
 | 目的 | 候補数 | 計算可能な候補 | 検索キー |
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 3 | `structure` |
-| [関係性を測定する](problems/relation.md) | 8 | 4 | `relation` |
+| [関係性を測定する](problems/relation.md) | 8 | 5 | `relation` |
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 1 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 6 | 3 | `optimum` |
-| [抽象空間を構築する](problems/space.md) | 9 | 4 | `space` |
+| [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
 | [論理的矛盾を検出する](problems/logic.md) | 9 | 1 | `logic` |
 
 一つの知識が複数の目的に対応します。理論のみの項目も証明・具体例・反例を読めます。計算には [依頼仕様](../interfaces/README.md) と [追加手法の引数](../interfaces/extended.md) を参照してください。
@@ -42,7 +42,7 @@
 | 証明方法 | [数学的帰納法と連続する整数の和](relations.md#mc-kn-000012) | 理論のみ |
 | 関係及び順序 | [半順序集合の最小元の一意性](relations.md#mc-kn-000013) | 理論のみ |
 | 初等代数学 | [平方完成による二次方程式の解と判別式](relations.md#mc-kn-000014) | 理論のみ |
-| 幾何学 | [実内積空間の直交と三平方の定理](relations.md#mc-kn-000016) | 理論のみ |
+| 幾何学 | [実内積空間の直交と三平方の定理](relations.md#mc-kn-000016) | `least_squares` |
 | 三角法 | [平面回転から導く正弦・余弦の加法定理](relations.md#mc-kn-000017) | 理論のみ |
 | 整数論 | [ユークリッドの互除法と最大公約数](relations.md#mc-kn-000018) | 理論のみ |
 | 組合せ数学 | [二項定理と部分集合の数](relations.md#mc-kn-000019) | 理論のみ |

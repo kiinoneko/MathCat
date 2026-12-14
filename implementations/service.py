@@ -10,9 +10,11 @@ from .probability import probability
 from .optimization import optimization
 from .metrics import metrics
 from .linear_system import linear_system
+from .least_squares import least_squares
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "least_squares": ("MC-KN-000016", least_squares, ["厳密な整合性には linear_system。"]),
     "linear_system": ("MC-KN-000015", linear_system, ["近似データには特異値による判断。"]),
     "metrics": ("MC-KN-000007", metrics, ["非対称な遷移費用には有向グラフ。"]),
     "optimization": ("MC-KN-000006", optimization, ["大規模線形計画は専用ソルバーを検討。"]),
@@ -68,6 +70,8 @@ def handle(request):
     precision = "入力のint/float値を有理数として厳密計算。"
     if function not in (cauchy_schwarz, quadratic_potential, dijkstra, networks):
         precision = "入力を有理数化し記号計算。根号・複素数等の式は表示用で実行不可。"
+    if any(h["change"].startswith("第004号") for h in record["history"]):
+        precision = record["implementation"]["method"]
     response.update(
         status="ok", result=result, knowledge_ids=[identifier],
         conditions=record["conditions"],

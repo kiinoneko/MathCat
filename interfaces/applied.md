@@ -13,3 +13,13 @@
 行数と右辺長を一致させる。rank と nullity は階数と核次元。status は unique / infinite / inconsistent。全解は particular に kernel の任意の線形結合を加えたもの。解なしでは particular は null。
 
 有理数による厳密計算。浮動小数点の微小なずれでも厳密階数は変わる。 近似データには特異値による判断。
+
+## 薄いSVD・最小二乗・直交射影（least_squares）
+
+[MC-KN-000016](../knowledge/MC-KN-000016.md) · [導出](../proofs/MC-KN-000016.md) · [検査](../verification/records/MC-VER-000016.json)
+
+`a:m b:v`
+
+行数と b の長さは同じ。u, singular, vt が薄い分解。cutoff = 最大次元×機械イプシロン×最大特異値を超える rank 個に限り、最小ノルム解 solution、射影 projection、残差2ノルム residual を返す。
+
+NumPy float64 の近似。各次元512以下。打切り後の部分空間で解く。 厳密な整合性には linear_system。

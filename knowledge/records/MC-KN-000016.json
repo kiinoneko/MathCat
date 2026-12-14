@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000016",
   "kind": "theorem",
   "name": "実内積空間の直交と三平方の定理",
@@ -16,7 +16,8 @@
   },
   "definition": "内積が零の二つのベクトルを直交するという。ノルムは自己内積の非負平方根とする。 実内積空間では、和の長さの二乗が両者の長さの二乗の和に等しいことと、直交することは同値である。",
   "formulas": [
-    "\\lVert u+v\\rVert^2=\\lVert u\\rVert^2+\\lVert v\\rVert^2\\ \\Longleftrightarrow\\ \\langle u,v\\rangle=0"
+    "\\lVert u+v\\rVert^2=\\lVert u\\rVert^2+\\lVert v\\rVert^2\\ \\Longleftrightarrow\\ \\langle u,v\\rangle=0",
+    "A=U\\Sigma V^T,\\quad \\hat x=V_r\\Sigma_r^{-1}U_r^Tb"
   ],
   "conditions": [
     "同じ実内積空間の u,v と、同じ内積から定めたノルムを使う。"
@@ -29,26 +30,65 @@
     "method": "analytic"
   },
   "scope": [
-    "直交成分の長さの合成、直角の判定。"
+    "直交成分の長さの合成、直角の判定。",
+    "薄いSVD・最小二乗・直交射影。行数と b の長さは同じ。u, singular, vt が薄い分解。cutoff = 最大次元×機械イプシロン×最大特異値を超える rank 個に限り、最小ノルム解 solution、射影 projection、残差2ノルム residual を返す。"
   ],
   "limitations": [
-    "任意の距離・ノルムには移せない。零ベクトルとの角度は定義できない。"
+    "任意の距離・ノルムには移せない。零ベクトルとの角度は定義できない。",
+    "各次元512以下。打切り後の部分空間で解く。"
   ],
   "counterexamples": [
     "複素数上で u=1, v=i では和の絶対値の二乗は2だが内積は零でない。消えるのは実部のみ。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "標準内積で u=(3,0), v=(0,4)。",
-      "expected": "内積は0で、和の長さは √(9+16)=5。"
+      "description": "薄いSVD・最小二乗・直交射影",
+      "input": {
+        "a": [
+          [
+            1
+          ]
+        ],
+        "b": [
+          2
+        ]
+      },
+      "expected": {
+        "u": [
+          [
+            1.0
+          ]
+        ],
+        "singular": [
+          1.0
+        ],
+        "vt": [
+          [
+            1.0
+          ]
+        ],
+        "rank": 1,
+        "cutoff": 2.220446049250313e-16,
+        "solution": [
+          2.0
+        ],
+        "projection": [
+          2.0
+        ],
+        "residual": 0.0
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/least_squares.py",
+    "symbol": "least_squares",
+    "method": "NumPy float64 の近似。"
+  },
   "related": [
     "MC-KN-000001",
     "MC-KN-000007",
-    "MC-KN-000002"
+    "MC-KN-000002",
+    "MC-KN-000015"
   ],
   "applications": [
     "二つの成分が直交するかを長さから調べる。",
@@ -67,6 +107,11 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 薄いSVD・最小二乗・直交射影"
     }
   ]
 }
