@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000037",
+  "kind": "theorem",
+  "name": "一次元線形反復の固定点と安定性",
+  "classification": {
+    "local": [
+      "MC-TAX-dynamics"
+    ],
+    "msc2020": [
+      "37",
+      "39"
+    ],
+    "granularity": "root"
+  },
+  "definition": "固定点は一回の反復で動かない状態。安定とは十分近くから始めれば以後ずっと任意の指定した近さを保つこと。漸近安定には近くの軌道の収束も必要である。 反復 xₙ₊₁=rxₙ の原点は |r|<1 で漸近安定、|r|=1 で安定だが漸近安定ではなく、|r|>1 で不安定である。",
+  "formulas": [
+    "x_{n+1}=r x_n\\quad\\Longrightarrow\\quad x_n=r^n x_0,\\qquad |x_n|=|r|^n |x_0|"
+  ],
+  "conditions": [
+    "時間は非負整数、r は実定数、状態は実数。初期時刻では r⁰=1 とする。"
+  ],
+  "assumptions": [
+    "入力や雑音のない自律的な反復を仮定する。離散的な一段の倍率と連続時間の変化率を区別する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000037.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "反復誤差の減衰や発散の判定。"
+  ],
+  "limitations": [
+    "非線形写像で固定点の導関数の絶対値が1の場合に、この線形分類だけで結論を出せない。"
+  ],
+  "counterexamples": [
+    "r=−1 で x₀≠0 なら二点を往復して収束しない。r=1 では全点が固定点である。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "r=−1/2、x₀=8。",
+      "expected": "8,−4,2,−1,… と符号を交互に変えながら原点へ収束する。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000024",
+    "MC-KN-000031",
+    "MC-KN-000006",
+    "MC-KN-000012",
+    "MC-KN-000022"
+  ],
+  "applications": [
+    "繰り返しでずれが消えるか、振動するか、増幅するか判定したい。"
+  ],
+  "sources": [
+    "MC-SRC-000023"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000037.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
