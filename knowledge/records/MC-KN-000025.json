@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000025",
+  "kind": "theorem",
+  "name": "勾配場の線積分と経路独立性",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis",
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "26",
+      "58"
+    ],
+    "granularity": "root"
+  },
+  "definition": "ポテンシャル φ の勾配で表せるベクトル場を勾配場という。曲線に沿う線積分では場と曲線の速度の内積を積分する。 勾配場の線積分は終点と始点のポテンシャルの差に等しい。同じ両端を持つ経路では値が等しい。",
+  "formulas": [
+    "\\int_a^b\\nabla\\phi(\\gamma(t))\\cdot\\gamma^{\\prime}(t)\\,dt=\\phi(\\gamma(b))-\\phi(\\gamma(a))"
+  ],
+  "conditions": [
+    "実有限次元の開集合全体で φ は一価かつ連続微分可能。γ は [a,b] 上で連続、区分的に C¹ で像はその集合内にある。"
+  ],
+  "assumptions": [
+    "線積分は始点から終点へ向きを付ける。負の勾配場では右辺の符号も逆になる。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000025.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "概念的地形でポテンシャルの差を端点から評価する。"
+  ],
+  "limitations": [
+    "任意の場の経路独立性を保証しない。経路の長さや最短費用とも異なる。"
+  ],
+  "counterexamples": [
+    "場 (−y,x) の単位円反時計回り一周では、速度との内積が常に1となり積分は2π。閉じた経路でも零にならない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "φ(x,y)=x²+y²、始点 (0,0)、終点 (1,2)。",
+      "expected": "直線でも座標軸に平行な折れ線でも線積分は5。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-MOD-000001",
+    "MC-KN-000023",
+    "MC-KN-000021"
+  ],
+  "applications": [
+    "経路を細かく追わず両端の差だけで積分できるか知りたい。",
+    "地形の高さと勾配の関係を確かめる。"
+  ],
+  "sources": [
+    "MC-SRC-000017"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000025.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
