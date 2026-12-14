@@ -53,3 +53,13 @@ n, mean, variance を返す。独立同分布の正規母集団・正の分散�
 binomial は n（0〜千万）と p（0〜1）、poisson は非負 rate（区間平均）、normal は mean と正の sd、exponential は正の rate。指定分布の引数だけを与える。cdf は x 以下の確率、離散なら mass、連続なら density も返す。
 
 SciPy float64。密度は点確率ではない。極端な裾で0や1に丸まる。 観測からの推定には sample。
+
+## 単回帰・重回帰と診断（sample）
+
+[MC-KN-000027](../knowledge/MC-KN-000027.md) · [導出](../proofs/MC-KN-000027.md) · [検査](../verification/records/MC-VER-000027.json)
+
+`x:v design:m`
+
+x は応答、design は切片を除く説明変数（観測ごとに1行）。切片を自動追加し列独立・残差自由度正を要求。coefficients は切片から順に係数、残差 residuals、てこ比 leverage、条件数 condition、決定係数 r2（定数応答は null）を返す。
+
+回帰はNumPy float64。最大1万行128変数。因果や外挿性能は保証しない。回帰の計算自体には正規性不要。 共線性があれば least_squares で最小ノルム解を検討。

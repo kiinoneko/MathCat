@@ -41,7 +41,7 @@
     "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "interfaces/examples/dijkstra.request.json": "421971244393cefe31f770890f3978053c04a7053f38b62863570680e13c51b9",
     "interfaces/examples/dijkstra.response.json": "2bf3e70b706fc2437c35b73e0d7c80f3dbd00342c005f4a2bdb6c942951e5401",
-    "interfaces/request.schema.json": "9751de360a610a08a6e323c7157ac90d3e09e056662e70904cca760a5598431e",
+    "interfaces/request.schema.json": "6649f139575600d1004652827901fca4c454af9468bf97074c2a86f4a23805b1",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-ALG-000001.md": "6190a3b855299a9cf699ff8f4cd9169113a0f058aeb278e6474a50db3fdbdd0f",
     "knowledge/MC-KN-000001.md": "15f21990ac455f9970dd94e157ff8db48bb8caf9377e2335925534126d275d2a",

@@ -829,22 +829,42 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "x": {
-                "$ref": "#/$defs/vector"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "null_mean": {
+                    "type": "number"
+                  },
+                  "confidence": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x"
+                ],
+                "additionalProperties": false
               },
-              "null_mean": {
-                "type": "number"
-              },
-              "confidence": {
-                "type": "number"
+              {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "design": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "x",
+                  "design"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "x"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

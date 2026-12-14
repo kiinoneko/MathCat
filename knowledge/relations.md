@@ -436,6 +436,7 @@
 
 - 前提　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　分散・共分散の定義と中心化を使う。一般の標本では有限二次モーメントを仮定。
 - ここから導く結果　[標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029)　独立標本の平均の分散公式を指示変数に適用。n=1 は直接確認。
+- 関連　[実内積空間の直交と三平方の定理](relations.md#mc-kn-000016)
 - 出典　[Sampling and Bootstrapping, CS 109, Lecture Notes 17](https://web.stanford.edu/class/archive/cs/cs109/cs109.1178/lectureHandouts/170-samples.pdf)　Estimating Mean and Variance from Sample。標本平均を用いる分散推定の導出。
 
 [索引に戻る](index.md)

@@ -1,10 +1,10 @@
 {
   "id": "MC-KN-000027",
   "field": "統計学",
-  "inputs": "標本値、標本数、抽出設計と重複・依存の有無 標本平均・不偏分散と両側t推測 は x:v null_mean?:f confidence?:f。",
+  "inputs": "標本値、標本数、抽出設計と重複・依存の有無 標本平均・不偏分散と両側t推測 は x:v null_mean?:f confidence?:f。 単回帰・重回帰と診断 は x:v design:m。",
   "problems": {
     "uncertainty": "標本から母集団のばらつきを推定したい。 標本平均と指定値の差を評価し区間を求めたい。",
-    "relation": "同じ値の並びで母量と標本推定の違いを確認したい。"
+    "relation": "同じ値の並びで母量と標本推定の違いを確認したい。 説明変数の組合せと残差、影響の大きい設計点を調べたい。"
   },
   "prerequisites": {
     "MC-KN-000005": "分散・共分散の定義と中心化を使う。一般の標本では有限二次モーメントを仮定。"
@@ -14,7 +14,8 @@
   "specializes": {},
   "alternatives": [
     "全母集団と各質量が既知なら probability の moments で母分散を求める。",
-    "分布仮定を置けない標本比率には誤差上界を検討。"
+    "分布仮定を置けない標本比率には誤差上界を検討。",
+    "共線性があれば least_squares で最小ノルム解を検討。"
   ],
   "source_locators": {
     "MC-SRC-000018": "Estimating Mean and Variance from Sample。標本平均を用いる分散推定の導出。"
