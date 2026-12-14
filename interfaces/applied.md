@@ -1,0 +1,15 @@
+# 応用数学の依頼仕様
+
+[依頼例](examples/dijkstra.request.json)の method と data を置換し、context に自分の仮定・単位・目的・データ由来を書く。各節の括弧内が method。コード行は data のキーと型で、? は省略可。v は非空実ベクトル、m は非空実行列（行の配列）、f は有限実数、i は整数、s は文字列、g は有向隣接辞書、b は真偽値。列挙値は / で区切る。入力は数値のみを数として受け付ける。関数名は method と同じ。出力・例はリンク先の正本を参照。
+
+再現は [README](../README.md) の全検査を使用。返却値の丸めと測定誤差は別に扱い、前提をデータが満たすかは利用側で確認する。小規模の参照実装であり、巨大配列や高ビット長の処理時間・メモリは保証しない。
+
+## 階数と特異系の解分類（linear_system）
+
+[MC-KN-000015](../knowledge/MC-KN-000015.md) · [導出](../proofs/MC-KN-000015.md) · [検査](../verification/records/MC-VER-000015.json)
+
+`a:m b:v`
+
+行数と右辺長を一致させる。rank と nullity は階数と核次元。status は unique / infinite / inconsistent。全解は particular に kernel の任意の線形結合を加えたもの。解なしでは particular は null。
+
+有理数による厳密計算。浮動小数点の微小なずれでも厳密階数は変わる。 近似データには特異値による判断。

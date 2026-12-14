@@ -26,9 +26,9 @@
     "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/metrics.py": "cb723996d89433a76e83377245ba19f0c10f93a49957b77677866feef8607688",
-    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
+    "implementations/service.py": "6d570e10a6b5daf75f04fd57e1f636490e8e1943fe0141f581853e18b14b610c",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
+    "interfaces/request.schema.json": "bcd9f6bcf6fab9038ca932af44bfc2559cb997966f019c205d5b4b3eeaf3413c",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000007.md": "ea7457c0095a8c88897c1ff4e6e6b8f3ea5cd426831a2e058eedbd8711630008",
     "knowledge/records/MC-KN-000007.json": "c1e4e4586a70332401a57271c4bb210672926fbd2a370cae1a714a19656cbda1",
@@ -37,7 +37,7 @@
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
     "tests/test_metrics.py": "fbf518319df006945b6e3179572faa72827085257d43d394d9267fb0dd01fd68",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
-    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
     "knowledge/connections/MC-KN-000007.json": "7942c405f9d9eefc3f2340ad05f844e056f52b640ca83ad75a97f794126ef7b0"
   }

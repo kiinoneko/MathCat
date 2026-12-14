@@ -27,9 +27,9 @@
     "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/networks.py": "fd2954f4489a3e127e078790a4fb6914c617c9a18b8a4096e6f785069cc63c10",
-    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
+    "implementations/service.py": "6d570e10a6b5daf75f04fd57e1f636490e8e1943fe0141f581853e18b14b610c",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
+    "interfaces/request.schema.json": "bcd9f6bcf6fab9038ca932af44bfc2559cb997966f019c205d5b4b3eeaf3413c",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-ALG-000002.md": "8cce647dce3eda982a3e0a5efe2c86f728231ad7882a638f7d4aea8bad246770",
     "knowledge/records/MC-ALG-000002.json": "94ac1cf0e41a7508c82fa11ac1cc14f57a992bde805914e07dfdb697af011e51",
@@ -38,7 +38,7 @@
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
     "tests/test_networks.py": "889634c63e2b5427a6fe1713af934288137094c159812886cb8c427b5c32f8d8",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
-    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
     "knowledge/connections/MC-ALG-000002.json": "572cf580c84c6b1b5e3990bda961b7842084503e194a365e18ea73485e775bf0"
   }

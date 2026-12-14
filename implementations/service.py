@@ -9,9 +9,11 @@ from .calculus import calculus
 from .probability import probability
 from .optimization import optimization
 from .metrics import metrics
+from .linear_system import linear_system
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "linear_system": ("MC-KN-000015", linear_system, ["近似データには特異値による判断。"]),
     "metrics": ("MC-KN-000007", metrics, ["非対称な遷移費用には有向グラフ。"]),
     "optimization": ("MC-KN-000006", optimization, ["大規模線形計画は専用ソルバーを検討。"]),
     "probability": ("MC-KN-000005", probability, ["標本推定には別途推定量を選択。"]),
