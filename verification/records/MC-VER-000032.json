@@ -40,11 +40,11 @@
     "tests/test_centrality.py": "357f63ad65b2221387788207b0df562ea9771edb2c90acff2231b527a44a5d58",
     "implementations/centrality.py": "2d97ce40224862b1a46a005972c22741b34edcaacb1b2f92618265e655b875da",
     "implementations/networks.py": "098d8f4ce1ba1238c7fd6e4f2208e2d38e602612fa999bb83570c4a59641c6fb",
-    "interfaces/applied.md": "a6f83861a00d3d36bb038dab83a8523f9b61d5ef08bc72448ef34b694569cdf0",
+    "interfaces/applied.md": "4fe5f88978800edaf29c2d4f21d71735dae3f099996334d780d4aab9eae9456b",
     "implementations/service.py": "b81fabd4dfcea255a6b677575fee9e2b1ee2c7fa8ce97d686fbca56d1585a169",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "4a9fc124a46efaf1ae60b9e1cfa8ec2e072d4ce0be545cdb6af5b44347b2baa1",
+    "interfaces/request.schema.json": "5289208a305a3a5b08e31a8dbcb5835d057995804eb19e574067fdd904eaa494",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"

@@ -28,7 +28,7 @@
     "implementations/metrics.py": "cb723996d89433a76e83377245ba19f0c10f93a49957b77677866feef8607688",
     "implementations/service.py": "b81fabd4dfcea255a6b677575fee9e2b1ee2c7fa8ce97d686fbca56d1585a169",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "4a9fc124a46efaf1ae60b9e1cfa8ec2e072d4ce0be545cdb6af5b44347b2baa1",
+    "interfaces/request.schema.json": "5289208a305a3a5b08e31a8dbcb5835d057995804eb19e574067fdd904eaa494",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000007.md": "ea7457c0095a8c88897c1ff4e6e6b8f3ea5cd426831a2e058eedbd8711630008",
     "knowledge/records/MC-KN-000007.json": "c1e4e4586a70332401a57271c4bb210672926fbd2a370cae1a714a19656cbda1",

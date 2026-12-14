@@ -15,7 +15,8 @@
   "definition": "全微分とは増分を一次の線形写像と、増分の長さに比べて無視できる剰余とに分けること。実数値関数のその線形写像は勾配との内積で表す。 曲線に沿う関数値の変化率は、その点の勾配と曲線の速度の内積になる。",
   "formulas": [
     "(f\\circ\\gamma)^{\\prime}(t)=\\nabla f(\\gamma(t))\\cdot\\gamma^{\\prime}(t)",
-    "F_i=f(a_i^Tx+b_i),\\quad \\nabla F_i=f^\\prime a_i,\\quad H_i=f^{\\prime\\prime}a_i a_i^T"
+    "F_i=f(a_i^Tx+b_i),\\quad \\nabla F_i=f^\\prime a_i,\\quad H_i=f^{\\prime\\prime}a_i a_i^T",
+    "|R_m|\\le M|t-c|^{m+1}/(m+1)!"
   ],
   "conditions": [
     "γ は開区間から実有限次元空間への曲線で t で微分可能。f は γ(t) の開近傍で定義され、その点で全微分可能。"
@@ -29,11 +30,13 @@
   },
   "scope": [
     "移動に伴う局所変化と感度の合成。",
-    "非多項式の勾配・ヤコビ行列・ヘッセ行列。点 point で Ax+b の各成分に同じ sin, cos, exp を適用。values が値、jacobian の各行が成分勾配、hessians が各成分の二階微分。"
+    "非多項式の勾配・ヤコビ行列・ヘッセ行列。点 point で Ax+b の各成分に同じ sin, cos, exp を適用。values が値、jacobian の各行が成分勾配、hessians が各成分の二階微分。",
+    "テイラー展開・剰余評価・数値微分。中心と評価点は絶対値50以下、次数0〜16、差分幅は0より大きく50以下。coefficients は中心からの増分の昇べき係数、remainder_bound は評価点での絶対剰余上界。derivative は中心差分、difference は記号微分の数値との差。"
   ],
   "limitations": [
     "偏微分が存在するだけで全微分可能とは限らない。",
-    "各次元12以下。角度はラジアン。任意の式は受理しない。"
+    "各次元12以下。角度はラジアン。任意の式は受理しない。",
+    "小さ過ぎる差分幅で桁落ち。剰余上界は差分の誤差を表さない。"
   ],
   "counterexamples": [
     "f(x,y)=xy/(x²+y²) を原点で0と定めると原点で両偏微分は0。しかし γ(t)=(t,t) 上では t≠0 で1/2となり原点で不連続。"
@@ -77,13 +80,14 @@
   "implementation": {
     "path": "implementations/differential.py",
     "symbol": "differential",
-    "method": "SymPyの記号式を表示用に返す。"
+    "method": "SymPyの記号式を表示用に返す。 local の差分はfloat64。"
   },
   "related": [
     "MC-KN-000004",
     "MC-MOD-000001",
     "MC-KN-000011",
-    "MC-KN-000002"
+    "MC-KN-000002",
+    "MC-KN-000021"
   ],
   "applications": [
     "複数の入力が同時に変わるときの出力の変化率を知りたい。"
@@ -106,6 +110,11 @@
       "date": "2026-12-15",
       "version": "0.2.1",
       "change": "第004号 非多項式の勾配・ヤコビ行列・ヘッセ行列"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.2",
+      "change": "第004号 テイラー展開・剰余評価・数値微分"
     }
   ]
 }

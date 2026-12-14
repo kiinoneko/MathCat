@@ -1208,32 +1208,74 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "function": {
-                "enum": [
-                  "sin",
-                  "cos",
-                  "exp"
-                ]
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "function": {
+                    "enum": [
+                      "sin",
+                      "cos",
+                      "exp"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "b": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "point": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "function",
+                  "a",
+                  "b",
+                  "point"
+                ],
+                "additionalProperties": false
               },
-              "a": {
-                "$ref": "#/$defs/matrix"
-              },
-              "b": {
-                "$ref": "#/$defs/vector"
-              },
-              "point": {
-                "$ref": "#/$defs/vector"
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "local"
+                    ]
+                  },
+                  "function": {
+                    "enum": [
+                      "sin",
+                      "cos",
+                      "exp"
+                    ]
+                  },
+                  "center": {
+                    "type": "number"
+                  },
+                  "target": {
+                    "type": "number"
+                  },
+                  "order": {
+                    "type": "integer"
+                  },
+                  "h": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "op",
+                  "function",
+                  "center",
+                  "target",
+                  "order",
+                  "h"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "function",
-              "a",
-              "b",
-              "point"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

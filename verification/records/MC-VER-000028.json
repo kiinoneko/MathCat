@@ -40,11 +40,11 @@
     "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
     "implementations/distribution.py": "ff389519eb5e7a3e2c38828d50895d8746df4e1ea36811a4de186ee099cf76d1",
     "tests/test_distribution.py": "cc01b901cccb4a2a7c12fc5aa98ac7f866ad38d73fd82612a4b765cba9edcd9f",
-    "interfaces/applied.md": "a6f83861a00d3d36bb038dab83a8523f9b61d5ef08bc72448ef34b694569cdf0",
+    "interfaces/applied.md": "4fe5f88978800edaf29c2d4f21d71735dae3f099996334d780d4aab9eae9456b",
     "implementations/service.py": "b81fabd4dfcea255a6b677575fee9e2b1ee2c7fa8ce97d686fbca56d1585a169",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "4a9fc124a46efaf1ae60b9e1cfa8ec2e072d4ce0be545cdb6af5b44347b2baa1",
+    "interfaces/request.schema.json": "5289208a305a3a5b08e31a8dbcb5835d057995804eb19e574067fdd904eaa494",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"

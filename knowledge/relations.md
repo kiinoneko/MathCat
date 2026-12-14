@@ -376,6 +376,7 @@
 - ここから導く結果　[勾配場の線積分と経路独立性](relations.md#mc-kn-000025)　曲線上の内積を合成関数の導関数に置き換える。
 - 関連　[多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定](relations.md#mc-kn-000004)
 - 関連　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)
+- 関連　[連続関数の積分と微分の基本定理](relations.md#mc-kn-000021)
 - 出典　[Calculus Volume 3](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule)　§4.5 曲線に沿う合成関数の微分。有限次元への拡張は全微分の定義を使う。
 
 [索引に戻る](index.md)

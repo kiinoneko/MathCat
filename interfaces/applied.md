@@ -183,3 +183,13 @@ SymPyの記号式を表示用に返す。各次元12以下。角度はラジア�
 sin, cos, exp、−100≤a<b≤100、等分数 steps は1〜10万。primitive は原始関数の一つ、exact は定積分、estimate は台形近似、error は厳密式の数値化との差の絶対値、truncation_bound は理論上界の近似。
 
 原始関数は記号計算、台形則はfloat64。丸め誤差を上界に含めない。 原始関数の両端差で照合。
+
+## テイラー展開・剰余評価・数値微分（differential）
+
+[MC-KN-000023](../knowledge/MC-KN-000023.md) · [導出](../proofs/MC-KN-000023.md) · [検査](../verification/records/MC-VER-000023.json)
+
+`op:local function:sin/cos/exp center:f target:f order:i h:f`
+
+中心と評価点は絶対値50以下、次数0〜16、差分幅は0より大きく50以下。coefficients は中心からの増分の昇べき係数、remainder_bound は評価点での絶対剰余上界。derivative は中心差分、difference は記号微分の数値との差。
+
+local の差分はfloat64。小さ過ぎる差分幅で桁落ち。剰余上界は差分の誤差を表さない。 導関数の式はアフィン合成のヤコビ行列でも得られる。
