@@ -5,9 +5,11 @@ from jsonschema import ValidationError
 from .core import cauchy_schwarz, dijkstra, quadratic_potential
 from .linear import linear
 from .networks import networks
+from .calculus import calculus
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "calculus": ("MC-KN-000004", calculus, ["退化点では高次項を解析。"]),
     "networks": ("MC-ALG-000002", networks, ["非負重みの単一始点はdijkstra。"]),
     "linear": ("MC-KN-000002", linear, ["大規模系には数値分解を検討。"]),
     "cauchy_schwarz": ("MC-KN-000001", cauchy_schwarz, ["Hölderの不等式（未実装）"]),

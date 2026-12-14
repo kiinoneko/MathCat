@@ -9,3 +9,7 @@ op と次の引数を渡す。vectors(x,y) は和・差・内積と各2ノルム
 ## networks
 
 graph はDijkstraと同形で負辺可。op は adjacency（vertices 順の重み行列、辺なしはnull）、connected（弱・強連結）、bfs / dfs（探索順）、bellman_ford（単一始点距離）、floyd_warshall（全点対距離）。探索と単一始点だけ source を要求。隣接先は受信順で訪問。距離のnullは未到達。対象負閉路はinvalid_input。
+
+## calculus
+
+point は1〜5変数の評価点、terms は [係数, x0の指数, x1の指数, …] の列。指数は非負整数、各項の総次数と打切り次数 order は0〜12。value は関数値、partials は各偏導関数の式（1変数なら導関数）、gradient と hessian は点での値。taylor は増分を変数とする同形式の非零項（係数は文字列、零多項式は空列）。classification は非停留 nonstationary、狭義局所極小 minimum、狭義局所極大 maximum、鞍点 saddle、判定保留 inconclusive。

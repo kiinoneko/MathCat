@@ -81,6 +81,19 @@
       "role": "reference_documentation",
       "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
       "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000007",
+      "title": "SymPy 1.14.0",
+      "authors": [
+        "SymPy Development Team"
+      ],
+      "url": "https://docs.sympy.org/latest/modules/matrices/matrices.html",
+      "locator": "Poly.diff, Expr.series, hessian, Matrix.is_positive_definite / is_indefinite",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }
