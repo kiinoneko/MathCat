@@ -1,0 +1,24 @@
+{
+  "id": "MC-KN-000031",
+  "field": "確率過程",
+  "inputs": "状態集合、行和1の推移行列、初期状態か分布、段数",
+  "problems": {
+    "change": "状態が数段後にどう移るかを追いたい。",
+    "uncertainty": "将来の状態ごとの確率を知りたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000002": "中間状態についての和が行列積となる。"
+  },
+  "derived_from": {
+    "MC-KN-000026": "中間状態の排反な事象で場合分けする。",
+    "MC-KN-000012": "零段から n 段への帰納法を使う。"
+  },
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "時点別の推移が既知なら各行列を時間順に掛ける。過去が効く場合は状態の拡張を検討する。"
+  ],
+  "source_locators": {
+    "MC-SRC-000020": "Lecture 24 の n-step transition probabilities。"
+  }
+}

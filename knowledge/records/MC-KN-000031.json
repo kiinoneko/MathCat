@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000031",
+  "kind": "theorem",
+  "name": "有限マルコフ連鎖の多段推移",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra",
+      "MC-TAX-probability"
+    ],
+    "msc2020": [
+      "60",
+      "15"
+    ],
+    "granularity": "root"
+  },
+  "definition": "現在状態を条件とした次状態の分布が、過去の履歴に依存しない過程をマルコフ連鎖という。行 i 列 j に i から j への一段推移確率を置く。 時間一様な連鎖では n 段の推移行列は一段推移行列の n 乗である。",
+  "formulas": [
+    "P^{(m+n)}_{ij}=\\sum_k P^{(m)}_{ik}P^{(n)}_{kj},\\quad P^{(n)}=P^n,\\quad \\pi_n=\\pi_0P^n"
+  ],
+  "conditions": [
+    "有限状態、離散時間、非負で各行和が1の行列 P は時間に依存しない。m,n は非負整数。分布は行ベクトルとする。"
+  ],
+  "assumptions": [
+    "各状態からの開始を定め、零段の推移は単位行列。マルコフ性と時間一様性は現実の履歴に照らして点検する仮定である。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000031.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "状態遷移、情報の移動、複数時点にわたる状態分布。"
+  ],
+  "limitations": [
+    "行列べきだけで長期の分布収束は保証されない。確定的な二状態の往復では振動する。"
+  ],
+  "counterexamples": [
+    "一段目が恒等、二段目が二状態の交換なら、最初の行列の二乗は真の二段推移に一致しない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "推移行列の二行を (1/2,1/2)、(1/4,3/4) として状態1から出発する。",
+      "expected": "二段後に状態1にいる確率は 1/2×1/2+1/2×1/4=3/8。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000002",
+    "MC-KN-000026",
+    "MC-KN-000012"
+  ],
+  "applications": [
+    "状態が数段後にどう移るかを追いたい。",
+    "将来の状態ごとの確率を知りたい。"
+  ],
+  "sources": [
+    "MC-SRC-000020"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000031.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
