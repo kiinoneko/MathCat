@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000037",
   "kind": "theorem",
   "name": "一次元線形反復の固定点と安定性",
@@ -15,7 +15,8 @@
   },
   "definition": "固定点は一回の反復で動かない状態。安定とは十分近くから始めれば以後ずっと任意の指定した近さを保つこと。漸近安定には近くの軌道の収束も必要である。 反復 xₙ₊₁=rxₙ の原点は |r|<1 で漸近安定、|r|=1 で安定だが漸近安定ではなく、|r|>1 で不安定である。",
   "formulas": [
-    "x_{n+1}=r x_n\\quad\\Longrightarrow\\quad x_n=r^n x_0,\\qquad |x_n|=|r|^n |x_0|"
+    "x_{n+1}=r x_n\\quad\\Longrightarrow\\quad x_n=r^n x_0,\\qquad |x_n|=|r|^n |x_0|",
+    "x_*^{(d)}=b/(1-r),\\quad x_*^{(c)}=-b/r"
   ],
   "conditions": [
     "時間は非負整数、r は実定数、状態は実数。初期時刻では r⁰=1 とする。"
@@ -28,22 +29,43 @@
     "method": "analytic"
   },
   "scope": [
-    "反復誤差の減衰や発散の判定。"
+    "反復誤差の減衰や発散の判定。",
+    "離散反復・連続平衡・局所安定性。一次元で rate=r, offset=b とし、離散更新または連続変化率を rx+b とする。states は initial から整数時刻0〜steps（最大100）。equilibria は unique, all, none、point は一意時のみ。stability は asymptotic, neutral（安定だが漸近安定でない）, unstable、平衡なしなら null。"
   ],
   "limitations": [
-    "非線形写像で固定点の導関数の絶対値が1の場合に、この線形分類だけで結論を出せない。"
+    "非線形写像で固定点の導関数の絶対値が1の場合に、この線形分類だけで結論を出せない。",
+    "定係数の自律系。巨大分数では桁数制限あり。"
   ],
   "counterexamples": [
     "r=−1 で x₀≠0 なら二点を往復して収束しない。r=1 では全点が固定点である。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "r=−1/2、x₀=8。",
-      "expected": "8,−4,2,−1,… と符号を交互に変えながら原点へ収束する。"
+      "description": "離散反復・連続平衡・局所安定性",
+      "input": {
+        "mode": "discrete",
+        "rate": 0.5,
+        "offset": 1,
+        "initial": 0,
+        "steps": 2
+      },
+      "expected": {
+        "equilibria": "unique",
+        "point": "2",
+        "stability": "asymptotic",
+        "states": [
+          "0",
+          "1",
+          "3/2"
+        ]
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/dynamics.py",
+    "symbol": "dynamics",
+    "method": "有理数または記号指数式。"
+  },
   "related": [
     "MC-KN-000024",
     "MC-KN-000031",
@@ -67,6 +89,11 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 離散反復・連続平衡・局所安定性"
     }
   ]
 }

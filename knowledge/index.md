@@ -8,7 +8,7 @@
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
 | [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
-| [変化を分析する](problems/change.md) | 13 | 6 | `change` |
+| [変化を分析する](problems/change.md) | 13 | 7 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
@@ -59,7 +59,7 @@
 | 確率過程 | [有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031) | 理論のみ |
 | 位相数学 | [距離から生成される位相と開集合の公理](relations.md#mc-kn-000034) | 理論のみ |
 | ゲーム理論 | [二人零和ゲームの純粋戦略と鞍点](relations.md#mc-kn-000036) | 理論のみ |
-| 力学系 | [一次元線形反復の固定点と安定性](relations.md#mc-kn-000037) | 理論のみ |
+| 力学系 | [一次元線形反復の固定点と安定性](relations.md#mc-kn-000037) | `dynamics` |
 
 ## 手元で絞り込む
 

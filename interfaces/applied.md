@@ -213,3 +213,13 @@ interpolate は異なる nodes（30点以下）、対応する values、target �
 定係数 y′=Ay+b。時刻0の initial、正の刻み h、0〜5000ステップ。times と states は初期値を含む。1変数でも行列とベクトルで渡す。
 
 float64 の固定刻み近似。32次元以下。固定刻み陽解法で硬い系の安定性や長時間精度は保証しない。 一次元斉次なら指数関数の厳密解。
+
+## 離散反復・連続平衡・局所安定性（dynamics）
+
+[MC-KN-000037](../knowledge/MC-KN-000037.md) · [導出](../proofs/MC-KN-000037.md) · [検査](../verification/records/MC-VER-000037.json)
+
+`mode:discrete/continuous rate:f offset:f initial:f steps:i`
+
+一次元で rate=r, offset=b とし、離散更新または連続変化率を rx+b とする。states は initial から整数時刻0〜steps（最大100）。equilibria は unique, all, none、point は一意時のみ。stability は asymptotic, neutral（安定だが漸近安定でない）, unstable、平衡なしなら null。
+
+有理数または記号指数式。定係数の自律系。巨大分数では桁数制限あり。 連立系の軌道は initial_value。

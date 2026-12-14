@@ -19,9 +19,11 @@ from .constrained import constrained
 from .differential import differential
 from .integral import integral
 from .initial_value import initial_value
+from .dynamics import dynamics
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "dynamics": ("MC-KN-000037", dynamics, ["連立系の軌道は initial_value。"]),
     "initial_value": ("MC-KN-000024", initial_value, ["一次元斉次なら指数関数の厳密解。"]),
     "integral": ("MC-KN-000021", integral, ["原始関数の両端差で照合。"]),
     "differential": ("MC-KN-000023", differential, ["多項式なら calculus。"]),
