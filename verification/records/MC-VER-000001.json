@@ -32,16 +32,16 @@
     "governance/knowledge.schema.json": "8767541a2aaf9d8b449905e20337727f008602402582adf5dee0d9d8cd3b4728",
     "governance/registration.md": "36286368268b5a46375c00454fce1b91927fcbecb57d8f57f3044e680789f422",
     "governance/specification.md": "fe370ecc676b0f6e369bff5ecab181ec260746b37b9a043f993720b75e38bd34",
-    "implementations/README.md": "d52406220770aa66e315ae4f8711041aaf4bdc5594fe93a4e7614cde634d9ef6",
+    "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
     "implementations/__init__.py": "254fc52e49ece3c58bd8e2ac7d672e6cb419f7c5685a2c4e9a05c3ae0f7332ee",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
     "implementations/registry.py": "14ebe39430b4eb92e56e7f44cb593add642311052e91cb9cd4b0eeb39d1678cb",
     "implementations/render.py": "67955e9c27a458205a0a2acc9b2569764df9c1bd2dc174c942d5c3b47e6e89be",
-    "implementations/service.py": "80b3c1378d1fc3d5e485f33f255fd8eac1103e2dd8113cdd21c0a64f107bb0ca",
-    "interfaces/README.md": "dee5e73ddea73347321e93724a771e59de0e4384944825f7f7ed97ad056c8d34",
+    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
+    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
     "interfaces/examples/dijkstra.request.json": "421971244393cefe31f770890f3978053c04a7053f38b62863570680e13c51b9",
     "interfaces/examples/dijkstra.response.json": "2bf3e70b706fc2437c35b73e0d7c80f3dbd00342c005f4a2bdb6c942951e5401",
-    "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
+    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-ALG-000001.md": "6190a3b855299a9cf699ff8f4cd9169113a0f058aeb278e6474a50db3fdbdd0f",
     "knowledge/MC-KN-000001.md": "15f21990ac455f9970dd94e157ff8db48bb8caf9377e2335925534126d275d2a",
@@ -67,6 +67,7 @@
     "tests/test_registry.py": "d1656a6b64a7b1df7a53c02d147f4be31a92200676278f1a73adec68fd6f2891",
     "tests/test_service.py": "6b3ff6abfd55f3e23ede29245918f4b65ddbfe5576e2a5c0f380a50c58889b42",
     "verification/record.schema.json": "599d8c541cb6b4219a07319b0f780b82709f4a8f67e953ac687a9c271b3cfc28",
-    "verification/standard.md": "82a3ac96fcd7d3f093e52c110c8467b7439e40f2fa209531788d191a06eeeae3"
+    "verification/standard.md": "82a3ac96fcd7d3f093e52c110c8467b7439e40f2fa209531788d191a06eeeae3",
+    "tests/test_extended_contract.py": "4774df0e5eda43528820a9e6c7e693f38645c7bb00044cba80cb99c96209dbdb"
   }
 }

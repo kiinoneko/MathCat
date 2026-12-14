@@ -20,7 +20,7 @@ METHODS = {
     "linear": ("MC-KN-000002", linear, ["大規模系には数値分解を検討。"]),
     "cauchy_schwarz": ("MC-KN-000001", cauchy_schwarz, ["Hölderの不等式（未実装）"]),
     "dijkstra": ("MC-ALG-000001", dijkstra, ["探索順はnetworksのbfs、負辺ありならbellman_ford"]),
-    "quadratic_potential": ("MC-MOD-000001", quadratic_potential, ["非対角正定値二次形式、非凸ポテンシャル（いずれも未実装）"]),
+    "quadratic_potential": ("MC-MOD-000001", quadratic_potential, ["一般対称二次目的の評価はoptimizationのquadratic"]),
 }
 
 
@@ -63,12 +63,15 @@ def handle(request):
         result = function(**request["data"])
     except (TypeError, ValueError, OverflowError) as exc:
         return error(response, "invalid_input", str(exc))
+    precision = "入力のint/float値を有理数として厳密計算。"
+    if function not in (cauchy_schwarz, quadratic_potential, dijkstra, networks):
+        precision = "入力を有理数化し記号計算。根号・複素数等の式は表示用で実行不可。"
     response.update(
         status="ok", result=result, knowledge_ids=[identifier],
         conditions=record["conditions"],
         code_refs=[record["implementation"]["path"] + ":" + record["implementation"]["symbol"]],
         verification_refs=[record["verification"]["record"]],
-        uncertainty=["入力のint/float値を有理数として厳密計算。十進小数の意図と二進float値の差、測定誤差は補正しない。",
+        uncertainty=[precision + "十進小数の意図と二進float値の差、測定誤差は補正しない。",
                      "依頼元contextは申告であり、実証的妥当性・因果関係は検証していない。"],
         limitations=record["limitations"], alternatives=alternatives,
     )

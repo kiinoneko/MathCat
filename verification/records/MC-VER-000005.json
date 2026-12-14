@@ -26,15 +26,18 @@
     "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/probability.py": "4141f95f7003af1d275f844ae4c1876f3befdd3f762020d1140d0dacc0f71538",
-    "implementations/service.py": "80b3c1378d1fc3d5e485f33f255fd8eac1103e2dd8113cdd21c0a64f107bb0ca",
+    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
+    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000005.md": "5ea32e44f4454f58f2e5bfa16cb17ac912485ed15ea9179aea057127d59c2d64",
     "knowledge/records/MC-KN-000005.json": "e75b474a09bcc5e74960cd0598460800a4b84c13a6bd3f537f68caca965ec529",
     "proofs/MC-KN-000005.md": "cf36c9ad9580aefb3790c1465d2dc70c789478e2ce816c83702292cc88145681",
     "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
     "sources/catalog.json": "8fb565dfce4d10e70651c3ade503b06b2357f1d293b89493093ff2a8b2c43ca4",
-    "tests/test_probability.py": "372b2fc14a019550324a3be33351e45b0e83e20f3d2f0496434fe49e80525f17"
+    "tests/test_probability.py": "372b2fc14a019550324a3be33351e45b0e83e20f3d2f0496434fe49e80525f17",
+    "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
+    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "tests/test_extended_contract.py": "4774df0e5eda43528820a9e6c7e693f38645c7bb00044cba80cb99c96209dbdb"
   }
 }

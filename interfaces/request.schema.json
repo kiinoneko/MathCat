@@ -194,6 +194,586 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "linear"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "vectors"
+                    ]
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "add",
+                      "multiply"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "b": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "a",
+                  "b"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "det",
+                      "eigen"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "a"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "solve"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "b": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "a",
+                  "b"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "networks"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "adjacency",
+                      "connected",
+                      "floyd_warshall"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "bfs",
+                      "dfs",
+                      "bellman_ford"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "calculus"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 12
+                  }
+                }
+              },
+              "point": {
+                "$ref": "#/$defs/vector",
+                "maxItems": 5
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              }
+            },
+            "required": [
+              "terms",
+              "point",
+              "order"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "probability"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "conditional"
+                    ]
+                  },
+                  "joint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "given": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "op",
+                  "joint",
+                  "given"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "bayes"
+                    ]
+                  },
+                  "prior": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "likelihood": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "false_positive": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "op",
+                  "prior",
+                  "likelihood",
+                  "false_positive"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "moments"
+                    ]
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "weights": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "x"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "optimization"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "lp"
+                    ]
+                  },
+                  "c": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "a": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "$ref": "#/$defs/vector"
+                    }
+                  },
+                  "b": {
+                    "type": "array",
+                    "minItems": 0,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "lower": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "upper": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "c",
+                  "a",
+                  "b",
+                  "lower",
+                  "upper"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "quadratic"
+                    ]
+                  },
+                  "q": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "c": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "q",
+                  "c",
+                  "x"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "descent"
+                    ]
+                  },
+                  "q": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "c": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "step": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "iterations": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "op",
+                  "q",
+                  "c",
+                  "x",
+                  "step",
+                  "iterations"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "metrics"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "axioms"
+                    ]
+                  },
+                  "table": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "table"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "manhattan",
+                      "euclidean"
+                    ]
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "weights": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "minkowski"
+                    ]
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "p": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "weights": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "x",
+                  "y",
+                  "p"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
     }
-  ]
+  ],
+  "$defs": {
+    "vector": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number"
+      }
+    },
+    "matrix": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/vector"
+      }
+    },
+    "graph": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    }
+  }
 }
