@@ -1452,6 +1452,35 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "game"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "row": {
+                "$ref": "#/$defs/matrix"
+              },
+              "column": {
+                "$ref": "#/$defs/matrix"
+              }
+            },
+            "required": [
+              "row",
+              "column"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

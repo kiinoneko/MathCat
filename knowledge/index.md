@@ -6,12 +6,12 @@
 
 | 目的 | 候補数 | 計算可能な候補 | 検索キー |
 |---|---:|---:|---|
-| [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
+| [構造を把握する](problems/structure.md) | 13 | 5 | `structure` |
 | [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
 | [変化を分析する](problems/change.md) | 13 | 7 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
-| [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
+| [最適解を求める](problems/optimum.md) | 7 | 6 | `optimum` |
 | [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
 | [論理的矛盾を検出する](problems/logic.md) | 9 | 2 | `logic` |
 
@@ -58,7 +58,7 @@
 | 情報理論 | [有限離散エントロピーの連鎖律](relations.md#mc-kn-000030) | 理論のみ |
 | 確率過程 | [有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031) | 理論のみ |
 | 位相数学 | [距離から生成される位相と開集合の公理](relations.md#mc-kn-000034) | 理論のみ |
-| ゲーム理論 | [二人零和ゲームの純粋戦略と鞍点](relations.md#mc-kn-000036) | 理論のみ |
+| ゲーム理論 | [二人零和ゲームの純粋戦略と鞍点](relations.md#mc-kn-000036) | `game` |
 | 力学系 | [一次元線形反復の固定点と安定性](relations.md#mc-kn-000037) | `dynamics` |
 
 ## 手元で絞り込む

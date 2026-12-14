@@ -223,3 +223,13 @@ float64 の固定刻み近似。32次元以下。固定刻み陽解法で硬い�
 一次元で rate=r, offset=b とし、離散更新または連続変化率を rx+b とする。states は initial から整数時刻0〜steps（最大100）。equilibria は unique, all, none、point は一意時のみ。stability は asymptotic, neutral（安定だが漸近安定でない）, unstable、平衡なしなら null。
 
 有理数または記号指数式。定係数の自律系。巨大分数では桁数制限あり。 連立系の軌道は initial_value。
+
+## 支配戦略・純粋ナッシュ均衡・パレート効率（game）
+
+[MC-KN-000036](../knowledge/MC-KN-000036.md) · [導出](../proofs/MC-KN-000036.md) · [検査](../verification/records/MC-VER-000036.json)
+
+`row:m column:m`
+
+同じ形の二つの利得表で両者とも自分の値を最大化。dominant_rows, dominant_columns は常に最適な戦略（同率可）。pure_nash は相互最適応答、efficient は純粋結果間の非支配組。添字は0始まり。
+
+有理数による厳密計算。400組まで。空リストは純粋均衡なし。複数解もあり得る。均衡は現実の行動予測ではない。 零和なら行利得の負を列利得にする。

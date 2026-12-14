@@ -6,23 +6,25 @@
   ],
   "reviewer": "Codex AI による自己点検",
   "independent_review": false,
-  "proof_check": "行最小・列最大の向きと鞍点の必要十分性を両方向で点検。",
+  "proof_check": "行最小・列最大の向きと鞍点の必要十分性を両方向で点検。 支配戦略・純粋ナッシュ均衡・パレート効率の導出と適用条件を確認。",
   "source_check": "MC-SRC-000022 定義2.4.1。有限行列での最大最小値の一致条件を導出。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
+  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 囚人のジレンマで非効率均衡、同点複数、異形拒否。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m unittest discover -s tests -p test_notation.py"
+    "python -m unittest discover -s tests -p test_notation.py",
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
     "第三者査読・形式証明なし。例は証明を代替しない。現実のデータへの妥当性は未評価。"
   ],
   "artifacts": {
-    "knowledge/records/MC-KN-000036.json": "8a216cd6a3aa5af498936683d5a1e8c982a1c09c4878b1f47bf950d4c21c2a01",
-    "knowledge/MC-KN-000036.md": "13d77f8fc256107e4aa874dd36cff4be66b259536f72012467752d43972479bb",
-    "proofs/MC-KN-000036.md": "c82fcded2e70c04e2f043b33a42935f5399092f822e8a5b347ac4b9a52dde6f0",
-    "knowledge/connections/MC-KN-000036.json": "6d7a9fd6042303adb6dabc2bafa14d2f3a0631603ddcecf3f3e0665425b4a79d",
+    "knowledge/records/MC-KN-000036.json": "37142ba53d742d98813e928d6082b23d93bf2981ce70141fa482ba3f786cbd2d",
+    "knowledge/MC-KN-000036.md": "800e6cab04241ca64ce93906e268b6fdb72eb7de5802e50ba914e807989d7184",
+    "proofs/MC-KN-000036.md": "33b31c00c618884c27b736695fbe5f2bb5c85738fe5778b61d2776766ac17d3b",
+    "knowledge/connections/MC-KN-000036.json": "916c1b01507470dd8327a8ee700c4a5a7c80344624365965ffd1dc912d63f37d",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
     "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
@@ -34,6 +36,16 @@
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
     "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75"
+    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
+    "implementations/game.py": "be24591b40d8cadd327e9038bec8faaa85551a0e34108c884c9e3efb78fddb4f",
+    "tests/test_game.py": "1ff46bd66d76ac75aa283806f3951ef3353775fe1421b7979aea1bf2de855c43",
+    "interfaces/applied.md": "75b9be5cb92c72b7250f5093f8be2ccf6dff59aa47b46ad37217a2c4186b0cf9",
+    "implementations/service.py": "e1fff338f28e7282fa1d899cce7bbaf7ff72f1e0643a10d3deea68f5ad5a631b",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "interfaces/request.schema.json": "ed3bc5c99af6002f90ac1989ea98b6664107bc85affead5902129163181bee83",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"
   }
 }
