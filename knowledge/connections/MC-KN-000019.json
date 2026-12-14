@@ -1,0 +1,20 @@
+{
+  "id": "MC-KN-000019",
+  "field": "組合せ数学",
+  "inputs": "因子の数と二つの値、または選ぶ位置の個数",
+  "problems": {
+    "structure": "順序を無視した選択肢の数や展開係数を求めたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000008": "有限集合とその部分集合を使って積の選択を数える。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "係数だけならパスカルの漸化式で求められる。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§14.5、定理14.6.4（二項定理）。"
+  }
+}
