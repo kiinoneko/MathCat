@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-ALG-000002",
+  "kind": "algorithm",
+  "name": "有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法",
+  "classification": {
+    "local": [
+      "MC-TAX-discrete"
+    ],
+    "msc2020": [
+      "05"
+    ],
+    "granularity": "root"
+  },
+  "definition": "有限頂点集合Vと辺集合E⊆V×V、実重みw。隣接行列は直接辺を表す。幅優先・深さ優先探索、弱・強連結判定、重み和最小化。手順は algorithms/graph.md。",
+  "formulas": [
+    "A_{ij}=w(i,j)\\ ((i,j)\\in E)",
+    "d_t(v)=\\min(\\{d_{t-1}(v)\\}\\cup\\{d_{t-1}(u)+w(u,v):(u,v)\\in E\\})",
+    "D^k_{ij}=\\min(D^{k-1}_{ij},D^{k-1}_{ik}+D^{k-1}_{kj})"
+  ],
+  "conditions": [
+    "非空、全頂点を宣言、多重辺なし。",
+    "単一始点は到達可能な負閉路なし、全対は全域で負閉路なし。"
+  ],
+  "assumptions": [
+    "有限の実数入力。単位と尺度の整合は利用者が確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-ALG-000002.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "有向重み付き有限グラフ。"
+  ],
+  "limitations": [
+    "探索順は隣接順に依存。負閉路時は部分解を返さない。"
+  ],
+  "counterexamples": [
+    "重み−1の自己辺は反復で下限なし。",
+    "a→bだけなら弱連結だが強連結でない。"
+  ],
+  "examples": [
+    {
+      "description": "負辺",
+      "input": {
+        "op": "bellman_ford",
+        "graph": {
+          "a": {
+            "b": -1
+          },
+          "b": {}
+        },
+        "source": "a"
+      },
+      "expected": {
+        "distances": {
+          "a": "0",
+          "b": "-1"
+        }
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/networks.py",
+    "symbol": "networks",
+    "method": "キュー・スタック、Fractionによる緩和。欠辺・未到達はnull。"
+  },
+  "related": [
+    "MC-ALG-000001"
+  ],
+  "applications": [
+    "依存関係・輸送網・概念地形上の遷移。"
+  ],
+  "sources": [
+    "MC-SRC-000006"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000003.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第002号で範囲を限定し登録。"
+    }
+  ]
+}

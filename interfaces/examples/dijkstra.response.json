@@ -40,7 +40,7 @@
     "有理数算術のコストはビット長に依存。大規模用の性能保証なし。"
   ],
   "alternatives": [
-    "単位重みならBFS、負辺ありならBellman–Ford（いずれも未実装）"
+    "探索順はnetworksのbfs、負辺ありならbellman_ford"
   ],
   "errors": []
 }

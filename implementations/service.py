@@ -4,12 +4,14 @@ import sys
 from jsonschema import ValidationError
 from .core import cauchy_schwarz, dijkstra, quadratic_potential
 from .linear import linear
+from .networks import networks
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "networks": ("MC-ALG-000002", networks, ["非負重みの単一始点はdijkstra。"]),
     "linear": ("MC-KN-000002", linear, ["大規模系には数値分解を検討。"]),
     "cauchy_schwarz": ("MC-KN-000001", cauchy_schwarz, ["Hölderの不等式（未実装）"]),
-    "dijkstra": ("MC-ALG-000001", dijkstra, ["単位重みならBFS、負辺ありならBellman–Ford（いずれも未実装）"]),
+    "dijkstra": ("MC-ALG-000001", dijkstra, ["探索順はnetworksのbfs、負辺ありならbellman_ford"]),
     "quadratic_potential": ("MC-MOD-000001", quadratic_potential, ["非対角正定値二次形式、非凸ポテンシャル（いずれも未実装）"]),
 }
 

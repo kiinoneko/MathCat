@@ -1,0 +1,41 @@
+{
+  "id": "MC-VER-000003",
+  "date": "2026-12-14",
+  "target_ids": [
+    "MC-ALG-000002"
+  ],
+  "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
+  "independent_review": false,
+  "proof_check": "探索の閉包、辺数と中継点による帰納、負閉路検出を点検。",
+  "source_check": "SciPy 1.17.0 scipy.sparse.csgraph breadth_first_order, depth_first_order, connected_components, bellman_ford, floyd_warshall（配布版参照、歴史的原著未確認）",
+  "implementation_check": "探索順・連結性・負閉路と2法の一致、非負時のDijkstra照合。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+  ],
+  "result": "pass",
+  "limitations": [
+    "AI自己点検であり独立査読・機械形式証明ではない",
+    "数値検査の有限ケースは一般の数学的証明を代替しない",
+    "二進floatの十進意図と測定誤差は補正しない。実証対象なし。"
+  ],
+  "artifacts": {
+    "algorithms/graph.md": "f2352797af56db9345c51c4225996ae5ca321551ea597b0626d4c1d6e6fc444a",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/networks.py": "fd2954f4489a3e127e078790a4fb6914c617c9a18b8a4096e6f785069cc63c10",
+    "implementations/service.py": "a8c1e21e3d50763ca0cb1113019944a411c1f7e7ef58482be750aae7f34006a3",
+    "interfaces/extended.md": "9a445a20238c7b788f9d936d05a5c0177cbaef050a79ffcbc702b12868ee5312",
+    "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "knowledge/MC-ALG-000002.md": "8cce647dce3eda982a3e0a5efe2c86f728231ad7882a638f7d4aea8bad246770",
+    "knowledge/records/MC-ALG-000002.json": "94ac1cf0e41a7508c82fa11ac1cc14f57a992bde805914e07dfdb697af011e51",
+    "proofs/MC-ALG-000002.md": "d5d94c869419c5023c9bf45009e7937b4532f2b6051823e1ab9d64b2b79a4188",
+    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "sources/catalog.json": "358f82ae105bd3a7265259d5453bab5ff85270998c2723771ec607d322ab3754",
+    "tests/test_networks.py": "889634c63e2b5427a6fe1713af934288137094c159812886cb8c427b5c32f8d8"
+  }
+}

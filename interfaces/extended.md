@@ -5,3 +5,7 @@
 ## linear
 
 op と次の引数を渡す。vectors(x,y) は和・差・内積と各2ノルム。add(a,b) と multiply(a,b) は行列和と積。det(a) は行列式、solve(a,b) は正則系の解（bはベクトル）、eigen(a) は2次以下で複素固有値、代数的重複度と固有空間の基底ベクトル列。基底の規格化・順序は保証しない。
+
+## networks
+
+graph はDijkstraと同形で負辺可。op は adjacency（vertices 順の重み行列、辺なしはnull）、connected（弱・強連結）、bfs / dfs（探索順）、bellman_ford（単一始点距離）、floyd_warshall（全点対距離）。探索と単一始点だけ source を要求。隣接先は受信順で訪問。距離のnullは未到達。対象負閉路はinvalid_input。

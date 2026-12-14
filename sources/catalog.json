@@ -68,6 +68,19 @@
       "role": "reference_documentation",
       "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
       "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000006",
+      "title": "SciPy 1.17.0 scipy.sparse.csgraph",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/sparse.csgraph.html",
+      "locator": "breadth_first_order, depth_first_order, connected_components, bellman_ford, floyd_warshall",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }
