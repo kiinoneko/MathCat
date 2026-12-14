@@ -1,14 +1,52 @@
 # MathCat
+
 数学を蓄積し、あらゆる学問を接続する
 
-数学的知識・証明・モデル・アルゴリズムを蓄積・検証し、あらゆる学問に数理的手段を提供する独立した専門機関です。特定分野・産業・政治思想・用途に従属しません。
+数学的知識・証明・モデル・アルゴリズムを蓄積・検証し、あらゆる学問に数理的手段を提供する独立した専門機関です。特定の学問・産業・政治思想・用途に従属しません。
 
-第001号に基づき基盤を段階整備中です。全数学の知識収集ではなく、将来の拡張に耐える基盤を今回の対象とします。
+**設立指令 第001号：基盤整備完了（v0.1.0、2026-12-14）。** 数学全般を段階的に収容できる分類・登録・検証・外部連携の仕組みと、3件の試験登録を提供します。全数学の知識収集を完了したという意味ではありません。
 
-- [基本規程](governance/charter.md)
-- [基本仕様](governance/specification.md)
-- [作業規程](AGENTS.md)
-- [指令の要件対応](operations/directive-001.md)
-- [進捗](operations/progress.md)・[未解決事項](operations/issues.md)
+## 案内
 
-数学的証明、実装検査、数値実験、現実の実証を区別します。モデル内の仮定から得た結論は、現実の因果関係の証明ではありません。
+| 目的 | 参照先 |
+|---|---|
+| 目的・禁止事項 | [基本規程](governance/charter.md)・[AGENTS.md](AGENTS.md) |
+| 全体設計・配置 | [基本仕様](governance/specification.md) |
+| 数学の分類 | [MSC2020との対応](taxonomy/README.md)（63大分類、独自12区分） |
+| 知識を登録する | [標準登録規格](governance/registration.md)・[JSON Schema](governance/knowledge.schema.json) |
+| 発見を持ち込む | [受付工程](inbox/README.md)・[受付テンプレート](inbox/template.json) |
+| 正当性・実装を検証する | [検証規格](verification/standard.md)・[検証記録](verification/records/MC-VER-000001.json) |
+| 他のリポジトリから使う | [外部連携仕様](interfaces/README.md)・[実装仕様](implementations/README.md) |
+| 概念的地形を作る | [地形モデル仕様](models/terrain-framework.md)・[応用例](applications/abstract-state-example.md) |
+| 指令と進捗 | [要件対応](operations/directive-001.md)・[進捗](operations/progress.md)・[設立報告](operations/establishment-report-001.md) |
+| 未解決事項 | [課題台帳](operations/issues.md) |
+
+## 試験登録
+
+| ID | 内容 | 実装 |
+|---|---|---|
+| [MC-KN-000001](knowledge/MC-KN-000001.md) | 実数有限次元のCauchy–Schwarz不等式 | 内積平方・上界・差 |
+| [MC-ALG-000001](knowledge/MC-ALG-000001.md) | 非負重みのDijkstra法 | 距離・最短路の前駆頂点 |
+| [MC-MOD-000001](knowledge/MC-MOD-000001.md) | 対角二次ポテンシャル | 値・勾配・重み感度・最小点 |
+
+数学的証明、実装検査、数値実験、現実の実証を区別します。試験登録の検証はAIによる自己点検で、独立査読・機械形式証明は未実施。地形モデルの重みと状態は説明用の仮定であり、現実の因果関係の証明ではありません。
+
+## 再現手順
+
+Python 3.11以上。リポジトリのルートで実行します。
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+python -m implementations.registry
+python -m implementations.render --check
+python -m implementations.service < interfaces/examples/dijkstra.request.json
+```
+
+Windowsでは環境の有効化を `.venv\Scripts\activate` に読み替えます。結果は [出力例](interfaces/examples/dijkstra.response.json) と一致します。数値結果は有理数文字列、未到達距離はnull。成功時終了コード0、入力不正・未対応・検証欠損は2です。
+
+GitHub ActionsでもPython 3.11/3.12の検査を設定しています。各コミットの実行状態はActionsで確認してください。登録Schemaと出典・証跡を検査する仕組みは数学的証明の自動認定器ではありません。
+
+MathCat独自成果の配布ライセンスは未指定です。第三者の原典・教材は出典台帳で管理し、本文・動画・字幕を無断転載しません。

@@ -62,8 +62,10 @@
     "sources/catalog.json": "f07e340cdf653b6e6338a53dea477ce948712e1028bf4e80aa4a84465f109448",
     "taxonomy/README.md": "c11e9c448df2ff698ac2bd3b581cf85af483620bed2f37457510f0fd3c395113",
     "taxonomy/msc2020-crosswalk.json": "2088d87fc26e44c5bfdf879caa2d856ed04eea75b70b0e8e73e09bdf393b1926",
-    "tests/README.md": "c3469027a6d52aece29d552b9b245b7e98067ec73428fea8168903e859ec7ccf",
+    "tests/README.md": "e837c8a544b5cbe3aaf5ab8e719a577a940fb945a8cb0a6edcdd2e3ee28d3114",
     "tests/test_math.py": "e37df8939689aef14cfd07acca07b666e3d3f69431e7200c3e098134c385df1a",
+    "tests/test_registry.py": "d1656a6b64a7b1df7a53c02d147f4be31a92200676278f1a73adec68fd6f2891",
+    "tests/test_service.py": "6b3ff6abfd55f3e23ede29245918f4b65ddbfe5576e2a5c0f380a50c58889b42",
     "verification/record.schema.json": "599d8c541cb6b4219a07319b0f780b82709f4a8f67e953ac687a9c271b3cfc28",
     "verification/standard.md": "82a3ac96fcd7d3f093e52c110c8467b7439e40f2fa209531788d191a06eeeae3"
   }
