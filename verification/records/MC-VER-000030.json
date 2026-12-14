@@ -40,11 +40,11 @@
     "tests/test_information.py": "078bff1d3dc3d20fe47583579e9e45317350d9e9f02738b7daf747f69a83c14b",
     "implementations/information.py": "9b5b74376411db9c521de200e941ebeaee829d5cd40647bebf0edfdc161fea86",
     "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
-    "interfaces/applied.md": "62ef5ae89df7961979e93c057d7d67cb82b142e7f784df4d8e501b24d2e442ac",
+    "interfaces/applied.md": "fa17d43307ad4cf2277da0dd6aeb111270a98c46412766a3523881f774630b7c",
     "implementations/service.py": "b7ee088edb90c4f2d288b8989f3b8bbbe8d2a849fb40bad227b57b0ac8f5a222",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "bcddc4fe0f3dcceaeb2ed2b452b13c23ed340bac5da86628fb478f3824839b4b",
+    "interfaces/request.schema.json": "6da5d2783ac1bf11849179a2855b0f2f6f982916e6913531b81859aeaeb151d5",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"

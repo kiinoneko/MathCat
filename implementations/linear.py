@@ -43,6 +43,8 @@ def eigen(a):
 
 
 def linear(op, **data):
+    if op == "general_eigen":
+        return _general_eigen(**data)
     if op in ("symmetric_eigen", "condition"):
         return _spectral(op, **data)
     if op in ("add", "multiply"):
@@ -69,3 +71,22 @@ def _spectral(op, a):
     values, q = np.linalg.eigh(m)
     return {"values": values.tolist(), "vectors": q.tolist(),
             "residual": float(np.linalg.norm(m @ q - q*values))}
+
+
+@checked
+def _general_eigen(a):
+    import numpy as np
+    from .numeric import array
+    m = array(a, 2)
+    if m.shape[0] != m.shape[1] or len(m) > 256:
+        raise ValueError("square matrix of order at most 256 required")
+    values, v = np.linalg.eig(m)
+    error = float(np.linalg.norm(m@v-v*values))
+    s = np.linalg.svd(v, compute_uv=False)
+    usable = s[-1] > np.sqrt(np.finfo(float).eps)*s[0]
+
+    def parts(z):
+        return {"real": z.real.tolist(), "imag": z.imag.tolist()}
+
+    return dict(values=parts(values), vectors=parts(v), residual=error,
+                inverse=parts(np.linalg.inv(v)) if usable else None)

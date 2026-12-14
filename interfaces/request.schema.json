@@ -311,6 +311,24 @@
                   "a"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "general_eigen"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "a"
+                ],
+                "additionalProperties": false
               }
             ]
           }

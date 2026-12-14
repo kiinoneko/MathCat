@@ -283,3 +283,13 @@ KL は底2のfloat64。KL は非対称で距離ではない。情報利得は因
 同じ推移行列、0始まりの開始番号 start、0〜1万段、符号なし64ビット種。stationary は閉じた通信類ごとの極端な定常分布のリスト、trajectory は初期点を含むランダムウォーク。
 
 定常分布は有理数、経路はPCG64とfloat64。定常分布はリストの任意の凸結合。周期性による非収束や、微小遷移の丸めに注意。 単一試行と比較するには markov の多段分布。
+
+## 一般実正方行列の複素固有対と分解（linear）
+
+[MC-KN-000002](../knowledge/MC-KN-000002.md) · [導出](../proofs/MC-KN-000002.md) · [検査](../verification/records/MC-VER-000002.json)
+
+`op:general_eigen a:m`
+
+256次以下。values と列固有ベクトル vectors は実部 real と虚部 imag に分離。residual は AV−VΛ の Frobenius ノルム。固有ベクトル行列の最小特異値が最大値の√ε倍以下なら inverse は null、それ以外は数値逆行列。
+
+general_eigen はfloat64とcomplex128。小残差でも固有値の前進誤差や対角化可能性は保証できない。重根付近の判定は目安。 対称なら symmetric_eigen、小さい行列なら eigen。

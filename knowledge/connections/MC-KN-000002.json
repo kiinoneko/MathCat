@@ -1,9 +1,9 @@
 {
   "id": "MC-KN-000002",
   "field": "線形代数学",
-  "inputs": "行列と演算名、必要に応じて右辺または第2の行列・ベクトル 実対称固有値分解・条件数 は op:symmetric_eigen/condition a:m。",
+  "inputs": "行列と演算名、必要に応じて右辺または第2の行列・ベクトル 実対称固有値分解・条件数 は op:symmetric_eigen/condition a:m。 一般実正方行列の複素固有対と分解 は op:general_eigen a:m。",
   "problems": {
-    "structure": "ベクトルの合成、連立方程式や固有方向を調べる。 主軸と摂動への弱さを調べたい。",
+    "structure": "ベクトルの合成、連立方程式や固有方向を調べる。 主軸と摂動への弱さを調べたい。 非対称な実行列で複素固有値と分解の可否を数値的に調べたい。",
     "relation": "同じ座標系で二つのベクトルの内積を取る。",
     "space": "座標を行列で変換する。"
   },
@@ -15,7 +15,8 @@
   "specializes": {},
   "alternatives": [
     "特異な系の自由度には階数・零化次数を調べる。",
-    "一般の実行列にはSVDで伸縮を調べる。"
+    "一般の実行列にはSVDで伸縮を調べる。",
+    "対称なら symmetric_eigen、小さい行列なら eigen。"
   ],
   "source_locators": {
     "MC-SRC-000005": "SymPy Matrix の dot, norm, det, eigenvects, LUsolve"
