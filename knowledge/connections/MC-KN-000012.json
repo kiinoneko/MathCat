@@ -1,0 +1,21 @@
+{
+  "id": "MC-KN-000012",
+  "field": "証明方法",
+  "inputs": "開始添字、命題、後者との関係",
+  "problems": {
+    "logic": "繰り返し手順で各段階の主張が保たれることを証明する。",
+    "structure": "段ごとに一つずつ増える個数の総和を求めたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000009": "帰納段階の含意だけでは基底の真偽が決まらない。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "この和なら正順と逆順を重ね、対の和 n+1 を数えてもよい。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§5.1 帰納法の原理と証明手順。"
+  }
+}

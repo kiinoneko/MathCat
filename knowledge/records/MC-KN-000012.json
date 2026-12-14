@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000012",
+  "kind": "theorem",
+  "name": "数学的帰納法と連続する整数の和",
+  "classification": {
+    "local": [
+      "MC-TAX-foundations",
+      "MC-TAX-algebra"
+    ],
+    "msc2020": [
+      "03",
+      "11"
+    ],
+    "granularity": "root"
+  },
+  "definition": "非負整数についての命題 P(n) を示すには、出発点での成立と、任意の k で P(k) から P(k+1) を導けることを示す。 最初の n 個の正の整数の和は n と n+1 の積の半分である。",
+  "formulas": [
+    "\\sum_{j=1}^{n}j=\\frac{n(n+1)}2\\qquad(n\\in\\mathbb Z_{\\ge0})"
+  ],
+  "conditions": [
+    "n は非負整数。上端0の和は空和で値を0とする。"
+  ],
+  "assumptions": [
+    "帰納法の公理を使う。0を含み、元の後者も必ず含む非負整数の部分集合は、非負整数全体である。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000012.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "任意の段数に依存する有限和・反復の不変量。"
+  ],
+  "limitations": [
+    "有限個の代入結果だけでは任意の添字へのステップを示せない。"
+  ],
+  "counterexamples": [
+    "基底を省くと「n は負」は全ての非負整数で後者への含意を満たすが、結論は常に偽。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "n=4 の場合。",
+      "expected": "1+2+3+4=10 で 4×5/2=10 に一致。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000009"
+  ],
+  "applications": [
+    "繰り返し手順で各段階の主張が保たれることを証明する。",
+    "段ごとに一つずつ増える個数の総和を求めたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000012.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
