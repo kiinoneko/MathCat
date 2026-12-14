@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "example-graph-001",
+  "method": "dijkstra",
+  "data": {
+    "graph": {
+      "A": {
+        "B": 2,
+        "C": 7
+      },
+      "B": {
+        "C": 1
+      },
+      "C": {},
+      "D": {}
+    },
+    "source": "A"
+  },
+  "context": {
+    "purpose": "抽象的な状態間の最小コスト計算",
+    "assumptions": [
+      "有向辺の重みは固定の非負コスト",
+      "値は説明用の仮定である"
+    ],
+    "data_basis": "simulated",
+    "units": {
+      "edge_weight": "dimensionless"
+    }
+  }
+}
