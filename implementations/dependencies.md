@@ -7,3 +7,5 @@
 ## 第004号
 
 NumPy 2.3.5（BSD-3-Clause）を密行列分解と倍精度配列に使用。Python 3.11/3.12 で requirements-dev.txt を導入する。ライブラリは同梱しない。バイナリ配布時は各wheelのLICENSEに含まれるOpenBLAS等の通知も確認する。BLASやOS間で末尾桁、基底の符号、縮退部分空間の基底は変わり得る。
+
+SciPy 1.17.0（BSD-3-Clause）は統計分布・数値最適化に利用する。配布版のメタデータおよび scipy.stats.t の文書で標準化と分位点を確認。固定版の導入にはPython 3.11以上が必要。NetworkX と statsmodels は今回の小規模な計算では不要。

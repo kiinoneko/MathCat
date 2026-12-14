@@ -33,3 +33,13 @@ NumPy float64 の近似。各次元512以下。打切り後の部分空間で解
 symmetric_eigen は実対称行列に限り固有値 values、列固有ベクトル vectors、AQ−QΛ の Frobenius 残差 residual を返す。condition は長方形も可。2ノルム条件数を返し、least_squares と同じ閾値で数値的に階数不足なら null。
 
 symmetric_eigen と condition は float64 近似。各次元512以下。重根の基底は一意でない。 一般の実行列にはSVDで伸縮を調べる。
+
+## 標本平均・不偏分散と両側t推測（sample）
+
+[MC-KN-000027](../knowledge/MC-KN-000027.md) · [導出](../proofs/MC-KN-000027.md) · [検査](../verification/records/MC-VER-000027.json)
+
+`x:v null_mean?:f confidence?:f`
+
+n, mean, variance を返す。独立同分布の正規母集団・正の分散を仮定し標本分散が正なら、帰無平均と信頼係数（0と1の間）を両方指定。標準誤差、両側区間 interval、t統計量 statistic、両側 p_value、p値が有意水準を下回るか reject を返す。
+
+標本要約は有理数、推測はSciPy float64。信頼係数は反復抽出時の被覆率。p値は帰無仮説の確率ではない。 分布仮定を置けない標本比率には誤差上界を検討。

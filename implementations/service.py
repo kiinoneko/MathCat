@@ -11,9 +11,11 @@ from .optimization import optimization
 from .metrics import metrics
 from .linear_system import linear_system
 from .least_squares import least_squares
+from .sample import sample
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "sample": ("MC-KN-000027", sample, ["分布仮定を置けない標本比率には誤差上界を検討。"]),
     "least_squares": ("MC-KN-000016", least_squares, ["厳密な整合性には linear_system。"]),
     "linear_system": ("MC-KN-000015", linear_system, ["近似データには特異値による判断。"]),
     "metrics": ("MC-KN-000007", metrics, ["非対称な遷移費用には有向グラフ。"]),
