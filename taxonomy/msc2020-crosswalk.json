@@ -1,0 +1,268 @@
+{
+  "version": "0.1.0",
+  "scheme": "MSC2020",
+  "source_id": "MC-SRC-000001",
+  "coverage": "two-digit navigation; detailed codes added after source verification",
+  "msc_roots": [
+    "00",
+    "01",
+    "03",
+    "05",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "26",
+    "28",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "37",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "49",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "57",
+    "58",
+    "60",
+    "62",
+    "65",
+    "68",
+    "70",
+    "74",
+    "76",
+    "78",
+    "80",
+    "81",
+    "82",
+    "83",
+    "85",
+    "86",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "97"
+  ],
+  "categories": [
+    {
+      "id": "MC-TAX-foundations",
+      "name": "基礎・論理・数学文化",
+      "msc_roots": [
+        "00",
+        "01",
+        "03",
+        "97"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-algebra",
+        "MC-TAX-computation"
+      ]
+    },
+    {
+      "id": "MC-TAX-discrete",
+      "name": "離散構造",
+      "msc_roots": [
+        "05",
+        "06"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-algebra",
+        "MC-TAX-optimization"
+      ]
+    },
+    {
+      "id": "MC-TAX-algebra",
+      "name": "代数・数論",
+      "msc_roots": [
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "22"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-geometry",
+        "MC-TAX-analysis"
+      ]
+    },
+    {
+      "id": "MC-TAX-analysis",
+      "name": "解析",
+      "msc_roots": [
+        "26",
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-dynamics",
+        "MC-TAX-geometry"
+      ]
+    },
+    {
+      "id": "MC-TAX-dynamics",
+      "name": "方程式・時間発展",
+      "msc_roots": [
+        "34",
+        "35",
+        "37",
+        "39"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-analysis",
+        "MC-TAX-probability"
+      ]
+    },
+    {
+      "id": "MC-TAX-geometry",
+      "name": "幾何・位相",
+      "msc_roots": [
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "57",
+        "58"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-algebra",
+        "MC-TAX-analysis"
+      ]
+    },
+    {
+      "id": "MC-TAX-probability",
+      "name": "確率・統計",
+      "msc_roots": [
+        "60",
+        "62"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-analysis",
+        "MC-TAX-computation"
+      ]
+    },
+    {
+      "id": "MC-TAX-computation",
+      "name": "数値計算・計算科学",
+      "msc_roots": [
+        "65",
+        "68"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-discrete",
+        "MC-TAX-optimization"
+      ]
+    },
+    {
+      "id": "MC-TAX-optimization",
+      "name": "最適化・制御",
+      "msc_roots": [
+        "49",
+        "90",
+        "93"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-dynamics",
+        "MC-TAX-games"
+      ]
+    },
+    {
+      "id": "MC-TAX-physics",
+      "name": "物理・宇宙・地球の数理",
+      "msc_roots": [
+        "70",
+        "74",
+        "76",
+        "78",
+        "80",
+        "81",
+        "82",
+        "83",
+        "85",
+        "86"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-analysis",
+        "MC-TAX-dynamics"
+      ]
+    },
+    {
+      "id": "MC-TAX-games",
+      "name": "意思決定・社会・生命の数理",
+      "msc_roots": [
+        "91",
+        "92"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-probability",
+        "MC-TAX-optimization"
+      ]
+    },
+    {
+      "id": "MC-TAX-information",
+      "name": "情報・通信の数理",
+      "msc_roots": [
+        "94"
+      ],
+      "mapping_relation": "navigation_group",
+      "related": [
+        "MC-TAX-discrete",
+        "MC-TAX-probability"
+      ]
+    }
+  ]
+}

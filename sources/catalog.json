@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "MC-SRC-000001",
+      "title": "Mathematics Subject Classification 2020",
+      "authors": [
+        "Mathematical Reviews",
+        "zbMATH"
+      ],
+      "url": "https://msc2020.org/MSC_2020.pdf",
+      "locator": "p.1 two-digit code list; https://msc2020.org/ overview",
+      "accessed": "2026-12-14",
+      "role": "classification_authority",
+      "original_status": "official classification",
+      "rights": "CC BY-NC-SA 4.0; https://creativecommons.org/licenses/by-nc-sa/4.0/; code references only, no copied classification prose"
+    }
+  ]
+}
