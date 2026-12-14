@@ -10,6 +10,8 @@
 
 **拡充指令 第003号（2026-12-15）** 30分野から理論30件を追加し、計39件を登録しました。既存の9件には計算機能があります。[拡充報告書](operations/report-003.md)で各段階の検査と残件を確認できます。
 
+**拡充指令 第004号**　39件の知識のうち23件で計算できます。[分野別の達成範囲と残件](operations/report-004.md)・[追加手法の入力と結果](interfaces/applied.md)を参照してください。
+
 ## 数学の手法を探す
 
 [目的・分野から探す](knowledge/index.md)　[知識のつながりをたどる](knowledge/relations.md)
@@ -57,6 +59,13 @@ python -m implementations.service < interfaces/examples/dijkstra.request.json
 ```
 
 Windowsでは環境の有効化を `.venv\Scripts\activate` に読み替えます。結果は [出力例](interfaces/examples/dijkstra.response.json) と一致します。この例の数値結果は有理数文字列、未到達距離はnull。成功時終了コード0、入力不正・未対応・検証欠損は2です。
+
+例えば、2状態間を移動する確率が一定なら以下のように候補を調べ、[例](interfaces/examples/markov.request.json)を実行できます。初期状態から毎回確率1/2で吸収状態へ移るとき、3段後の分布は `["1/8", "7/8"]` です。
+
+```sh
+python -m implementations.explore --field 確率過程 --implemented
+python -m implementations.service < interfaces/examples/markov.request.json
+```
 
 知識や接続データの変更後は `python -m implementations.render` と `python -m implementations.catalog` で表示を更新します。
 
