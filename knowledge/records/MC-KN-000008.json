@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000008",
+  "kind": "theorem",
+  "name": "有限集合の和と包除原理",
+  "classification": {
+    "local": [
+      "MC-TAX-foundations",
+      "MC-TAX-discrete"
+    ],
+    "msc2020": [
+      "03",
+      "05"
+    ],
+    "granularity": "root"
+  },
+  "definition": "集合は要素への所属で指定する。和集合は少なくとも一方、共通部分は両方に属する要素の集合。濃度は有限の場合の要素数を表す。 二つの有限集合の和の要素数は、個々の要素数の和から重なりを一度引いた数になる。",
+  "formulas": [
+    "\\lvert A\\cup B\\rvert=\\lvert A\\rvert+\\lvert B\\rvert-\\lvert A\\cap B\\rvert"
+  ],
+  "conditions": [
+    "A と B は有限。重複を判定する同一性の基準を共通に取る。"
+  ],
+  "assumptions": [
+    "外延性の公理により、同じ要素を持つ集合は等しい。有限な互いに素な集合の個数は加算できる。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000008.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "有限な二つのリストの重複除去。"
+  ],
+  "limitations": [
+    "各集合の要素数だけでは重なりが決まらない。"
+  ],
+  "counterexamples": [
+    "A=B={1} のとき単純に加えると2だが、和の要素数は1。自然数全体を両集合に取ると通常の整数の減算では扱えない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "A={1,2,3}, B={3,4} とする。",
+      "expected": "要素数は 3+2−1=4。和集合は {1,2,3,4}。"
+    }
+  ],
+  "implementation": null,
+  "related": [],
+  "applications": [
+    "重複を除いた総数を数えたい。",
+    "重なりを二回加算した集計を調べたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000008.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}

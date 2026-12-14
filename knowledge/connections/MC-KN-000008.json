@@ -1,0 +1,19 @@
+{
+  "id": "MC-KN-000008",
+  "field": "集合論",
+  "inputs": "二集合の要素、または両者の個数と共通部分の個数",
+  "problems": {
+    "structure": "重複を除いた総数を数えたい。",
+    "logic": "重なりを二回加算した集計を調べたい。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "要素を列挙できれば識別子で直接重複を除ける。三集合以上では高次の重複も確認する。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§14.9.1（2集合の和の計数）。"
+  }
+}
