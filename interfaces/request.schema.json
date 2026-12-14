@@ -292,6 +292,25 @@
                   "b"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "symmetric_eigen",
+                      "condition"
+                    ]
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "a"
+                ],
+                "additionalProperties": false
               }
             ]
           }

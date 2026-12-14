@@ -23,3 +23,13 @@
 行数と b の長さは同じ。u, singular, vt が薄い分解。cutoff = 最大次元×機械イプシロン×最大特異値を超える rank 個に限り、最小ノルム解 solution、射影 projection、残差2ノルム residual を返す。
 
 NumPy float64 の近似。各次元512以下。打切り後の部分空間で解く。 厳密な整合性には linear_system。
+
+## 実対称固有値分解・条件数（linear）
+
+[MC-KN-000002](../knowledge/MC-KN-000002.md) · [導出](../proofs/MC-KN-000002.md) · [検査](../verification/records/MC-VER-000002.json)
+
+`op:symmetric_eigen/condition a:m`
+
+symmetric_eigen は実対称行列に限り固有値 values、列固有ベクトル vectors、AQ−QΛ の Frobenius 残差 residual を返す。condition は長方形も可。2ノルム条件数を返し、least_squares と同じ閾値で数値的に階数不足なら null。
+
+symmetric_eigen と condition は float64 近似。各次元512以下。重根の基底は一意でない。 一般の実行列にはSVDで伸縮を調べる。

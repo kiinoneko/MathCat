@@ -1,19 +1,20 @@
 {
   "id": "MC-VER-000002",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "target_ids": [
     "MC-KN-000002"
   ],
   "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
   "independent_review": false,
-  "proof_check": "内積展開、消去と符号、特性式・重根の核を点検。",
+  "proof_check": "内積展開、消去と符号、特性式・重根の核を点検。 実対称固有値分解・条件数の導出と適用条件を確認。",
   "source_check": "SymPy 1.14.0 Matrix API Matrix.dot, norm, det, eigenvects, LUsolve（配布版参照、歴史的原著未確認）",
-  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
+  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 三次対称行列の既知固有値、残差、条件数、非対称拒否。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
@@ -25,20 +26,22 @@
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
     "implementations/dependencies.md": "8c679be5c77fd307c1bbb47649296c9d055a24d4de25b5936fb02b7c47435901",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
-    "implementations/linear.py": "af736534cc6d0f2e349aa70832501d8cabe2e8dd20d33560b630b29130658351",
+    "implementations/linear.py": "144acf2654f6c214ff48461bd779c2b1e24cf8bc3e61c307cc1d8783b79a6858",
     "implementations/service.py": "af0985b8e682878d0456972e10025244a67c8d1caee09172d3f4b66f35751ba7",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "1aebebfd31f5552490de2cbb685b5cf6f8aa258816afbacb849455f5ec7cbaa0",
+    "interfaces/request.schema.json": "618d195427bb305c777775ab006efa6a21d3f993e926893eb927e1e8d4292472",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
-    "knowledge/MC-KN-000002.md": "b60763db1f7f82dfd0a392b7a0c280e2cd1dac4a3837d72b0c73fc83d7b1d2cb",
-    "knowledge/records/MC-KN-000002.json": "0f060648adde7919dd8174d887aae837585e1381705d7a1335e39dd5159f9626",
-    "proofs/MC-KN-000002.md": "a52ef6424d3e15a9e925ef9649ce59967005719d5d0aec47d6898141676fc7c8",
+    "knowledge/MC-KN-000002.md": "f38641f92343948b8b1c043c621a256df10eb6e16f5290d9d70ac275c45a684f",
+    "knowledge/records/MC-KN-000002.json": "413d2573576729c60dd966117c7a5b33a85a533a2cb75e7fed5181a0389c43db",
+    "proofs/MC-KN-000002.md": "87793b7cdac289639b17efeb78e4e217719a2c8141f5dd1e9bc8139f629a7e60",
     "requirements-dev.txt": "833779814b0e69a2485609f314176fc1b2144664a83ba8e7c52b2141be2d3c40",
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
-    "tests/test_linear.py": "fbfd6519bb5648293f4a128db764935730cc0a387113d33a6dcc6047dc82c37f",
+    "tests/test_linear.py": "ff4b34d5684684f03fbb8bbad4f3e43e0e7ef5281719ef09257e4ebdf6849c05",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
     "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
-    "knowledge/connections/MC-KN-000002.json": "3160a89c8db5dc0f1fd1e01c2d81472203338a6c5681576a49effaab71865477"
+    "knowledge/connections/MC-KN-000002.json": "e61b565f97ce1a198e91756b47b0bf066aba0dd6459adee3369bd5afa06ea767",
+    "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
+    "interfaces/applied.md": "0f6bf367ae6ead8b1c9676fc94a848965f0612972df8b1f6ff7ac92a44bd15aa"
   }
 }

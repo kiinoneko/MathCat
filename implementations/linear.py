@@ -1,4 +1,5 @@
 """Exact finite-dimensional real linear algebra, with complex eigenspaces."""
+from .numeric import checked
 from .exact import column, matrix, rows_of, strings
 
 
@@ -42,9 +43,29 @@ def eigen(a):
 
 
 def linear(op, **data):
+    if op in ("symmetric_eigen", "condition"):
+        return _spectral(op, **data)
     if op in ("add", "multiply"):
         return matrices(operation=op, **data)
     operations = {"vectors": vectors, "det": determinant, "solve": solve, "eigen": eigen}
     if op not in operations:
         raise ValueError("unknown linear operation")
     return operations[op](**data)
+
+
+@checked
+def _spectral(op, a):
+    import numpy as np
+    from .numeric import array
+    m = array(a, 2)
+    if max(m.shape) > 512:
+        raise ValueError("dimensions above 512")
+    if op == "condition":
+        s = np.linalg.svd(m, compute_uv=False)
+        deficient = s[-1] <= max(m.shape)*np.finfo(float).eps*s[0]
+        return {"condition": None if deficient else float(s[0]/s[-1])}
+    if not np.array_equal(m, m.T):
+        raise ValueError("symmetric matrix required")
+    values, q = np.linalg.eigh(m)
+    return {"values": values.tolist(), "vectors": q.tolist(),
+            "residual": float(np.linalg.norm(m @ q - q*values))}

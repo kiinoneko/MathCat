@@ -33,3 +33,14 @@ class LinearTests(unittest.TestCase):
                      dict(op="multiply", a=[[1]], b=[[1], [2]]), dict(op="det", a=[["x"]]),
                      dict(op="eigen", a=[[0]*3]*3), dict(op="det", a=[[True]])]:
             self.assertEqual(handle(dict(req, method="linear", data=data))["status"], "invalid_input")
+
+    def test_spectral(self):
+        a = [[2, 1, 0], [1, 2, 0], [0, 0, 4]]
+        d = linear("symmetric_eigen", a=a)
+        self.assertLess(d["residual"], 1e-12)
+        for actual, expected in zip(d["values"], [1, 3, 4]):
+            self.assertAlmostEqual(actual, expected)
+        self.assertAlmostEqual(linear("condition", a=a)["condition"], 4)
+        self.assertIsNone(linear("condition", a=[[0]])["condition"])
+        with self.assertRaises(ValueError):
+            linear("symmetric_eigen", a=[[1, 2], [0, 1]])
