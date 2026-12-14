@@ -1,19 +1,20 @@
 {
   "id": "MC-VER-000004",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "target_ids": [
     "MC-KN-000004"
   ],
   "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
   "independent_review": false,
-  "proof_check": "二項係数と反復偏微分、二次項支配、退化反例を点検。",
+  "proof_check": "二項係数と反復偏微分、二次項支配、退化反例を点検。 一変数補間とニュートン法の導出と適用条件を確認。",
   "source_check": "SymPy 1.14.0 Poly.diff, Expr.series, hessian, Matrix.is_positive_definite / is_indefinite（配布版参照、歴史的原著未確認）",
-  "implementation_check": "三次式の係数・混合偏微分・極値と退化例を照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
+  "implementation_check": "三次式の係数・混合偏微分・極値と退化例を照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 二次補間、平方根、停留・上限停止を検査。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
@@ -22,23 +23,25 @@
     "二進floatの十進意図と測定誤差は補正しない。実証対象なし。"
   ],
   "artifacts": {
-    "implementations/calculus.py": "f96656166a7ff651128ad4b6ea8cf356a261f5a3fd6a18860cfe3fc3fb94a7b5",
+    "implementations/calculus.py": "f91932e26137a4eb06bff698016ed09ec5734ef7aa4a390952fc2b293aa9d968",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/service.py": "b81fabd4dfcea255a6b677575fee9e2b1ee2c7fa8ce97d686fbca56d1585a169",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "5289208a305a3a5b08e31a8dbcb5835d057995804eb19e574067fdd904eaa494",
+    "interfaces/request.schema.json": "64e332114e56505cd567e35050e5d53dc6b041b88b50d89b636f32834e1e9dc9",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
-    "knowledge/MC-KN-000004.md": "5d81a82b53fd5e007edd3e7a39ae57c6acd2310a9b56244350b0ffffa1451305",
-    "knowledge/records/MC-KN-000004.json": "dfd85a57b7fdf5eb150a0ccd65415e414a62edb2761968a7a0d5efdaed37eb31",
-    "proofs/MC-KN-000004.md": "40113b474a4457578d854836cbcf2078c26c6efbc1a32a26c1cb43a7b2773efa",
+    "knowledge/MC-KN-000004.md": "0ae74b90e0468bce244d5fd20f02048751baa8b04e17299f7ab8d9fee5af3125",
+    "knowledge/records/MC-KN-000004.json": "c51c1112b40fad0e91c21b5ffa58a872948993cacbcdd415c7167c454bf57208",
+    "proofs/MC-KN-000004.md": "c3f37bee93c5ea085293fef9957dfad6005f8ad1dc95d940100929e14c294620",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
-    "tests/test_calculus.py": "ad524c73919a301407cd39b3e972ba146fbf862ac9edbe292fb72273f0df5e62",
+    "tests/test_calculus.py": "47b45b2fc8047b9fb1bda99b056930d9e5574f3eccacb83de538168c871bae71",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
     "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
-    "knowledge/connections/MC-KN-000004.json": "bc9a6ac46cc15164c5bf0e50e44a937209bdf8f2308cb361a6ab3a9916d023e7"
+    "knowledge/connections/MC-KN-000004.json": "1a30c66f1aa706f4ec9378a0f36115e9df2cfab8e49fd50f865988a5f12fba15",
+    "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
+    "interfaces/applied.md": "81fec7b35587ad2476c90b6e4631786aab2f0abfb0793dbd2e0d04d3a67ed5d4"
   }
 }

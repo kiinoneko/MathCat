@@ -440,43 +440,83 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "terms": {
-                "type": "array",
-                "minItems": 1,
-                "items": {
-                  "type": "array",
-                  "minItems": 2,
-                  "maxItems": 6,
-                  "prefixItems": [
-                    {
-                      "type": "number"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "terms": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 6,
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 12
+                      }
                     }
-                  ],
-                  "items": {
+                  },
+                  "point": {
+                    "$ref": "#/$defs/vector",
+                    "maxItems": 5
+                  },
+                  "order": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 12
                   }
-                }
+                },
+                "required": [
+                  "terms",
+                  "point",
+                  "order"
+                ],
+                "additionalProperties": false
               },
-              "point": {
-                "$ref": "#/$defs/vector",
-                "maxItems": 5
-              },
-              "order": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 12
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "interpolate",
+                      "newton"
+                    ]
+                  },
+                  "nodes": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "values": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "target": {
+                    "type": "number"
+                  },
+                  "coefficients": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "initial": {
+                    "type": "number"
+                  },
+                  "tolerance": {
+                    "type": "number"
+                  },
+                  "iterations": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "op"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "terms",
-              "point",
-              "order"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

@@ -193,3 +193,13 @@ sin, cos, exp、−100≤a<b≤100、等分数 steps は1〜10万。primitive �
 中心と評価点は絶対値50以下、次数0〜16、差分幅は0より大きく50以下。coefficients は中心からの増分の昇べき係数、remainder_bound は評価点での絶対剰余上界。derivative は中心差分、difference は記号微分の数値との差。
 
 local の差分はfloat64。小さ過ぎる差分幅で桁落ち。剰余上界は差分の誤差を表さない。 導関数の式はアフィン合成のヤコビ行列でも得られる。
+
+## 一変数補間とニュートン法（calculus）
+
+[MC-KN-000004](../knowledge/MC-KN-000004.md) · [導出](../proofs/MC-KN-000004.md) · [検査](../verification/records/MC-VER-000004.json)
+
+`op:interpolate/newton nodes?:v values?:v target?:f coefficients?:v initial?:f tolerance?:f iterations?:i`
+
+interpolate は異なる nodes（30点以下）、対応する values、target のみで補間値 value を返す。newton は昇べき coefficients（30次以下）、initial、絶対残差 tolerance（0と1の間）、iterations（0〜100）のみ。点 point、残差 residual、回数、stop（residual, zero_derivative, limit）を返す。
+
+補間は有理数、newton はfloat64。補間は外挿精度を保証しない。小さな残差は根への近さを保証せず、初期値で発散し得る。 符号変化のある連続区間なら二分法を検討。
