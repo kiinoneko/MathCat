@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000015",
+  "kind": "theorem",
+  "name": "線形写像の階数・零化次数定理",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra"
+    ],
+    "msc2020": [
+      "15"
+    ],
+    "granularity": "root"
+  },
+  "definition": "線形写像 T の核は零に写る入力全体、像は出力全体。像の次元を階数、核の次元を零化次数という。 入力空間の次元は階数と零化次数の和に等しい。",
+  "formulas": [
+    "\\dim V=\\dim\\ker T+\\dim\\operatorname{im} T"
+  ],
+  "conditions": [
+    "V は有限次元。T は同じ体上のベクトル空間 V から W への線形写像。W の有限次元性は不要。"
+  ],
+  "assumptions": [
+    "部分空間の基底を全空間の基底まで拡張できることと、基底の長さが次元を与えることを使う。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000015.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "観測から区別できない方向や斉次連立方程式の自由度。"
+  ],
+  "limitations": [
+    "次元の等式だけでは非斉次系の右辺が像に含まれるか決まらない。"
+  ],
+  "counterexamples": [
+    "実数上の T(x)=x+1 は線形でなく、零に写る集合 {−1} は部分空間ではない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "実数上で T(x,y,z)=(x+y,z) とする。",
+      "expected": "像は平面全体、核は (1,−1,0) の張る直線。3=2+1。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000002",
+    "MC-KN-000011"
+  ],
+  "applications": [
+    "出力から決まる自由度と失われる自由度を分けたい。",
+    "同じ観測値に写る方向を特定したい。"
+  ],
+  "sources": [
+    "MC-SRC-000013"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000015.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
