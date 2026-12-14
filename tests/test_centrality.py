@@ -22,3 +22,12 @@ class GraphMeasures(unittest.TestCase):
         g = {u: {v: 1 for v in "abcd" if (ord(u)-ord(v)) % 2} for u in "abcd"}
         self.assertEqual(centrality(g, op="paths")["betweenness"]["a"], "1/6")
         self.assertEqual(centrality(dict(g, e={}), op="paths")["closeness"]["e"], "0")
+
+    def test_spectral(self):
+        r = centrality(self.path, op="spectral")
+        self.assertAlmostEqual(r["eigenvector"]["b"], 2**-.5)
+        self.assertAlmostEqual(sum(r["pagerank"].values()), 1)
+        self.assertAlmostEqual(r["pagerank"]["b"], .05+.85*(1-r["pagerank"]["b"]))
+        r = centrality({"a": {}, "b": {}}, op="spectral")
+        self.assertIsNone(r["eigenvector"])
+        self.assertAlmostEqual(r["pagerank"]["a"], .5)

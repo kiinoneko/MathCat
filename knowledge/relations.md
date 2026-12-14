@@ -509,6 +509,7 @@
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　有限集合の要素数を異なる分割で数える。
 - 関連　[有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法](relations.md#mc-alg-000002)
+- 関連　[有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　補題11.2.1。次数和から奇数次数の個数を導く。
 
 [索引に戻る](index.md)

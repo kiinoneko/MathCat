@@ -93,3 +93,13 @@ PCG64とfloat64による確率的近似。独立試行モデルの上界で、�
 同じ単純無向グラフで betweenness は端点を除いた順序付き対で規格化（2点なら0）。closeness は到達割合で補正。孤立点はともに0。
 
 有理数による厳密計算。重みは無視。最短路が複数なら等分。 負の重みを含む距離は networks で別途算出。
+
+## 固有ベクトル中心性とPageRank（centrality）
+
+[MC-KN-000032](../knowledge/MC-KN-000032.md) · [導出](../proofs/MC-KN-000032.md) · [検査](../verification/records/MC-VER-000032.json)
+
+`op:spectral graph:g`
+
+単純無向の隣接行列で eigenvector は連結時の単位主固有ベクトル（非連結は null）。pagerank は減衰率0.85、一様再出発、孤立点から一様遷移。
+
+spectral はNumPy float64。密行列の直接法。順位は因果的な影響力を意味しない。 直接の接続数だけなら次数中心性。

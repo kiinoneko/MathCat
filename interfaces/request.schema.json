@@ -996,6 +996,24 @@
                   "graph"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "spectral"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph"
+                ],
+                "additionalProperties": false
               }
             ]
           }
