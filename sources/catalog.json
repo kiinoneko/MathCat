@@ -120,6 +120,19 @@
       "role": "reference_documentation",
       "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
       "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000010",
+      "title": "SciPy 1.17.0 scipy.spatial.distance",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/spatial.distance.html",
+      "locator": "euclidean, cityblock, minkowski, is_valid_dm（三角不等式は独自に追加検査）",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-KN-000007",
+  "kind": "definition",
+  "name": "距離の公理と擬距離・ユークリッド距離・マンハッタン距離・ミンコフスキー距離",
+  "classification": {
+    "local": [
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "54"
+    ],
+    "granularity": "root"
+  },
+  "definition": "擬距離は非負・対角零・対称で三角不等式を満たす関数。さらに異点を分離すれば距離。単位重みのp=1がマンハッタン、p=2がユークリッド距離。",
+  "formulas": [
+    "d(x,y)\\ge0,\\ d(x,x)=0,\\ d(x,y)=d(y,x)",
+    "d(x,z)\\le d(x,y)+d(y,z),\\quad d(x,y)=0\\Rightarrow x=y\\ \\text{(metric)}",
+    "d_p(x,y)=\\left(\\sum_i w_i",
+    "x_i-y_i",
+    "^p\\right)^{1/p}"
+  ],
+  "conditions": [
+    "有限次元、同じ尺度に調整した座標、実数p≥1、非負重み。",
+    "全空間で距離にするには全重み正。表の検査は非空有限集合。"
+  ],
+  "assumptions": [
+    "有限の実数入力。単位と尺度の整合は利用者が確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000007.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "実ベクトルと有限距離表。"
+  ],
+  "limitations": [
+    "実装は整数p=1〜32。表の丸め誤差による違反も検出する。"
+  ],
+  "counterexamples": [
+    "p=1/2、単位重みで (0,0) から (1,1) は4、(1,0) 経由は2。",
+    "零重みの成分だけ異なる点の距離値は零。"
+  ],
+  "examples": [
+    {
+      "description": "直角三角形",
+      "input": {
+        "op": "euclidean",
+        "x": [
+          0,
+          0
+        ],
+        "y": [
+          3,
+          4
+        ]
+      },
+      "expected": {
+        "distance": "5",
+        "separates": true
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/metrics.py",
+    "symbol": "metrics",
+    "method": "有理数の累乗と記号根、全三つ組の厳密比較。"
+  },
+  "related": [
+    "MC-KN-000002"
+  ],
+  "applications": [
+    "近傍探索、誤差尺度、概念地形で観測不能な差を無視する擬距離。"
+  ],
+  "sources": [
+    "MC-SRC-000010"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000007.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第002号で範囲を限定し登録。"
+    }
+  ]
+}

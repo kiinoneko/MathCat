@@ -8,9 +8,11 @@ from .networks import networks
 from .calculus import calculus
 from .probability import probability
 from .optimization import optimization
+from .metrics import metrics
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "metrics": ("MC-KN-000007", metrics, ["非対称な遷移費用には有向グラフ。"]),
     "optimization": ("MC-KN-000006", optimization, ["大規模線形計画は専用ソルバーを検討。"]),
     "probability": ("MC-KN-000005", probability, ["標本推定には別途推定量を選択。"]),
     "calculus": ("MC-KN-000004", calculus, ["退化点では高次項を解析。"]),

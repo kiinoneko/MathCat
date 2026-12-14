@@ -23,3 +23,7 @@ op は conditional(joint, given) で共通事象と条件事象の確率から�
 op は lp(c,a,b,lower,upper) で cᵀx を ax≤b と有限の成分上下限のもとで最小化。a,b を両方空配列にすれば箱のみ。実行可能なら feasible=true と最小値・最適点の一つ、空集合なら feasible=false。上下限の逆転は入力不正。候補の組合せは2000以下。
 
 quadratic(q,c,x) は対称行列 q について xᵀqx/2+cᵀx の値、勾配、凸性を返す。descent(q,c,x,step,iterations) は同じ関数で正定値を要求。正の固定幅は最大絶対行和の逆数以下、更新回数上限は0〜100。返却点・値・勾配・更新回数と停止理由（stationary は勾配零、limit は上限到達）を確認する。
+
+## metrics
+
+op は euclidean(x,y)、manhattan(x,y)、minkowski(x,y,p) のいずれか。任意の weights は各成分の非負重み、既定は全て1。p は1〜32の整数。distance は距離値、separates は全空間での分離性。axioms(table) は有限正方表の非負性・対角零・対称性・三角不等式・異点の分離性を厳密比較し、擬距離と距離の判定も返す。計算量は点数の三乗。丸め許容幅は設けない。

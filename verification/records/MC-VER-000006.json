@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "活性行の階数増加、凸性の等価条件、固有方向の収縮を確認。",
   "source_check": "SciPy 1.17.0 optimize.linprog 目的・不等式制約・上下限の標準形。二次目的については内部導出を参照。（配布版参照、歴史的原著未確認）",
-  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。",
+  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -26,15 +26,15 @@
     "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/optimization.py": "1306d28259beda72a01c866c53e6afbbf9c5187cba04cb112d16548151d81241",
-    "implementations/service.py": "04caa348f1438270c2d979bacfb00c7c630332e7da6ab487f5edd4c441ab66f8",
-    "interfaces/extended.md": "1a0bb73d836e586a8fe1e6a370d1ba90333fb33f820c6a23960b2fa62b0d94c4",
+    "implementations/service.py": "80b3c1378d1fc3d5e485f33f255fd8eac1103e2dd8113cdd21c0a64f107bb0ca",
+    "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
     "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000006.md": "6ac001281379ec6dc15b2a44b323ae1ccc977fa014310db08f7e56533cd97144",
     "knowledge/records/MC-KN-000006.json": "2a7af84167a807bc895b54121e7fabd2f4858bd3dbc92ea9c4884adba6a6d373",
     "proofs/MC-KN-000006.md": "136782fc19f5c92450e61ec7d61c43e3cc8817185a298bb3aff3b841be899654",
     "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
-    "sources/catalog.json": "cc437409912c0fce453660a70271c931bbcf1821c85761abd3f407b793a2135d",
+    "sources/catalog.json": "8fb565dfce4d10e70651c3ade503b06b2357f1d293b89493093ff2a8b2c43ca4",
     "tests/test_optimization.py": "009ad849b87383e94b1523edf6df0bd35abfce17468995e7ba1bc5bd83fe7447"
   }
 }

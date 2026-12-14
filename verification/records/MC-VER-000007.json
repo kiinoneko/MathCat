@@ -1,0 +1,40 @@
+{
+  "id": "MC-VER-000007",
+  "date": "2026-12-14",
+  "target_ids": [
+    "MC-KN-000007"
+  ],
+  "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
+  "independent_review": false,
+  "proof_check": "凸結合による三角不等式、零重みと分離性、指数条件を点検。",
+  "source_check": "SciPy 1.17.0 scipy.spatial.distance euclidean, cityblock, minkowski, is_valid_dm（三角不等式は独自に追加検査）（配布版参照、歴史的原著未確認）",
+  "implementation_check": "既知距離・零重み・公理ごとの違反・指数境界を照合。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+  ],
+  "result": "pass",
+  "limitations": [
+    "AI自己点検であり独立査読・機械形式証明ではない",
+    "数値検査の有限ケースは一般の数学的証明を代替しない",
+    "二進floatの十進意図と測定誤差は補正しない。実証対象なし。"
+  ],
+  "artifacts": {
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/metrics.py": "cb723996d89433a76e83377245ba19f0c10f93a49957b77677866feef8607688",
+    "implementations/service.py": "80b3c1378d1fc3d5e485f33f255fd8eac1103e2dd8113cdd21c0a64f107bb0ca",
+    "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
+    "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "knowledge/MC-KN-000007.md": "5ddd5f03ab3bb31a3f2b7862184c886de188af8b3c91ed011ba677ef825172fb",
+    "knowledge/records/MC-KN-000007.json": "cc29356f3e5f18f0309a1b832caec99ed35e5ee9917272a28da93e9b821fd25f",
+    "proofs/MC-KN-000007.md": "f13e8842e03256f31c083f5e90aec68cb9a51111a86e086fdb5b1f4734189db1",
+    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "sources/catalog.json": "8fb565dfce4d10e70651c3ade503b06b2357f1d293b89493093ff2a8b2c43ca4",
+    "tests/test_metrics.py": "fbf518319df006945b6e3179572faa72827085257d43d394d9267fb0dd01fd68"
+  }
+}
