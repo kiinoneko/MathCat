@@ -1464,20 +1464,42 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "row": {
-                "$ref": "#/$defs/matrix"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "column": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "row",
+                  "column"
+                ],
+                "additionalProperties": false
               },
-              "column": {
-                "$ref": "#/$defs/matrix"
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "minimax"
+                    ]
+                  },
+                  "row": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "op",
+                  "row"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "row",
-              "column"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

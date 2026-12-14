@@ -39,11 +39,11 @@
     "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
     "tests/test_differential.py": "422698d3c678f6b6b0f8a37355761b79429d901a760bebcfa2cac561379191f3",
     "implementations/differential.py": "243b0e313a983f80a9b73db2b6f5a6462cff0b0fa644030afe8dba7a1575f3b7",
-    "interfaces/applied.md": "75b9be5cb92c72b7250f5093f8be2ccf6dff59aa47b46ad37217a2c4186b0cf9",
+    "interfaces/applied.md": "ccca6c343c365447c5f072a56c5794b92abae8e875f1dcab826d6d3ddabd30ba",
     "implementations/service.py": "e1fff338f28e7282fa1d899cce7bbaf7ff72f1e0643a10d3deea68f5ad5a631b",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "ed3bc5c99af6002f90ac1989ea98b6664107bc85affead5902129163181bee83",
+    "interfaces/request.schema.json": "dd580c4170a37654068751344f8333d5e80bdbf7c6d697be165732759fdacd62",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"

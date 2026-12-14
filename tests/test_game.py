@@ -11,3 +11,12 @@ class Games(unittest.TestCase):
         self.assertEqual(len(game([[0, 0]], [[0, 0]])["pure_nash"]), 2)
         with self.assertRaises(ValueError):
             game([[1]], [[1], [1]])
+
+    def test_minimax(self):
+        a = [[1, -1], [-1, 1]]
+        self.assertFalse(game(a, [[-1, 1], [1, -1]])["pure_nash"])
+        r = game(a, op="minimax")
+        self.assertAlmostEqual(r["row"][0], .5)
+        self.assertAlmostEqual(r["column"][0], .5)
+        self.assertLessEqual(r["gap"], 1e-7)
+        self.assertAlmostEqual(game([[-3, -1]], op="minimax")["value"], -3)

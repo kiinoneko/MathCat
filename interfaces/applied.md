@@ -233,3 +233,13 @@ float64 の固定刻み近似。32次元以下。固定刻み陽解法で硬い�
 同じ形の二つの利得表で両者とも自分の値を最大化。dominant_rows, dominant_columns は常に最適な戦略（同率可）。pure_nash は相互最適応答、efficient は純粋結果間の非支配組。添字は0始まり。
 
 有理数による厳密計算。400組まで。空リストは純粋均衡なし。複数解もあり得る。均衡は現実の行動予測ではない。 零和なら行利得の負を列利得にする。
+
+## 二人零和混合戦略とミニマックス（game）
+
+[MC-KN-000036](../knowledge/MC-KN-000036.md) · [導出](../proofs/MC-KN-000036.md) · [検査](../verification/records/MC-VER-000036.json)
+
+`op:minimax row:m`
+
+行利得のみを指定し列利得はその負。status=approximate のとき row と column は確率ベクトル、value は行期待利得、gap は双方の保証値の差の絶対値。求解失敗・差が1e−7超は unresolved。
+
+minimax はSciPy HiGHS float64。絶対利得1e8以下、400組まで。有限零和では混合均衡が存在し値は一意だが戦略の一意性や現実の選択は保証しない。 純粋戦略なら二表で全列挙。
