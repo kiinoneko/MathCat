@@ -1,0 +1,40 @@
+{
+  "id": "MC-VER-000002",
+  "date": "2026-12-14",
+  "target_ids": [
+    "MC-KN-000002"
+  ],
+  "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
+  "independent_review": false,
+  "proof_check": "内積展開、消去と符号、特性式・重根の核を点検。",
+  "source_check": "SymPy 1.14.0 Matrix API Matrix.dot, norm, det, eigenvects, LUsolve（配布版参照、歴史的原著未確認）",
+  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+  ],
+  "result": "pass",
+  "limitations": [
+    "AI自己点検であり独立査読・機械形式証明ではない",
+    "数値検査の有限ケースは一般の数学的証明を代替しない",
+    "二進floatの十進意図と測定誤差は補正しない。実証対象なし。"
+  ],
+  "artifacts": {
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/linear.py": "af736534cc6d0f2e349aa70832501d8cabe2e8dd20d33560b630b29130658351",
+    "implementations/service.py": "71da748d6c6eba5fac350ee72dc522648e5d1f38e4ced82caa19ae4ff1c332bb",
+    "interfaces/extended.md": "9f1d8c62a714fc22a2c7c48675f90b3ac2ffc9b54d3126b6eb063326cc2651a9",
+    "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "knowledge/MC-KN-000002.md": "3fef894952a76bf900dfb9007530b10adc7de8056b6d1f4ed4835cfaa6161afe",
+    "knowledge/records/MC-KN-000002.json": "fea3532f847b12b257b5d6ff0026f21b5efafdb0985f14db4728b9ccce8381c4",
+    "proofs/MC-KN-000002.md": "a52ef6424d3e15a9e925ef9649ce59967005719d5d0aec47d6898141676fc7c8",
+    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "sources/catalog.json": "53843ac2a69ed8aa76bbe7712936bfc844a2c9c9615782ee9c5d8962f8d5b360",
+    "tests/test_linear.py": "fbfd6519bb5648293f4a128db764935730cc0a387113d33a6dcc6047dc82c37f"
+  }
+}
