@@ -18,13 +18,13 @@
 
 ### 有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法
 
-**入力**　頂点と有向辺、重み、探索時には始点、求める操作 負閉路の影響範囲と最短経路復元 は op:routes graph:g source:s。 最小全域木と最大流・最小カット は op:tree/flow graph:g source?:s sink?:s。
+**入力**　頂点と有向辺、重み、探索時には始点、求める操作 負閉路の影響範囲と最短経路復元 は op:routes graph:g source:s。 最小全域木と最大流・最小カット は op:tree/flow graph:g source?:s sink?:s。 辺数制約下の最小費用経路 は op:bounded_route graph:g source:s target:s max_edges:i。
 
 **成立条件**　非空、全頂点を宣言、多重辺なし。 bellman_ford は到達可能な負閉路なし、floyd_warshall は全域で負閉路なし。routes は負閉路も可。
 
-**限界**　探索順は隣接順に依存。従来2法は負閉路時に部分解を返さない。 同率経路の列挙はしない。 tree に端点指定は不可。flow は単一品種。
+**限界**　探索順は隣接順に依存。従来2法は負閉路時に部分解を返さない。 同率経路の列挙はしない。 tree に端点指定は不可。flow は単一品種。 反復頂点を許す歩道。資源量の複数制約は扱わない。
 
-**代替案**　非負辺で一つの始点から経路復元も要るなら dijkstra。 非負辺なら dijkstra。 費用と流量を同時に扱うなら線形計画を検討。
+**代替案**　非負辺で一つの始点から経路復元も要るなら dijkstra。 非負辺なら dijkstra。 費用と流量を同時に扱うなら線形計画を検討。 回数制限なしで負閉路を調べるには routes。
 
 [証明](../../proofs/MC-ALG-000002.md) · [反例と計算例](../MC-ALG-000002.md) · [知識のつながり](../relations.md#mc-alg-000002)
 

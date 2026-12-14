@@ -62,3 +62,13 @@ class NetworksTests(unittest.TestCase):
         self.assertEqual(r["flow"]["b"]["c"], "1")
         with self.assertRaises(ValueError):
             networks("flow", self.g, source="a", sink="b")
+
+    def test_budget(self):
+        g = {"a": {"b": 1, "c": 5}, "b": {"b": -1, "c": 2}, "c": {}}
+        def route(k):
+            return networks("bounded_route", g, source="a", target="c", max_edges=k)
+        self.assertIsNone(route(0)["path"])
+        self.assertEqual(route(1)["cost"], "5")
+        self.assertEqual(route(3), dict(cost="2", path=["a", "b", "b", "c"]))
+        with self.assertRaises(ValueError):
+            route(-1)

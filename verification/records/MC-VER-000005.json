@@ -28,7 +28,7 @@
     "implementations/probability.py": "4141f95f7003af1d275f844ae4c1876f3befdd3f762020d1140d0dacc0f71538",
     "implementations/service.py": "b7ee088edb90c4f2d288b8989f3b8bbbe8d2a849fb40bad227b57b0ac8f5a222",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "6da5d2783ac1bf11849179a2855b0f2f6f982916e6913531b81859aeaeb151d5",
+    "interfaces/request.schema.json": "68eb78a3799bd50e89642eba446314613d15ba31aeaded3320f2b6f9aa2a9afe",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000005.md": "5ea32e44f4454f58f2e5bfa16cb17ac912485ed15ea9179aea057127d59c2d64",
     "knowledge/records/MC-KN-000005.json": "e75b474a09bcc5e74960cd0598460800a4b84c13a6bd3f537f68caca965ec529",

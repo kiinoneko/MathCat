@@ -441,6 +441,38 @@
                   "graph"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "bounded_route"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "max_edges": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph",
+                  "source",
+                  "target",
+                  "max_edges"
+                ],
+                "additionalProperties": false
               }
             ]
           }

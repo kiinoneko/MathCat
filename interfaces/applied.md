@@ -293,3 +293,13 @@ KL は底2のfloat64。KL は非対称で距離ではない。情報利得は因
 256次以下。values と列固有ベクトル vectors は実部 real と虚部 imag に分離。residual は AV−VΛ の Frobenius ノルム。固有ベクトル行列の最小特異値が最大値の√ε倍以下なら inverse は null、それ以外は数値逆行列。
 
 general_eigen はfloat64とcomplex128。小残差でも固有値の前進誤差や対角化可能性は保証できない。重根付近の判定は目安。 対称なら symmetric_eigen、小さい行列なら eigen。
+
+## 辺数制約下の最小費用経路（networks）
+
+[MC-ALG-000002](../knowledge/MC-ALG-000002.md) · [導出](../proofs/MC-ALG-000002.md) · [検査](../verification/records/MC-VER-000003.json)
+
+`op:bounded_route graph:g source:s target:s max_edges:i`
+
+150頂点以下、始点 source から終点 target まで max_edges（0〜200）辺以内。cost と path を返し未到達なら両方 null。負閉路も許す。
+
+有理数による厳密計算。反復頂点を許す歩道。資源量の複数制約は扱わない。 回数制限なしで負閉路を調べるには routes。

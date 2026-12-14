@@ -73,6 +73,8 @@ def _floyd(g):
 
 def networks(op, graph, **data):
     g = _validate(graph)
+    if op == "bounded_route":
+        return _bounded_route(g, **data)
     if op == "tree":
         return _tree(g, **data)
     if op == "flow":
@@ -175,3 +177,29 @@ def _flow(g, source, sink):
         for u, v in path:
             residual[u][v] -= inc
             residual[v][u] += inc
+
+
+def _bounded_route(g, source, target, max_edges):
+    """Minimum cost walk using at most max_edges edges."""
+    if source not in g or target not in g or len(g) > 150:
+        raise ValueError("declared terminals on up to 150 vertices required")
+    if type(max_edges) is not int or not 0 <= max_edges <= 200:
+        raise ValueError("edge budget outside 0..200")
+    costs, history = {source: 0}, []
+    for _ in range(max_edges):
+        previous = costs.copy()
+        parent = {}
+        for u, cost in previous.items():
+            for v, weight in g[u].items():
+                if cost + weight < costs.get(v, inf):
+                    costs[v], parent[v] = cost + weight, u
+        if not parent:
+            break
+        history.append(parent)
+    if target not in costs:
+        return dict(cost=None, path=None)
+    path = [target]
+    for parent in reversed(history):
+        if path[-1] in parent:
+            path.append(parent[path[-1]])
+    return dict(cost=str(costs[target]), path=path[::-1])
