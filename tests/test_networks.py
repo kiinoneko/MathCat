@@ -47,3 +47,18 @@ class NetworksTests(unittest.TestCase):
         self.assertEqual(networks("routes", self.g, source="a")["distances"],
                          networks("bellman_ford", self.g, source="a")["distances"])
         self.assertEqual(networks("routes", {"a": {"a": -1}}, source="a")["paths"], {})
+
+    def test_tree(self):
+        g = {"a": {"b": 2, "c": 0}, "b": {"a": 2, "c": -1}, "c": {"a": 0, "b": -1}}
+        self.assertEqual(networks("tree", g)["weight"], "-1")
+        with self.assertRaises(ValueError):
+            networks("tree", dict(g, d={}))
+
+    def test_flow(self):
+        g = {"a": {"b": 2, "c": 1}, "b": {"a": 1, "c": 1, "d": 1}, "c": {"d": 2}, "d": {}}
+        r = networks("flow", g, source="a", sink="d")
+        self.assertEqual(r["value"], "3")
+        self.assertEqual(r["source_side"], ["a"])
+        self.assertEqual(r["flow"]["b"]["c"], "1")
+        with self.assertRaises(ValueError):
+            networks("flow", self.g, source="a", sink="b")

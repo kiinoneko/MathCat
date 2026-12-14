@@ -23,7 +23,7 @@
 
 [登録と反例](MC-ALG-000002.md) · [証明](../proofs/MC-ALG-000002.md) · [接続データ](connections/MC-ALG-000002.json)
 
-[経路を探索する](problems/path.md) · [構造を把握する](problems/structure.md)
+[経路を探索する](problems/path.md) · [構造を把握する](problems/structure.md) · [最適解を求める](problems/optimum.md)
 
 - 導出元　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)　許す辺数または中継点を一つずつ増やして最短距離の漸化式を正当化する。
 - 関連　[Dijkstra法（非負重みの有向グラフ）](relations.md#mc-alg-000001)

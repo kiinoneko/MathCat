@@ -73,6 +73,10 @@ def _floyd(g):
 
 def networks(op, graph, **data):
     g = _validate(graph)
+    if op == "tree":
+        return _tree(g, **data)
+    if op == "flow":
+        return _flow(g, **data)
     if op == "routes":
         return _routes(g, **data)
     if op in ("bfs", "dfs", "bellman_ford"):
@@ -124,3 +128,50 @@ def _routes(g, source):
                 queue.append(v)
     return {"paths": paths, "unbounded": sorted(bad),
             "distances": {v: str(d[v]) if v in paths else None for v in g}}
+
+
+def _tree(g):
+    if len(g) > 150 or any(u == v or g[v].get(u) != w for u in g for v, w in g[u].items()):
+        raise ValueError("symmetric weights without loops, up to 150 vertices")
+    reached = {next(iter(g))}
+    total, edges = 0, []
+    while len(reached) < len(g):
+        w, u, v = min((w, u, v) for u in reached for v, w in g[u].items() if v not in reached)
+        edges.append([u, v, str(w)])
+        total += w
+        reached.add(v)
+    return dict(edges=edges, weight=str(total))
+
+
+def _flow(g, source, sink):
+    if source not in g or sink not in g or source == sink or len(g) > 150:
+        raise ValueError("distinct terminals on up to 150 vertices required")
+    residual = {u: dict(edges) for u, edges in g.items()}
+    for u, edges in g.items():
+        for v, capacity in edges.items():
+            if capacity < 0:
+                raise ValueError("negative capacity")
+            residual[v].setdefault(u, 0)
+    total = 0
+    while True:
+        parent = {source: None}
+        queue = deque([source])
+        while queue:
+            u = queue.popleft()
+            for v, cap in residual[u].items():
+                if cap > 0 and v not in parent:
+                    parent[v] = u
+                    queue.append(v)
+        if sink not in parent:
+            return dict(value=str(total), source_side=sorted(parent),
+                        flow={u: {v: str(max(0, w-residual[u][v])) for v, w in edges.items()}
+                              for u, edges in g.items()})
+        v, path = sink, []
+        while v != source:
+            path.append((parent[v], v))
+            v = parent[v]
+        inc = min(residual[u][v] for u, v in path)
+        total += inc
+        for u, v in path:
+            residual[u][v] -= inc
+            residual[v][u] += inc

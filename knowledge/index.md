@@ -11,7 +11,7 @@
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
-| [最適解を求める](problems/optimum.md) | 6 | 3 | `optimum` |
+| [最適解を求める](problems/optimum.md) | 7 | 4 | `optimum` |
 | [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
 | [論理的矛盾を検出する](problems/logic.md) | 9 | 2 | `logic` |
 

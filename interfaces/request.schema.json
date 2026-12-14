@@ -396,6 +396,33 @@
                   "source"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "tree",
+                      "flow"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sink": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph"
+                ],
+                "additionalProperties": false
               }
             ]
           }

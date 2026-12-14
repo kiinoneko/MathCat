@@ -113,3 +113,13 @@ spectral はNumPy float64。密行列の直接法。順位は因果的な影響�
 始点 source と250点以下のグラフ。paths は有限な宛先ごとに最短路を一つ、unbounded は下限なしの頂点、distances は距離（未到達・下限なしは null）。
 
 有理数による厳密計算。同率経路の列挙はしない。 非負辺なら dijkstra。
+
+## 最小全域木と最大流・最小カット（networks）
+
+[MC-ALG-000002](../knowledge/MC-ALG-000002.md) · [導出](../proofs/MC-ALG-000002.md) · [検査](../verification/records/MC-VER-000003.json)
+
+`op:tree/flow graph:g source?:s sink?:s`
+
+150頂点以下。tree は自己辺なし対称重みの連結グラフだけで、edges（両端と重み）と総 weight を返す。flow は非負容量と異なる source, sink が必須。value は最大流量、flow は反対流を相殺した辺流量、source_side は最小カットの始点側。
+
+有理数による厳密計算。tree に端点指定は不可。flow は単一品種。 費用と流量を同時に扱うなら線形計画を検討。

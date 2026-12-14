@@ -28,7 +28,7 @@
     "implementations/optimization.py": "1306d28259beda72a01c866c53e6afbbf9c5187cba04cb112d16548151d81241",
     "implementations/service.py": "ba42d58376604ff4c4b75f769ad40cea532bb3415cff6afb9d6bf9908cb7b833",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "b7f5a8ced089936cf75891842057b89988dd9aea465dabba2ecac5034e108417",
+    "interfaces/request.schema.json": "eecc61f5853c08ec86782d8fcec23777727531bf71d8131957d08ef21266db0e",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000006.md": "6ac001281379ec6dc15b2a44b323ae1ccc977fa014310db08f7e56533cd97144",
     "knowledge/records/MC-KN-000006.json": "2a7af84167a807bc895b54121e7fabd2f4858bd3dbc92ea9c4884adba6a6d373",
