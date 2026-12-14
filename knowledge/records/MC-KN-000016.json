@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000016",
+  "kind": "theorem",
+  "name": "実内積空間の直交と三平方の定理",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra",
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "51",
+      "15"
+    ],
+    "granularity": "root"
+  },
+  "definition": "内積が零の二つのベクトルを直交するという。ノルムは自己内積の非負平方根とする。 実内積空間では、和の長さの二乗が両者の長さの二乗の和に等しいことと、直交することは同値である。",
+  "formulas": [
+    "\\lVert u+v\\rVert^2=\\lVert u\\rVert^2+\\lVert v\\rVert^2\\ \\Longleftrightarrow\\ \\langle u,v\\rangle=0"
+  ],
+  "conditions": [
+    "同じ実内積空間の u,v と、同じ内積から定めたノルムを使う。"
+  ],
+  "assumptions": [
+    "実内積の双線形性、対称性、正定値性を仮定する。零ベクトルを含めても等式は有効。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000016.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "直交成分の長さの合成、直角の判定。"
+  ],
+  "limitations": [
+    "任意の距離・ノルムには移せない。零ベクトルとの角度は定義できない。"
+  ],
+  "counterexamples": [
+    "複素数上で u=1, v=i では和の絶対値の二乗は2だが内積は零でない。消えるのは実部のみ。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "標準内積で u=(3,0), v=(0,4)。",
+      "expected": "内積は0で、和の長さは √(9+16)=5。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000001",
+    "MC-KN-000007",
+    "MC-KN-000002"
+  ],
+  "applications": [
+    "二つの成分が直交するかを長さから調べる。",
+    "直交する変位を一つの長さに合成する。"
+  ],
+  "sources": [
+    "MC-SRC-000013"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000016.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
