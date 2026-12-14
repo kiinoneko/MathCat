@@ -43,3 +43,13 @@ symmetric_eigen と condition は float64 近似。各次元512以下。重根�
 n, mean, variance を返す。独立同分布の正規母集団・正の分散を仮定し標本分散が正なら、帰無平均と信頼係数（0と1の間）を両方指定。標準誤差、両側区間 interval、t統計量 statistic、両側 p_value、p値が有意水準を下回るか reject を返す。
 
 標本要約は有理数、推測はSciPy float64。信頼係数は反復抽出時の被覆率。p値は帰無仮説の確率ではない。 分布仮定を置けない標本比率には誤差上界を検討。
+
+## 二項分布と3分布の質量・密度・累積確率（distribution）
+
+[MC-KN-000028](../knowledge/MC-KN-000028.md) · [導出](../proofs/MC-KN-000028.md) · [検査](../verification/records/MC-VER-000028.json)
+
+`model:binomial/poisson/normal/exponential x:f n?:i p?:f rate?:f mean?:f sd?:f`
+
+binomial は n（0〜千万）と p（0〜1）、poisson は非負 rate（区間平均）、normal は mean と正の sd、exponential は正の rate。指定分布の引数だけを与える。cdf は x 以下の確率、離散なら mass、連続なら density も返す。
+
+SciPy float64。密度は点確率ではない。極端な裾で0や1に丸まる。 観測からの推定には sample。

@@ -848,6 +848,55 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "distribution"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "enum": [
+                  "binomial",
+                  "poisson",
+                  "normal",
+                  "exponential"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "p": {
+                "type": "number"
+              },
+              "rate": {
+                "type": "number"
+              },
+              "mean": {
+                "type": "number"
+              },
+              "sd": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "model",
+              "x"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

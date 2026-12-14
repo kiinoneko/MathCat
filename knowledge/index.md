@@ -9,7 +9,7 @@
 | [構造を把握する](problems/structure.md) | 13 | 3 | `structure` |
 | [関係性を測定する](problems/relation.md) | 8 | 6 | `relation` |
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
-| [不確実性を評価する](problems/uncertainty.md) | 7 | 2 | `uncertainty` |
+| [不確実性を評価する](problems/uncertainty.md) | 7 | 3 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 6 | 3 | `optimum` |
 | [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
@@ -53,7 +53,7 @@
 | 微分方程式 | [定係数の一階線形初期値問題と解の一意性](relations.md#mc-kn-000024) | 理論のみ |
 | ベクトル解析 | [勾配場の線積分と経路独立性](relations.md#mc-kn-000025) | 理論のみ |
 | 統計学 | [独立同分布標本における不偏分散](relations.md#mc-kn-000027) | `sample` |
-| 確率分布 | [独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028) | 理論のみ |
+| 確率分布 | [独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028) | `distribution` |
 | 統計的推定 | [標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029) | 理論のみ |
 | 情報理論 | [有限離散エントロピーの連鎖律](relations.md#mc-kn-000030) | 理論のみ |
 | 確率過程 | [有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031) | 理論のみ |

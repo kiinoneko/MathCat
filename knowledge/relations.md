@@ -442,7 +442,7 @@
 
 ## MC-KN-000028
 
-**独立ベルヌーイ試行と二項分布**　確率分布 · 理論のみ
+**独立ベルヌーイ試行と二項分布**　確率分布 · `distribution`
 
 [登録と反例](MC-KN-000028.md) · [証明](../proofs/MC-KN-000028.md) · [接続データ](connections/MC-KN-000028.json)
 
@@ -451,6 +451,7 @@
 - 前提　[有限分割による全確率の公式](relations.md#mc-kn-000026)　確率の排反加法性を使う。
 - 導出元　[二項定理と部分集合の数](relations.md#mc-kn-000019)　成功位置の個数と確率の総和を二項定理で確認する。
 - これを前提とする項目　[標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029)　二項分布の総成功数を n で割る。
+- 関連　[独立同分布標本における不偏分散](relations.md#mc-kn-000027)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§18.3 The General Binomial Distribution、定理14.6.4。
 
 [索引に戻る](index.md)
