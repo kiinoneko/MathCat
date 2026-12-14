@@ -17,7 +17,8 @@
     "\\min\\{c^Tx:Ax\\le b,\\ l\\le x\\le u\\}",
     "f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)\\quad(0\\le t\\le1)",
     "f(x)=x^TQx/2+c^Tx,\\quad x_{k+1}=x_k-\\alpha(Qx_k+c)",
-    "\\min c^Tx\\quad Ax\\le b,\\quad x_i\\in\\mathbb Z\\ (i\\in I)"
+    "\\min c^Tx\\quad Ax\\le b,\\quad x_i\\in\\mathbb Z\\ (i\\in I)",
+    "x^+=\\Pi_{[l,u]}(x-\\nabla f(x)/L)"
   ],
   "conditions": [
     "lp は各座標に有限上下限。program は自由変数から開始。",
@@ -32,12 +33,14 @@
   },
   "scope": [
     "有限箱内の線形最適化と制約なし二次最適化。",
-    "線形計画・整数計画・混合整数計画。各変数は自由。integer の1が整数、0が連続。Ax≤b の行で上下限も表し、等式は正負2行。status が optimal の時だけ minimum, point と右辺感度 marginal（整数ありは null）。他は infeasible, unbounded, limit, unknown（判別不能）。"
+    "線形計画・整数計画・混合整数計画。各変数は自由。integer の1が整数、0が連続。Ax≤b の行で上下限も表し、等式は正負2行。status が optimal の時だけ minimum, point と右辺感度 marginal（整数ありは null）。他は infeasible, unbounded, limit, unknown（判別不能）。",
+    "箱制約への射影勾配降下。正定値対称 Q の二次目的。箱内の初期点 x、上下限、更新上限0〜100を指定。point, value, gradient, iterations と stop（固定点なら optimal、途中なら limit）を返す。"
   ],
   "limitations": [
     "lp は候補2000組、descent は反復100回まで。",
     "反復上限停止は最適性を保証しない。",
-    "各次元300以下、非零係数の絶対値は1e−8〜1e10。5秒上限。制約・整数違反が1e−6超なら unknown。ソルバー判定は厳密証明ではなく、感度は基底変更をまたぐ保証なし。"
+    "各次元300以下、非零係数の絶対値は1e−8〜1e10。5秒上限。制約・整数違反が1e−6超なら unknown。ソルバー判定は厳密証明ではなく、感度は基底変更をまたぐ保証なし。",
+    "24変数以下。制約境界では最適でも勾配が零とは限らない。"
   ],
   "counterexamples": [
     "f=x² で幅1なら非零初期値の符号が交互に変わり収束しない。",
@@ -72,7 +75,7 @@
   "implementation": {
     "path": "implementations/optimization.py",
     "symbol": "optimization",
-    "method": "独立な活性制約の列挙、半正定値検査、有理数反復。 program はSciPy HiGHS float64。"
+    "method": "独立な活性制約の列挙、半正定値検査、有理数反復。 program はSciPy HiGHS float64。 有理数による厳密計算。"
   },
   "related": [
     "MC-MOD-000001"
@@ -98,6 +101,11 @@
       "date": "2026-12-15",
       "version": "0.2.1",
       "change": "第004号 線形計画・整数計画・混合整数計画"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.2",
+      "change": "第004号 箱制約への射影勾配降下"
     }
   ]
 }

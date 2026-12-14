@@ -40,11 +40,11 @@
     "implementations/monte_carlo.py": "0f584666e3edb95cdc731ee92ca5330f29b7aae188799783834b17e8b1c0b04e",
     "tests/test_monte_carlo.py": "9ce25e487a6076a8d922517b3f9515e08ae869f70be8eed085f0c277c6c6cd49",
     "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
-    "interfaces/applied.md": "2d9ea6e8002b806fdfb9e3a637863db3a106d95015a1508d555cc29fc9b3104c",
+    "interfaces/applied.md": "49341e817688b2894e183ef847085ae791cc9afa68e29f5d82f5a8b047d20ff7",
     "implementations/service.py": "afc78710debc74e6269f59e3d0d99deae7f297b95423420fa0e865d658a135fc",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "37b861b7f343771ba68f1e4c0fb85a20d5962acc39825e299b746e57dd0d081f",
+    "interfaces/request.schema.json": "640a22ccf8812626599a059ba56ed07612615c35edd98e009e85383b3e8ce437",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"

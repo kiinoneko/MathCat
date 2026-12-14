@@ -732,6 +732,44 @@
                   "integer"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "projected"
+                    ]
+                  },
+                  "q": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "c": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "x": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "lower": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "upper": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "iterations": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "op",
+                  "q",
+                  "c",
+                  "x",
+                  "lower",
+                  "upper",
+                  "iterations"
+                ],
+                "additionalProperties": false
               }
             ]
           }

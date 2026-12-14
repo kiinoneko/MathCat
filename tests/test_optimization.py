@@ -42,3 +42,9 @@ class OptimizationTests(unittest.TestCase):
             self.assertEqual(r["status"], status)
         with self.assertRaises(ValueError):
             run([0, 2])
+
+    def test_projected(self):
+        args = dict(q=[[2]], c=[-4], lower=[0], upper=[1], x=[0])
+        self.assertEqual(optimization("projected", **args, iterations=0)["stop"], "limit")
+        r = optimization("projected", **args, iterations=3)
+        self.assertEqual((r["stop"], r["point"], r["gradient"]), ("optimal", ["1"], ["-2"]))

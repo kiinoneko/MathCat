@@ -74,7 +74,7 @@ def descent(q, c, x, step, iterations):
 
 
 def optimization(op, **data):
-    methods = {"program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
+    methods = {"projected": projected, "program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
     if op not in methods:
         raise ValueError("unknown optimization operation")
     return methods[op](**data)
@@ -104,3 +104,22 @@ def program(c, a, b, integer):
         return {"status": "unknown"}
     return dict(status="optimal", point=x.tolist(), minimum=float(res.fun),
                 marginal=None if integer.any() else res.ineqlin.marginals.tolist())
+
+
+def projected(q, c, x, lower, upper, iterations):
+    q, c, x = _inputs(q, c, x)
+    lo, hi = column(lower), column(upper)
+    if (len(lo) != len(x) or len(hi) != len(x) or len(x) > 24 or
+            not q.is_positive_definite or type(iterations) is not int or not 0 <= iterations <= 100):
+        raise ValueError("positive definite, matching sizes <=24, 0..100 steps required")
+    if any(not l <= z <= h for l, z, h in zip(lo, x, hi)):
+        raise ValueError("initial point outside box")
+    bound = max(sum(map(abs, row)) for row in q.tolist())
+    for k in range(iterations+1):
+        trial = x-(q*x+c)/bound
+        for i, (l, z, h) in enumerate(zip(lo, trial, hi)):
+            trial[i] = max(l, min(z, h))
+        if trial == x or k == iterations:
+            return dict(_evaluate(q, c, x), point=strings(x), iterations=k,
+                        stop="optimal" if trial == x else "limit")
+        x = trial

@@ -143,3 +143,13 @@ program はSciPy HiGHS float64。各次元300以下、非零係数の絶対値�
 正定値対称 Q、行独立な A について Ax=b の下で xᵀQx/2+cᵀx を最小化。最適点 point、minimum、乗数 multipliers と右辺微分 sensitivity を返す。
 
 有理数による厳密計算。各次元24以下。一般非凸問題や従属制約は対象外。 線形目的には optimization の program。
+
+## 箱制約への射影勾配降下（optimization）
+
+[MC-KN-000006](../knowledge/MC-KN-000006.md) · [導出](../proofs/MC-KN-000006.md) · [検査](../verification/records/MC-VER-000006.json)
+
+`op:projected q:m c:v x:v lower:v upper:v iterations:i`
+
+正定値対称 Q の二次目的。箱内の初期点 x、上下限、更新上限0〜100を指定。point, value, gradient, iterations と stop（固定点なら optimal、途中なら limit）を返す。
+
+有理数による厳密計算。24変数以下。制約境界では最適でも勾配が零とは限らない。 線形等式なら constrained。
