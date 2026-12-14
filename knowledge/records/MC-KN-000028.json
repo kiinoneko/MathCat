@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000028",
+  "kind": "theorem",
+  "name": "独立ベルヌーイ試行と二項分布",
+  "classification": {
+    "local": [
+      "MC-TAX-probability"
+    ],
+    "msc2020": [
+      "60"
+    ],
+    "granularity": "root"
+  },
+  "definition": "ベルヌーイ試行は成功と失敗の二つの結果を持つ。固定回数の独立な同一成功確率の試行で、総成功数 X の分布を二項分布という。 成功数 k の確率は、成功位置の選び方の数と一つの並びの確率との積に等しい。",
+  "formulas": [
+    "P(X=k)=\\binom nk p^k(1-p)^{n-k},\\qquad k=0,\\ldots,n"
+  ],
+  "conditions": [
+    "n は正の整数。各試行は相互に独立で成功確率 p は共通、0≤p≤1。次数0の因子は空積1。"
+  ],
+  "assumptions": [
+    "試行間の独立と確率の一定性は現実の記録に対して別途確認する。二つずつの独立だけは仮定として不十分。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000028.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "同じ条件下での有限回の成功数の予測。"
+  ],
+  "limitations": [
+    "途中で試行を止める場合や非復元抽出では仮定を再確認する。"
+  ],
+  "counterexamples": [
+    "公平な硬貨の一回の結果を2回記録すると成功数1の確率は0。独立な二回なら1/2。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "n=3、p=1/2、k=2。",
+      "expected": "成功する2か所は3通り。確率は 3×1/8=3/8。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000026",
+    "MC-KN-000019"
+  ],
+  "applications": [
+    "決まった回数の試行で特定の成功数が出る確率を求めたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000028.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}

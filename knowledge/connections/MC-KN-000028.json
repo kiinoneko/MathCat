@@ -1,0 +1,22 @@
+{
+  "id": "MC-KN-000028",
+  "field": "確率分布",
+  "inputs": "試行回数、成功の定義、各回の成功確率と独立性の根拠",
+  "problems": {
+    "uncertainty": "決まった回数の試行で特定の成功数が出る確率を求めたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000026": "確率の排反加法性を使う。"
+  },
+  "derived_from": {
+    "MC-KN-000019": "成功位置の個数と確率の総和を二項定理で確認する。"
+  },
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "有限集団からの一様な非復元抽出では超幾何分布を検討する。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§18.3 The General Binomial Distribution、定理14.6.4。"
+  }
+}
