@@ -1,0 +1,21 @@
+{
+  "id": "MC-KN-000014",
+  "field": "初等代数学",
+  "inputs": "二次・一次・定数の各係数と許す解の範囲",
+  "problems": {
+    "structure": "二次式がゼロになる位置と実根の個数を知りたい。",
+    "change": "閾値をまたぐ二次曲線の交点を求めたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000010": "実数を順序体として扱い平方の非負性を使う。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "因数分解できる場合は各因子を零と置き、範囲内の解を選ぶ。"
+  ],
+  "source_locators": {
+    "MC-SRC-000012": "第2章 Key Equations の二次方程式の解の公式。実根の分類は平方完成による。"
+  }
+}

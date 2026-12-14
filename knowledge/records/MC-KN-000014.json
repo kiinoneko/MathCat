@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000014",
+  "kind": "theorem",
+  "name": "平方完成による二次方程式の解と判別式",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra",
+      "MC-TAX-analysis"
+    ],
+    "msc2020": [
+      "12",
+      "26"
+    ],
+    "granularity": "root"
+  },
+  "definition": "二次方程式 ax²+bx+c=0 の判別式を D=b²−4ac と定める。 D が正なら異なる実根が二つ、零なら重根一つ、負なら実根はない。",
+  "formulas": [
+    "D\\ge0\\quad\\Longrightarrow\\quad x=\\frac{-b\\pm\\sqrt{D}}{2a}"
+  ],
+  "conditions": [
+    "係数は実数で a≠0。実数の範囲で解く。"
+  ],
+  "assumptions": [
+    "非負実数には非負の平方根が一意に存在することを用いる。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000014.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "二次式と閾値との交点、2次の特性方程式。"
+  ],
+  "limitations": [
+    "近い数の差で桁落ちが起こる場合の数値安定性は保証しない。"
+  ],
+  "counterexamples": [
+    "a=0, b=1, c=−2 なら x=2 が解でも上式は零除算となる。x²+1=0 は複素数まで広げると解を持つ。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "x²−5x+6=0 を解く。",
+      "expected": "D=1 より x=2,3。どちらも代入すると左辺は0。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000002",
+    "MC-KN-000010"
+  ],
+  "applications": [
+    "二次式がゼロになる位置と実根の個数を知りたい。",
+    "閾値をまたぐ二次曲線の交点を求めたい。"
+  ],
+  "sources": [
+    "MC-SRC-000012"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000014.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
