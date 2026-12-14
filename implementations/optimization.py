@@ -74,7 +74,33 @@ def descent(q, c, x, step, iterations):
 
 
 def optimization(op, **data):
-    methods = {"lp": linear_program, "quadratic": quadratic, "descent": descent}
+    methods = {"program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
     if op not in methods:
         raise ValueError("unknown optimization operation")
     return methods[op](**data)
+
+
+def program(c, a, b, integer):
+    """Free variables. Encode equalities and bounds as rows of A x <= b."""
+    from scipy.optimize import linprog
+    import numpy as np
+    from .numeric import array
+    c, a, b, integer = array(c), array(a, 2), array(b), array(integer)
+    if a.shape != (len(b), len(c)) or len(c) != len(integer) or max(a.shape) > 300:
+        raise ValueError("matching dimensions <= 300 required")
+    if not np.isin(integer, [0, 1]).all():
+        raise ValueError("integrality entries must be zero or one")
+    for values in (a, b, c):
+        magnitudes = np.abs(values[values != 0])
+        if np.any(magnitudes < 1e-8) or np.any(magnitudes > 1e10):
+            raise ValueError("rescale data for HiGHS")
+    res = linprog(c, A_ub=a, b_ub=b, bounds=(None, None), integrality=integer,
+                  method="highs", options={"time_limit": 5., "mip_rel_gap": 0.})
+    if not res.success:
+        return {"status": {1: "limit", 2: "infeasible", 3: "unbounded"}.get(res.status, "unknown")}
+    x = res.x
+    if (not np.isfinite(x).all() or not np.isfinite(res.fun) or
+            np.any(a@x-b > 1e-6) or np.any(integer*np.abs(x-np.rint(x)) > 1e-6)):
+        return {"status": "unknown"}
+    return dict(status="optimal", point=x.tolist(), minimum=float(res.fun),
+                marginal=None if integer.any() else res.ineqlin.marginals.tolist())

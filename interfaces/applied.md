@@ -123,3 +123,13 @@ spectral はNumPy float64。密行列の直接法。順位は因果的な影響�
 150頂点以下。tree は自己辺なし対称重みの連結グラフだけで、edges（両端と重み）と総 weight を返す。flow は非負容量と異なる source, sink が必須。value は最大流量、flow は反対流を相殺した辺流量、source_side は最小カットの始点側。
 
 有理数による厳密計算。tree に端点指定は不可。flow は単一品種。 費用と流量を同時に扱うなら線形計画を検討。
+
+## 線形計画・整数計画・混合整数計画（optimization）
+
+[MC-KN-000006](../knowledge/MC-KN-000006.md) · [導出](../proofs/MC-KN-000006.md) · [検査](../verification/records/MC-VER-000006.json)
+
+`op:program c:v a:m b:v integer:v`
+
+各変数は自由。integer の1が整数、0が連続。Ax≤b の行で上下限も表し、等式は正負2行。status が optimal の時だけ minimum, point と右辺感度 marginal（整数ありは null）。他は infeasible, unbounded, limit, unknown（判別不能）。
+
+program はSciPy HiGHS float64。各次元300以下、非零係数の絶対値は1e−8〜1e10。5秒上限。制約・整数違反が1e−6超なら unknown。ソルバー判定は厳密証明ではなく、感度は基底変更をまたぐ保証なし。 小規模有限箱の厳密計算には lp。

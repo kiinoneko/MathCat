@@ -702,6 +702,36 @@
                   "iterations"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "program"
+                    ]
+                  },
+                  "c": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "a": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "b": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "integer": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "c",
+                  "a",
+                  "b",
+                  "integer"
+                ],
+                "additionalProperties": false
               }
             ]
           }

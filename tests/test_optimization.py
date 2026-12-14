@@ -29,3 +29,16 @@ class OptimizationTests(unittest.TestCase):
                 optimization("descent", q=q, c=[0], x=[1], step=step, iterations=1)
         with self.assertRaises(ValueError):
             optimization("lp", c=[1], a=[], b=[], lower=[2], upper=[1])
+
+    def test_program(self):
+        def run(mask):
+            return optimization("program", c=[-1, -1], a=[[1, 0], [0, 1]],
+                                b=[1.5, 1.5], integer=mask)
+        for mask, minimum in [([0, 0], -3), ([1, 0], -2.5), ([1, 1], -2)]:
+            self.assertAlmostEqual(run(mask)["minimum"], minimum)
+        self.assertEqual(run([0, 0])["marginal"], [-1, -1])
+        for rows, status in [([[1]], "unbounded"), ([[1], [-1]], "infeasible")]:
+            r = optimization("program", c=[1], a=rows, b=[-1]*len(rows), integer=[0])
+            self.assertEqual(r["status"], status)
+        with self.assertRaises(ValueError):
+            run([0, 2])
