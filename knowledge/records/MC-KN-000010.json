@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000010",
+  "kind": "theorem",
+  "name": "実数の上限公理とアルキメデス性",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis"
+    ],
+    "msc2020": [
+      "26"
+    ],
+    "granularity": "root"
+  },
+  "definition": "正の整数を自然数とする。順序体の部分集合の全要素以上の数を上界、最小の上界を上限という。実数は完備な順序体である。 正の実数 x の自然数倍は、任意の実数 y をいずれ超える。",
+  "formulas": [
+    "x>0,\\ y\\in\\mathbb R\\ \\Longrightarrow\\ \\exists n\\in\\mathbb N:\\ nx>y"
+  ],
+  "conditions": [
+    "x と y は固定した実数で x は正。自然数は実数に通常の方法で埋め込む。"
+  ],
+  "assumptions": [
+    "実数の上限公理を出発点とする。空でなく上に有界な実数の部分集合は実数の上限を持つ。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000010.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "小さい正数の反復加算、許容誤差を下回る 1/n の存在。"
+  ],
+  "limitations": [
+    "アルキメデス性から上限公理への逆は成り立たない。有理数体もアルキメデス的だが、正の有理数で平方が2未満のものの集合に有理数の上限はない。"
+  ],
+  "counterexamples": [
+    "x=0、y=1 では何倍しても超えない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "x=1/8、y=3 とする。",
+      "expected": "24倍は3に等しく、25倍で初めて3を超える。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000009"
+  ],
+  "applications": [
+    "正の増分の累積がある閾値を超えるか調べたい。",
+    "全ての自然数倍が一つの上界を持つという仮定を検討する。"
+  ],
+  "sources": [
+    "MC-SRC-000002"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000010.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}

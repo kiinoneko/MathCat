@@ -1,0 +1,21 @@
+{
+  "id": "MC-KN-000010",
+  "field": "数体系",
+  "inputs": "増分と比較する上界の候補",
+  "problems": {
+    "change": "正の増分の累積がある閾値を超えるか調べたい。",
+    "logic": "全ての自然数倍が一つの上界を持つという仮定を検討する。"
+  },
+  "prerequisites": {
+    "MC-KN-000009": "存在の否定を全称命題として仮定し矛盾を導く。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "具体的な回数には y/x の床に1を加え、1との大きい方を使う。"
+  ],
+  "source_locators": {
+    "MC-SRC-000002": "定義1.1.3、定理1.2.4 (i)。"
+  }
+}
