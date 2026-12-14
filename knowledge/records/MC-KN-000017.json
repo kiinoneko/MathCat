@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000017",
+  "kind": "theorem",
+  "name": "平面回転から導く正弦・余弦の加法定理",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis",
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "51",
+      "33"
+    ],
+    "granularity": "root"
+  },
+  "definition": "単位円上で正の横軸から反時計回りに角 θ だけ回転した点の座標を (cos θ, sin θ) とする。 二つの角の和の余弦と正弦は、それぞれの余弦と正弦から計算できる。",
+  "formulas": [
+    "\\begin{aligned}\\cos(a+b)&=\\cos a\\cos b-\\sin a\\sin b\\\\ \\sin(a+b)&=\\sin a\\cos b+\\cos a\\sin b\\end{aligned}"
+  ],
+  "conditions": [
+    "同じ向きと単位を使う実数角 a,b。角はラジアンで表す。"
+  ],
+  "assumptions": [
+    "平面の原点中心の回転は線形で長さと向きを保ち、続けて行う回転は角の和の回転になることを幾何的に使う。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000017.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "回転の合成、周期信号の位相移動。"
+  ],
+  "limitations": [
+    "度とラジアンが混在する入力には先に換算が必要。3次元の異なる回転軸には使えない。"
+  ],
+  "counterexamples": [
+    "単純な加算 sin(a+b)=sin a+sin b は a=b=π/2 で左辺0、右辺2となり誤り。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "a=π/2、b=π/6 とする。",
+      "expected": "和の余弦は −1/2、正弦は √3/2。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000002",
+    "MC-KN-000016"
+  ],
+  "applications": [
+    "回転を重ねたときの座標や位相を求めたい。",
+    "平面の向きを変えて座標を表示する。"
+  ],
+  "sources": [
+    "MC-SRC-000014"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000017.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
