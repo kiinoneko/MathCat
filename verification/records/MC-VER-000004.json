@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "二項係数と反復偏微分、二次項支配、退化反例を点検。",
   "source_check": "SymPy 1.14.0 Poly.diff, Expr.series, hessian, Matrix.is_positive_definite / is_indefinite（配布版参照、歴史的原著未確認）",
-  "implementation_check": "三次式の係数・混合偏微分・極値と退化例を照合。",
+  "implementation_check": "三次式の係数・混合偏微分・極値と退化例を照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -26,15 +26,15 @@
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
     "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
-    "implementations/service.py": "bd2235d5ab899f5dc99a9a6b4667561a03e043c33abf8f8a4a19eb61fb5b1846",
-    "interfaces/extended.md": "7e6372939b72361f658bca6ea5d82c32881056849b39212484e522f7cea37e63",
+    "implementations/service.py": "f6aa798801ac01b93f9104c2158ee8d223d1209fae322e86026a3a727e536b50",
+    "interfaces/extended.md": "fe5dba42c53a9e910de7843d8859fea6ced9f4e8a4687f4c1650c334c5610a64",
     "interfaces/request.schema.json": "5873cea732058d3c9e8a4be079bdff11b2d958720fdc468a447bc8545a6bd453",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000004.md": "71c033683de5575253991f4a4ecd5f2cc487dc29ad84b3c2c2849336cac422f8",
     "knowledge/records/MC-KN-000004.json": "f7dc9c8daa9fed44a338fd862e46f690007c11451e54df5402d35ecb0354d5b6",
     "proofs/MC-KN-000004.md": "40113b474a4457578d854836cbcf2078c26c6efbc1a32a26c1cb43a7b2773efa",
     "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
-    "sources/catalog.json": "372214eff36195e42d02a8e3c3e668aa5c5b0b78e89f964d394149e987273406",
+    "sources/catalog.json": "605d5b95621b33b7618f0a2fd5c3f508eb6b8b8c245fd51ed043c31edb953b1a",
     "tests/test_calculus.py": "ad524c73919a301407cd39b3e972ba146fbf862ac9edbe292fb72273f0df5e62"
   }
 }

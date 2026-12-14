@@ -94,6 +94,19 @@
       "role": "reference_documentation",
       "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
       "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000008",
+      "title": "SymPy 1.14.0 sympy.stats",
+      "authors": [
+        "SymPy Development Team"
+      ],
+      "url": "https://docs.sympy.org/latest/modules/stats.html",
+      "locator": "P, E, variance, std, covariance, correlation",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }

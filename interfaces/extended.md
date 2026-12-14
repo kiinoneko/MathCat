@@ -13,3 +13,7 @@ graph はDijkstraと同形で負辺可。op は adjacency（vertices 順の重�
 ## calculus
 
 point は1〜5変数の評価点、terms は [係数, x0の指数, x1の指数, …] の列。指数は非負整数、各項の総次数と打切り次数 order は0〜12。value は関数値、partials は各偏導関数の式（1変数なら導関数）、gradient と hessian は点での値。taylor は増分を変数とする同形式の非零項（係数は文字列、零多項式は空列）。classification は非停留 nonstationary、狭義局所極小 minimum、狭義局所極大 maximum、鞍点 saddle、判定保留 inconclusive。
+
+## probability
+
+op は conditional(joint, given) で共通事象と条件事象の確率から条件付き確率、bayes(prior, likelihood, false_positive) で仮説の事前確率と仮説成立時・不成立時の観測確率から周辺確率と事後確率を計算。moments(x) は同長の y と weights をそれぞれ省略可。重みの既定は等重み。各列の母平均・母分散・標準偏差を配列で、2列なら共分散と相関も返す。零分散時の相関はnull。

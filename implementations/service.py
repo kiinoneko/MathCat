@@ -6,9 +6,11 @@ from .core import cauchy_schwarz, dijkstra, quadratic_potential
 from .linear import linear
 from .networks import networks
 from .calculus import calculus
+from .probability import probability
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "probability": ("MC-KN-000005", probability, ["標本推定には別途推定量を選択。"]),
     "calculus": ("MC-KN-000004", calculus, ["退化点では高次項を解析。"]),
     "networks": ("MC-ALG-000002", networks, ["非負重みの単一始点はdijkstra。"]),
     "linear": ("MC-KN-000002", linear, ["大規模系には数値分解を検討。"]),
