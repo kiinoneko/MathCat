@@ -1503,6 +1503,31 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "information"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "joint": {
+                "$ref": "#/$defs/matrix"
+              }
+            },
+            "required": [
+              "joint"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

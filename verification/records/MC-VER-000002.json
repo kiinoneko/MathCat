@@ -27,9 +27,9 @@
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/linear.py": "144acf2654f6c214ff48461bd779c2b1e24cf8bc3e61c307cc1d8783b79a6858",
-    "implementations/service.py": "e1fff338f28e7282fa1d899cce7bbaf7ff72f1e0643a10d3deea68f5ad5a631b",
+    "implementations/service.py": "2efd21d87beb25d6d67557a3f781531ef2e8e04961949dfd4d2c9df8c83fd559",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "dd580c4170a37654068751344f8333d5e80bdbf7c6d697be165732759fdacd62",
+    "interfaces/request.schema.json": "31996a6f385b51417f5922b181039ecd8f2fb2277293f2200d7b7c365010393e",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-KN-000002.md": "f38641f92343948b8b1c043c621a256df10eb6e16f5290d9d70ac275c45a684f",
     "knowledge/records/MC-KN-000002.json": "413d2573576729c60dd966117c7a5b33a85a533a2cb75e7fed5181a0389c43db",
@@ -42,6 +42,6 @@
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
     "knowledge/connections/MC-KN-000002.json": "e61b565f97ce1a198e91756b47b0bf066aba0dd6459adee3369bd5afa06ea767",
     "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
-    "interfaces/applied.md": "ccca6c343c365447c5f072a56c5794b92abae8e875f1dcab826d6d3ddabd30ba"
+    "interfaces/applied.md": "a3d9f4ee6d4e388d1cc6d4d531de578af58235191f99108afe6216e8fb227517"
   }
 }

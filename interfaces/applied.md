@@ -243,3 +243,13 @@ float64 の固定刻み近似。32次元以下。固定刻み陽解法で硬い�
 行利得のみを指定し列利得はその負。status=approximate のとき row と column は確率ベクトル、value は行期待利得、gap は双方の保証値の差の絶対値。求解失敗・差が1e−7超は unresolved。
 
 minimax はSciPy HiGHS float64。絶対利得1e8以下、400組まで。有限零和では混合均衡が存在し値は一意だが戦略の一意性や現実の選択は保証しない。 純粋戦略なら二表で全列挙。
+
+## シャノン・同時・条件付きエントロピー（information）
+
+[MC-KN-000030](../knowledge/MC-KN-000030.md) · [導出](../proofs/MC-KN-000030.md) · [検査](../verification/records/MC-VER-000030.json)
+
+`joint:m`
+
+行 X・列 Y の同時確率表。周辺 x, y、同時 joint、条件付き x_given_y, y_given_x をビットで返す。一変数なら1列にする。
+
+底2、float64 近似。10万要素以下、非負で総和と1の差が1e−12以下なら正規化。差の丸めで微小負値があり得る。 数値の散らばりには分散。

@@ -21,9 +21,11 @@ from .integral import integral
 from .initial_value import initial_value
 from .dynamics import dynamics
 from .game import game
+from .information import information
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "information": ("MC-KN-000030", information, ["数値の散らばりには分散。"]),
     "game": ("MC-KN-000036", game, ["零和なら行利得の負を列利得にする。"]),
     "dynamics": ("MC-KN-000037", dynamics, ["連立系の軌道は initial_value。"]),
     "initial_value": ("MC-KN-000024", initial_value, ["一次元斉次なら指数関数の厳密解。"]),
