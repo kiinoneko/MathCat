@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000030",
+  "kind": "theorem",
+  "name": "有限離散エントロピーの連鎖律",
+  "classification": {
+    "local": [
+      "MC-TAX-probability",
+      "MC-TAX-information"
+    ],
+    "msc2020": [
+      "94",
+      "60"
+    ],
+    "granularity": "root"
+  },
+  "definition": "有限離散変数のエントロピーは正の質量についての −log₂ 確率の平均。条件付きエントロピーは各条件でのエントロピーを条件の確率で平均した量。 二変数の同時エントロピーは、一方のエントロピーと、その値を知った後に残る他方の条件付きエントロピーとの和である。",
+  "formulas": [
+    "H(X,Y)=H(X)+H(Y\\mid X),\\qquad H(X)=-\\sum_{x:p_x>0}p_x\\log_2 p_x"
+  ],
+  "conditions": [
+    "有限な二変数の同時確率分布があり、全ての項で底2を使う。条件の質量が正のときだけ条件付ける。"
+  ],
+  "assumptions": [
+    "単位はビット。零質量の項の寄与は極限によって0とする。独立性は不要。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000030.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "有限変数の組が持つ不確実性の分解。"
+  ],
+  "limitations": [
+    "単位や符号化の前提をそろえる必要がある。連続量の微分エントロピーにはこの有限和を使えない。"
+  ],
+  "counterexamples": [
+    "同じ例で単純に H(X)+H(Y) とすると2ビットとなり、同じ情報を二重に数える。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "X が公平な1ビットで Y=X とする。",
+      "expected": "X のエントロピーは1、Y の条件付きエントロピーは0、同時エントロピーは1ビット。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000005"
+  ],
+  "applications": [
+    "一つの観測を知った後にどれだけ不確実性が残るか測りたい。",
+    "二変数の情報の重なりを条件付きの量に分けたい。"
+  ],
+  "sources": [
+    "MC-SRC-000019"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000030.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
