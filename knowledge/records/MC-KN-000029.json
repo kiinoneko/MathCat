@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000029",
+  "kind": "theorem",
+  "name": "標本比率の不偏性とチェビシェフの誤差上界",
+  "classification": {
+    "local": [
+      "MC-TAX-probability"
+    ],
+    "msc2020": [
+      "62",
+      "60"
+    ],
+    "granularity": "root"
+  },
+  "definition": "成功を1、失敗を0で記録した n 個の試行の平均を標本比率とする。 共通成功確率 p の独立試行で標本比率は p の不偏推定量であり、絶対誤差が許容幅以上になる確率を上から抑えられる。",
+  "formulas": [
+    "\\mathbb E[\\hat p]=p,\\quad \\operatorname{Var}(\\hat p)=\\frac{p(1-p)}n,\\quad P(|\\hat p-p|\\ge\\varepsilon)\\le\\min\\left(1,\\frac{1}{4n\\varepsilon^2}\\right)"
+  ],
+  "conditions": [
+    "n≥1 は固定。各試行は独立なベルヌーイ試行、成功確率は同一。ε>0。"
+  ],
+  "assumptions": [
+    "抽出が母集団を代表することと、試行の独立性は経験的な確認を要する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000029.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "標本サイズの検討と繰り返し抽出での推定精度の評価。"
+  ],
+  "limitations": [
+    "保守的な上界であり実際の誤差確率や観測後の p の確率を与えない。選択バイアスは含まない。"
+  ],
+  "counterexamples": [
+    "一度の公平な試行を1000回複写すると、真の確率1/2に対し誤差は必ず1/2。独立という条件を外すと例の上界に反する。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "n=1000、許容誤差を0.05とする。",
+      "expected": "誤差が0.05以上となる確率の上界は 1/(4×1000×0.05²)=0.1。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000028",
+    "MC-KN-000027"
+  ],
+  "applications": [
+    "標本比率が真の比率から一定以上外れる頻度を抑えたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000029.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
