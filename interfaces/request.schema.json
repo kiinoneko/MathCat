@@ -1554,6 +1554,39 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "markov"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "transition": {
+                "$ref": "#/$defs/matrix"
+              },
+              "initial": {
+                "$ref": "#/$defs/vector"
+              },
+              "steps": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "transition",
+              "initial",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

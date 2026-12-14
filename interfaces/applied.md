@@ -263,3 +263,13 @@ minimax はSciPy HiGHS float64。絶対利得1e8以下、400組まで。有限�
 joint 形式の出力に mutual と information_gain（Y を知るときの X の平均情報利得）を含む。別形式 op=kl は同じ順で並ぶ二つの確率ベクトルを比較。P が正で Q が零の点があれば infinite=true, bits=null。
 
 KL は底2のfloat64。KL は非対称で距離ではない。情報利得は因果を示さない。 対称な比較には両分布の平均へのKLの平均を検討。
+
+## 有限推移行列・多段分布と吸収状態（markov）
+
+[MC-KN-000031](../knowledge/MC-KN-000031.md) · [導出](../proofs/MC-KN-000031.md) · [検査](../verification/records/MC-VER-000031.json)
+
+`transition:m initial:v steps:i`
+
+16状態以下。transition は非負の正方行列、initial は分布。行と初期分布は総和が1から1e−12以内なら規格化。steps は0〜100。power は行列べき、distribution は推移後の分布、absorbing は吸収状態の0始まり番号。
+
+規格化後は有理数計算。分数が大きい場合は文字列変換上限あり。吸収状態が存在しても必ず吸収されるとは限らない。 履歴が効く場合は状態を拡張する。

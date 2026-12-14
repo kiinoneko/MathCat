@@ -22,9 +22,11 @@ from .initial_value import initial_value
 from .dynamics import dynamics
 from .game import game
 from .information import information
+from .markov import markov
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "markov": ("MC-KN-000031", markov, ["履歴が効く場合は状態を拡張する。"]),
     "information": ("MC-KN-000030", information, ["数値の散らばりには分散。"]),
     "game": ("MC-KN-000036", game, ["零和なら行利得の負を列利得にする。"]),
     "dynamics": ("MC-KN-000037", dynamics, ["連立系の軌道は initial_value。"]),
