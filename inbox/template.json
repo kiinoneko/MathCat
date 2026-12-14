@@ -1,0 +1,17 @@
+{
+  "template": true,
+  "candidate_id": "MC-INBOX-YYYYMMDD-NNN",
+  "discovered_at": "YYYY-MM-DD",
+  "source_url": "https://example.org/replace-with-real-source",
+  "author": "要記入",
+  "locator": "ページ又は動画時刻",
+  "claim_summary": "独自の言葉で要約",
+  "stage": "discovered",
+  "duplicate_search": [],
+  "primary_source_findings": [],
+  "unresolved": [
+    "未検証"
+  ],
+  "proposed_knowledge_id": null,
+  "rights_notes": "本文・字幕を転載しない"
+}
