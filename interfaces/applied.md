@@ -153,3 +153,13 @@ program はSciPy HiGHS float64。各次元300以下、非零係数の絶対値�
 正定値対称 Q の二次目的。箱内の初期点 x、上下限、更新上限0〜100を指定。point, value, gradient, iterations と stop（固定点なら optimal、途中なら limit）を返す。
 
 有理数による厳密計算。24変数以下。制約境界では最適でも勾配が零とは限らない。 線形等式なら constrained。
+
+## 有限候補の多目的選択とパレート判定（optimization）
+
+[MC-KN-000006](../knowledge/MC-KN-000006.md) · [導出](../proofs/MC-KN-000006.md) · [検査](../verification/records/MC-VER-000006.json)
+
+`op:pareto costs:m weights:v`
+
+costs は行が候補、列が最小化する目的。weights は全て正。efficient は非支配行、selected は重み付き合計 scores が最小の行。添字は0始まりで同値を保持。
+
+有理数による厳密計算。300候補以下。選好重みの根拠と単位調整は依頼元で確認する。 連続な線形目的の加重和なら program。

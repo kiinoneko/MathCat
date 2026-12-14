@@ -74,7 +74,7 @@ def descent(q, c, x, step, iterations):
 
 
 def optimization(op, **data):
-    methods = {"projected": projected, "program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
+    methods = {"pareto": pareto, "projected": projected, "program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
     if op not in methods:
         raise ValueError("unknown optimization operation")
     return methods[op](**data)
@@ -123,3 +123,17 @@ def projected(q, c, x, lower, upper, iterations):
             return dict(_evaluate(q, c, x), point=strings(x), iterations=k,
                         stop="optimal" if trial == x else "limit")
         x = trial
+
+
+def pareto(costs, weights):
+    """All objectives are minimized. Preserve ties between identical candidates."""
+    costs, weights = matrix(costs), column(weights)
+    if costs.cols != len(weights) or costs.rows > 300 or any(w <= 0 for w in weights):
+        raise ValueError("up to 300 rows and one positive weight per objective required")
+    rows = costs.tolist()
+    scores = list(costs*weights)
+    best = min(scores)
+    efficient = [i for i, x in enumerate(rows)
+                 if not any(y != x and all(a <= b for a, b in zip(y, x)) for y in rows)]
+    return dict(efficient=efficient, selected=[i for i, s in enumerate(scores) if s == best],
+                scores=strings(scores))

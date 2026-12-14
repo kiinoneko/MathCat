@@ -48,3 +48,10 @@ class OptimizationTests(unittest.TestCase):
         self.assertEqual(optimization("projected", **args, iterations=0)["stop"], "limit")
         r = optimization("projected", **args, iterations=3)
         self.assertEqual((r["stop"], r["point"], r["gradient"]), ("optimal", ["1"], ["-2"]))
+
+    def test_pareto(self):
+        r = optimization("pareto", costs=[[0, 3], [2, 2], [3, 0], [3, 1], [0, 3]], weights=[1, 1])
+        self.assertEqual(r["efficient"], [0, 1, 2, 4])
+        self.assertEqual(r["selected"], [0, 2, 4])
+        with self.assertRaises(ValueError):
+            optimization("pareto", costs=[[1]], weights=[0])

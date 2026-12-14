@@ -770,6 +770,28 @@
                   "iterations"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "pareto"
+                    ]
+                  },
+                  "costs": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "weights": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "costs",
+                  "weights"
+                ],
+                "additionalProperties": false
               }
             ]
           }

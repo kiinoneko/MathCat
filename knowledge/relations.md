@@ -107,6 +107,7 @@
 - 前提　[有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002)　制約の交点は連立方程式、曲率は対称行列で扱う。
 - ここから導く結果　[凸最小化における局所解の大域性](relations.md#mc-kn-000035)　定義の凸結合不等式を局所最小点と改善候補に使う。
 - 一般化した対象　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)　二次目的で Q=diag(w), c=−Qa とすると定数差を除き対角地形。
+- 関連　[半順序集合の最小元の一意性](relations.md#mc-kn-000013)
 - 出典　[SciPy 1.17.0 optimize.linprog](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html)　SciPy linprog の制約記法。二次関数の保証は内部導出。
 
 [索引に戻る](index.md)
