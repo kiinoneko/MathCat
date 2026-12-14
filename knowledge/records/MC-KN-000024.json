@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000024",
+  "kind": "theorem",
+  "name": "定係数の一階線形初期値問題と解の一意性",
+  "classification": {
+    "local": [
+      "MC-TAX-dynamics"
+    ],
+    "msc2020": [
+      "34"
+    ],
+    "granularity": "root"
+  },
+  "definition": "初期値問題は微分方程式と特定時点で与えた値を同時に満たす関数を求める問題である。 変化率が現在値の一定倍になる方程式は、任意の実初期値に対して一意の指数関数型の解を持つ。",
+  "formulas": [
+    "y^{\\prime}(t)=k y(t),\\quad y(t_0)=a\\quad\\Longrightarrow\\quad y(t)=a e^{k(t-t_0)}"
+  ],
+  "conditions": [
+    "k と a は実定数。t₀ を含む実区間上の微分可能な解を考える。t₀ は内点とする。"
+  ],
+  "assumptions": [
+    "指数関数の微分則と積の微分則、平均値の定理を使う。現象の比例係数が一定という条件は実データで別途検証する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000024.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "一定の相対変化率を仮定する増減や緩和。"
+  ],
+  "limitations": [
+    "外力や係数の時間変動を含まない。時間の単位に合わせて k を換算する。"
+  ],
+  "counterexamples": [
+    "係数が t の方程式 y′=ty、y(0)=1 は exp(t²/2) が解。係数の初期値0を固定すると誤って定数解を得る。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "k=−2、t₀=1、a=3。",
+      "expected": "時刻2では 3e⁻² となる。初期時刻での変化率は−6。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000021",
+    "MC-MOD-000001"
+  ],
+  "applications": [
+    "一定の割合で変化する量の将来値を式で求めたい。"
+  ],
+  "sources": [
+    "MC-SRC-000016"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000024.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}

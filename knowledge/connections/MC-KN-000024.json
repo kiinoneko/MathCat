@@ -1,0 +1,18 @@
+{
+  "id": "MC-KN-000024",
+  "field": "微分方程式",
+  "inputs": "初期時刻と初期値、比例定数、時間単位",
+  "problems": {
+    "change": "一定の割合で変化する量の将来値を式で求めたい。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "係数や外力が変動する一次方程式には一般の積分因子法を検討する。"
+  ],
+  "source_locators": {
+    "MC-SRC-000016": "§6.8 指数成長・減衰。任意の実初期値と一意性は積の微分から導出。"
+  }
+}
