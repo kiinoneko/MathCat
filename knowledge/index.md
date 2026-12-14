@@ -6,14 +6,14 @@
 
 | 目的 | 候補数 | 計算可能な候補 | 検索キー |
 |---|---:|---:|---|
-| [構造を把握する](problems/structure.md) | 13 | 3 | `structure` |
+| [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
 | [関係性を測定する](problems/relation.md) | 8 | 6 | `relation` |
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 6 | 3 | `optimum` |
 | [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
-| [論理的矛盾を検出する](problems/logic.md) | 9 | 1 | `logic` |
+| [論理的矛盾を検出する](problems/logic.md) | 9 | 2 | `logic` |
 
 一つの知識が複数の目的に対応します。理論のみの項目も証明・具体例・反例を読めます。計算には [依頼仕様](../interfaces/README.md) と [追加手法の引数](../interfaces/extended.md) を参照してください。
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | グラフ理論 | [Dijkstra法（非負重みの有向グラフ）](relations.md#mc-alg-000001) | `dijkstra` |
 | グラフ理論 | [有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法](relations.md#mc-alg-000002) | `networks` |
-| グラフ理論 | [有限無向グラフの握手補題と奇数次数の頂点](relations.md#mc-kn-000032) | 理論のみ |
+| グラフ理論 | [有限無向グラフの握手補題と奇数次数の頂点](relations.md#mc-kn-000032) | `centrality` |
 | 線形代数学 | [Cauchy–Schwarz不等式（実数有限次元）](relations.md#mc-kn-000001) | `cauchy_schwarz` |
 | 線形代数学 | [有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002) | `linear` |
 | 線形代数学 | [線形写像の階数・零化次数定理](relations.md#mc-kn-000015) | `linear_system` |

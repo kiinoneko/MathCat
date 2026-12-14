@@ -6,23 +6,25 @@
   ],
   "reviewer": "Codex AI による自己点検",
   "independent_review": false,
-  "proof_check": "接続対の二重計数と偶奇だけでは不足する次数列を確認。",
+  "proof_check": "接続対の二重計数と偶奇だけでは不足する次数列を確認。 次数中心性・密度・局所クラスタリングの導出と適用条件を確認。",
   "source_check": "MC-SRC-000011 補題11.2.1。次数和から奇数次数の個数を導く。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
+  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 三角形、道、非対称入力。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m unittest discover -s tests -p test_notation.py"
+    "python -m unittest discover -s tests -p test_notation.py",
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
     "第三者査読・形式証明なし。例は証明を代替しない。現実のデータへの妥当性は未評価。"
   ],
   "artifacts": {
-    "knowledge/records/MC-KN-000032.json": "0e64a57d2b6b4759a5fa79f9a6b4f5a4560f93255ea57eeb5e718ae3a49d17dc",
-    "knowledge/MC-KN-000032.md": "871d44ce239793a5f47ded76f70c030234c41166e0c76c7b398c97235c50f03b",
-    "proofs/MC-KN-000032.md": "9a55abc19252ec7180ba99c50771419ae33e44402d15cdbba9dc408c2b28dd91",
-    "knowledge/connections/MC-KN-000032.json": "6faccff5157d1f76b3e1fbe3dec099cb38b5278a90c8ceeeb3825e23e32eda9a",
+    "knowledge/records/MC-KN-000032.json": "05debcfdb6b86025bd27b35d9bf2f160b9b41ad10badb9505a50c89ad04571c9",
+    "knowledge/MC-KN-000032.md": "6ac7f5fe5662ade0793792100f2f1a9c62b19edb971af0c4f5ec425dc8b01b35",
+    "proofs/MC-KN-000032.md": "26698f5a2458c81e730db3a5c8fe6fbfaa6833e16239e0851815e08ca8b40521",
+    "knowledge/connections/MC-KN-000032.json": "fd5bffddac3e5ae13fe42e17318c47cb90efcc05cf01875f0488d987b6ffdb63",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
     "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
@@ -34,6 +36,17 @@
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
     "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75"
+    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
+    "tests/test_centrality.py": "bdbefff729493d0e47bd92d788908175ab22b1db8e3b01a3666d4625ea88bb4e",
+    "implementations/centrality.py": "c759f34d4ab786f43454162d84c92d24821fdf0393cf1bca259224e72aa16885",
+    "implementations/networks.py": "fd2954f4489a3e127e078790a4fb6914c617c9a18b8a4096e6f785069cc63c10",
+    "interfaces/applied.md": "b05933b4b4d6c4d41d8541a1c576c4ae0dac42e09f9458a56659822bf6b7968c",
+    "implementations/service.py": "ba42d58376604ff4c4b75f769ad40cea532bb3415cff6afb9d6bf9908cb7b833",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "interfaces/request.schema.json": "afd83f00f92eae055215ed506f7b37a5b8c9dc1a4292c8d6412ea0b439353460",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"
   }
 }

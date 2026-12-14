@@ -14,9 +14,11 @@ from .least_squares import least_squares
 from .sample import sample
 from .distribution import distribution
 from .monte_carlo import monte_carlo
+from .centrality import centrality
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "centrality": ("MC-KN-000032", centrality, ["到達可能性なら networks。"]),
     "monte_carlo": ("MC-KN-000029", monte_carlo, ["既知の成功確率なら二項分布で直接評価。"]),
     "distribution": ("MC-KN-000028", distribution, ["観測からの推定には sample。"]),
     "sample": ("MC-KN-000027", sample, ["分布仮定を置けない標本比率には誤差上界を検討。"]),

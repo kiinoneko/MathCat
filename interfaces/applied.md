@@ -73,3 +73,13 @@ x は応答、design は切片を除く説明変数（観測ごとに1行）。�
 確率 p、試行数 n（1〜百万）、符号なし64ビット種、正の許容誤差。hits は成功数、estimate は比率、standard_error は理論標準誤差、bound は絶対誤差が許容値以上となる確率の理論上界。
 
 PCG64とfloat64による確率的近似。独立試行モデルの上界で、特定の擬似乱数列への保証ではない。 既知の成功確率なら二項分布で直接評価。
+
+## 次数中心性・密度・局所クラスタリング（centrality）
+
+[MC-KN-000032](../knowledge/MC-KN-000032.md) · [導出](../proofs/MC-KN-000032.md) · [検査](../verification/records/MC-VER-000032.json)
+
+`graph:g`
+
+2〜250点、自己辺なし、各辺を双方向に記載。数値重みは無視。degree は次数、centrality は次数中心性、density は全体密度、clustering は隣人間の辺密度（次数2未満は0）。
+
+有理数による厳密計算。重み付き・有向指標には使わない。 到達可能性なら networks。
