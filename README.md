@@ -8,6 +8,12 @@
 
 **拡充指令 第002号（2026-12-14）** 6分野の基礎演算を追加し、計9件を登録しました。[拡充報告書](operations/report-002.md)に検証範囲と残件、[追加手法](interfaces/extended.md)にPython・JSONの引数と出力をまとめています。
 
+## 数学の手法を探す
+
+[目的・分野から探す](knowledge/index.md)　[知識のつながりをたどる](knowledge/relations.md)
+
+手法名が分からないときは、[経路を探索する](knowledge/problems/path.md)、[不確実性を評価する](knowledge/problems/uncertainty.md) などの目的を選びます。具体的な問いから候補を絞り、入力・成立条件・限界・代替案を比べられます。計算欄に `method` 名がある項目は JSON で依頼できます。
+
 ## 案内
 
 | 目的 | 参照先 |
@@ -44,10 +50,13 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python -m implementations.registry
 python -m implementations.render --check
+python -m implementations.catalog --check
 python -m implementations.service < interfaces/examples/dijkstra.request.json
 ```
 
 Windowsでは環境の有効化を `.venv\Scripts\activate` に読み替えます。結果は [出力例](interfaces/examples/dijkstra.response.json) と一致します。この例の数値結果は有理数文字列、未到達距離はnull。成功時終了コード0、入力不正・未対応・検証欠損は2です。
+
+知識や接続データの変更後は `python -m implementations.render` と `python -m implementations.catalog` で表示を更新します。
 
 GitHub ActionsでもPython 3.11/3.12の検査を設定しています。各コミットの実行状態はActionsで確認してください。登録Schemaと出典・証跡を検査する仕組みは数学的証明の自動認定器ではありません。
 

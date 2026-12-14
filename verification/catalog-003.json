@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-15",
+  "scope": "第003号の索引と接続。登録時点のスナップショット。各知識の検証は verification/records 内に保存。",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "git diff --check"
+  ],
+  "result": "pass",
+  "checks": [
+    "52テスト成功。候補30件の予約番号・分野・証明・証跡を照合。",
+    "登録39件のスキーマ、出典、証跡、接続、表示、計算機能との対応を照合。",
+    "索引10ページを再生成して比較。内部リンク689か所のファイルと知識IDへの参照を確認。",
+    "Dijkstra法の既存入出力例と一致。"
+  ],
+  "limitations": [
+    "外部URLの継続的な到達性は検査対象外。",
+    "自動検査は数学的証明や独立査読を代替しない。"
+  ],
+  "sha256": {
+    "implementations/catalog.py": "34598770373c8958cada43617ffc9e475fdee1cc9d125392445f47c4cdd67a9c",
+    "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
+    "tests/test_catalog.py": "02a2b22269ccc3790bc10616ad2b4e1b0dc180e6b66e2ac370ed5fb5474262d2",
+    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84",
+    "inbox/directive-003.md": "630fa875895c0a719c96152f1965c4a7ce15657b527024f7f8ccb95d3e8a716f",
+    "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
+    "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
+    "knowledge/index.md": "13d531168a4ec4ba77fa85e99a0498faba575e71ae8bc5f62d3cac8320a3c41b",
+    "knowledge/problems/change.md": "dbe6fd5f941fcdebfbe44939ba4051f15e0fc64aad5194280e868734dc26b4e0",
+    "knowledge/problems/logic.md": "b59ebb96d6ce50649b61674288ebb6ad6047e51fe1085c0fff161c37f945919f",
+    "knowledge/problems/optimum.md": "c2df9fe933ea6660aff8763ce97d2c27f1ca5ed20514b9e9da45fc59ea20347b",
+    "knowledge/problems/path.md": "18ef2da91f69d1d021076befeae6c1565639e15b55e0166d7fa9fdb354473d1b",
+    "knowledge/problems/relation.md": "5b33c77410a9a8d43069f67caa441b0c92302f34e4afba09a32b719afb2bb6c7",
+    "knowledge/problems/space.md": "400f1765345a4f5230c95023deb80326e28e146a6937db787e6aea89933b89ca",
+    "knowledge/problems/structure.md": "dce1931569b48731e277ada7e2226a50abdffa9ee5181c0925d29e1f61863be6",
+    "knowledge/problems/uncertainty.md": "82a13c4e7eae3e4c05fbd49083ac87a0d9bccf3381758fb4b6f3ad7e8ec815f3",
+    "knowledge/relations.md": "9b905499ad69842e8e69e02bf04008953685d96b15ed8e568caf9be6a333118b"
+  }
+}
