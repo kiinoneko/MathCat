@@ -505,7 +505,7 @@
 
 [登録と反例](MC-KN-000032.md) · [証明](../proofs/MC-KN-000032.md) · [接続データ](connections/MC-KN-000032.json)
 
-[構造を把握する](problems/structure.md) · [論理的矛盾を検出する](problems/logic.md)
+[構造を把握する](problems/structure.md) · [論理的矛盾を検出する](problems/logic.md) · [関係性を測定する](problems/relation.md)
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　有限集合の要素数を異なる分割で数える。
 - 関連　[有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法](relations.md#mc-alg-000002)

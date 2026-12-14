@@ -14,3 +14,11 @@ class GraphMeasures(unittest.TestCase):
         self.assertEqual(centrality(g)["clustering"]["a"], "1")
         with self.assertRaises(ValueError):
             centrality({"a": {"b": 1}, "b": {}})
+
+    def test_paths(self):
+        r = centrality(self.path, op="paths")
+        self.assertEqual(r["betweenness"], dict(a="0", b="1", c="0"))
+        self.assertEqual(r["closeness"]["a"], "2/3")
+        g = {u: {v: 1 for v in "abcd" if (ord(u)-ord(v)) % 2} for u in "abcd"}
+        self.assertEqual(centrality(g, op="paths")["betweenness"]["a"], "1/6")
+        self.assertEqual(centrality(dict(g, e={}), op="paths")["closeness"]["e"], "0")

@@ -7,7 +7,7 @@
 | 目的 | 候補数 | 計算可能な候補 | 検索キー |
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
-| [関係性を測定する](problems/relation.md) | 8 | 6 | `relation` |
+| [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |

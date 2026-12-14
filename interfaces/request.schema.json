@@ -966,16 +966,38 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "graph": {
-                "$ref": "#/$defs/graph"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  }
+                },
+                "required": [
+                  "graph"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "paths"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "graph"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

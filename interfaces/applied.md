@@ -83,3 +83,13 @@ PCG64とfloat64による確率的近似。独立試行モデルの上界で、�
 2〜250点、自己辺なし、各辺を双方向に記載。数値重みは無視。degree は次数、centrality は次数中心性、density は全体密度、clustering は隣人間の辺密度（次数2未満は0）。
 
 有理数による厳密計算。重み付き・有向指標には使わない。 到達可能性なら networks。
+
+## 媒介・近接中心性（centrality）
+
+[MC-KN-000032](../knowledge/MC-KN-000032.md) · [導出](../proofs/MC-KN-000032.md) · [検査](../verification/records/MC-VER-000032.json)
+
+`op:paths graph:g`
+
+同じ単純無向グラフで betweenness は端点を除いた順序付き対で規格化（2点なら0）。closeness は到達割合で補正。孤立点はともに0。
+
+有理数による厳密計算。重みは無視。最短路が複数なら等分。 負の重みを含む距離は networks で別途算出。
