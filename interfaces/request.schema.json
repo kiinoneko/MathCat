@@ -1099,6 +1099,43 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "constrained"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "$ref": "#/$defs/matrix"
+              },
+              "c": {
+                "$ref": "#/$defs/vector"
+              },
+              "a": {
+                "$ref": "#/$defs/matrix"
+              },
+              "b": {
+                "$ref": "#/$defs/vector"
+              }
+            },
+            "required": [
+              "q",
+              "c",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

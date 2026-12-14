@@ -11,7 +11,7 @@
 | [変化を分析する](problems/change.md) | 13 | 3 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
-| [最適解を求める](problems/optimum.md) | 7 | 4 | `optimum` |
+| [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
 | [抽象空間を構築する](problems/space.md) | 9 | 5 | `space` |
 | [論理的矛盾を検出する](problems/logic.md) | 9 | 2 | `logic` |
 
@@ -32,7 +32,7 @@
 | 確率論 | [有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005) | `probability` |
 | 確率論 | [有限分割による全確率の公式](relations.md#mc-kn-000026) | 理論のみ |
 | 数理最適化 | [目的関数と制約・凸性・線形計画法・二次目的の勾配降下法](relations.md#mc-kn-000006) | `optimization` |
-| 数理最適化 | [凸最小化における局所解の大域性](relations.md#mc-kn-000035) | 理論のみ |
+| 数理最適化 | [凸最小化における局所解の大域性](relations.md#mc-kn-000035) | `constrained` |
 | 距離空間 | [距離の公理と擬距離・ユークリッド距離・マンハッタン距離・ミンコフスキー距離](relations.md#mc-kn-000007) | `metrics` |
 | 距離空間 | [逆三角不等式と基準点までの距離の変動](relations.md#mc-kn-000033) | 理論のみ |
 | 集合論 | [有限集合の和と包除原理](relations.md#mc-kn-000008) | 理論のみ |

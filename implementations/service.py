@@ -15,9 +15,11 @@ from .sample import sample
 from .distribution import distribution
 from .monte_carlo import monte_carlo
 from .centrality import centrality
+from .constrained import constrained
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "constrained": ("MC-KN-000035", constrained, ["線形目的には optimization の program。"]),
     "centrality": ("MC-KN-000032", centrality, ["到達可能性なら networks。"]),
     "monte_carlo": ("MC-KN-000029", monte_carlo, ["既知の成功確率なら二項分布で直接評価。"]),
     "distribution": ("MC-KN-000028", distribution, ["観測からの推定には sample。"]),

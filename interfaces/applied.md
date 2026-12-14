@@ -133,3 +133,13 @@ spectral はNumPy float64。密行列の直接法。順位は因果的な影響�
 各変数は自由。integer の1が整数、0が連続。Ax≤b の行で上下限も表し、等式は正負2行。status が optimal の時だけ minimum, point と右辺感度 marginal（整数ありは null）。他は infeasible, unbounded, limit, unknown（判別不能）。
 
 program はSciPy HiGHS float64。各次元300以下、非零係数の絶対値は1e−8〜1e10。5秒上限。制約・整数違反が1e−6超なら unknown。ソルバー判定は厳密証明ではなく、感度は基底変更をまたぐ保証なし。 小規模有限箱の厳密計算には lp。
+
+## 等式制約付き凸二次最小化・ラグランジュ乗数・感度（constrained）
+
+[MC-KN-000035](../knowledge/MC-KN-000035.md) · [導出](../proofs/MC-KN-000035.md) · [検査](../verification/records/MC-VER-000035.json)
+
+`q:m c:v a:m b:v`
+
+正定値対称 Q、行独立な A について Ax=b の下で xᵀQx/2+cᵀx を最小化。最適点 point、minimum、乗数 multipliers と右辺微分 sensitivity を返す。
+
+有理数による厳密計算。各次元24以下。一般非凸問題や従属制約は対象外。 線形目的には optimization の program。

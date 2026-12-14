@@ -545,7 +545,7 @@
 
 ## MC-KN-000035
 
-**凸最小化における局所解の大域性**　数理最適化 · 理論のみ
+**凸最小化における局所解の大域性**　数理最適化 · `constrained`
 
 [登録と反例](MC-KN-000035.md) · [証明](../proofs/MC-KN-000035.md) · [接続データ](connections/MC-KN-000035.json)
 
@@ -553,6 +553,7 @@
 
 - 前提　[距離から生成される位相と開集合の公理](relations.md#mc-kn-000034)　集合内の局所近傍を開球で表す。
 - 導出元　[目的関数と制約・凸性・線形計画法・二次目的の勾配降下法](relations.md#mc-kn-000006)　定義の凸結合不等式を局所最小点と改善候補に使う。
+- 関連　[線形写像の階数・零化次数定理](relations.md#mc-kn-000015)
 - 出典　[Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=152)　§4.2.2 Local and global optima。実行可能集合上での主張を使う。
 
 [索引に戻る](index.md)

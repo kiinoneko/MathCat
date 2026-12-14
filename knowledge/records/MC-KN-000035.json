@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000035",
   "kind": "theorem",
   "name": "凸最小化における局所解の大域性",
@@ -15,7 +15,8 @@
   },
   "definition": "凸集合は二点を結ぶ線分全体を含む。凸関数は線分上で両端の関数値の線形補間を超えない。局所最小とは、ある近傍の実行可能点に限り目的値が最小であること。 凸集合上の実数値凸関数の局所最小点は大域最小点でもある。",
   "formulas": [
-    "x_*\\in C,\\quad f(x_*)\\le f(x)\\ \\ (x\\in C\\cap B(x_*,r)),\\quad r>0\\ \\Longrightarrow\\ f(x_*)\\le f(y)\\ \\ (\\forall y\\in C)"
+    "x_*\\in C,\\quad f(x_*)\\le f(x)\\ \\ (x\\in C\\cap B(x_*,r)),\\quad r>0\\ \\Longrightarrow\\ f(x_*)\\le f(y)\\ \\ (\\forall y\\in C)",
+    "Qx+c+A^T\\lambda=0,\\quad Ax=b,\\quad \\nabla_b f_*=-\\lambda"
   ],
   "conditions": [
     "空でない実有限次元の凸集合 C 上で f は凸。近傍は通常の距離で測り、境界では実行可能な側だけを考える。"
@@ -28,25 +29,60 @@
     "method": "analytic"
   },
   "scope": [
-    "局所解が全体にも通用するかの検討。"
+    "局所解が全体にも通用するかの検討。",
+    "等式制約付き凸二次最小化・ラグランジュ乗数・感度。正定値対称 Q、行独立な A について Ax=b の下で xᵀQx/2+cᵀx を最小化。最適点 point、minimum、乗数 multipliers と右辺微分 sensitivity を返す。"
   ],
   "limitations": [
-    "解の存在や一意性は保証しない。開区間 (0,1) 上の f(x)=x は最小値を取らない。"
+    "解の存在や一意性は保証しない。開区間 (0,1) 上の f(x)=x は最小値を取らない。",
+    "各次元24以下。一般非凸問題や従属制約は対象外。"
   ],
   "counterexamples": [
     "C={0,2} 上で f(x)=x とする。孤立点2は局所最小だが大域最小ではない。線分が C に含まれない。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "f(x)=(x−2)² を区間 [0,1] で最小化する。",
-      "expected": "境界点1では近傍の実行可能点の中で最小。凸性から値1は全体での最小値でもある。"
+      "description": "等式制約付き凸二次最小化・ラグランジュ乗数・感度",
+      "input": {
+        "q": [
+          [
+            2
+          ]
+        ],
+        "c": [
+          0
+        ],
+        "a": [
+          [
+            1
+          ]
+        ],
+        "b": [
+          1
+        ]
+      },
+      "expected": {
+        "point": [
+          "1"
+        ],
+        "minimum": "1",
+        "multipliers": [
+          "-2"
+        ],
+        "sensitivity": [
+          "2"
+        ]
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/constrained.py",
+    "symbol": "constrained",
+    "method": "有理数による厳密計算。"
+  },
   "related": [
     "MC-KN-000034",
-    "MC-KN-000006"
+    "MC-KN-000006",
+    "MC-KN-000015"
   ],
   "applications": [
     "見つけた局所最小点が全候補の中でも最良か知りたい。"
@@ -64,6 +100,11 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 等式制約付き凸二次最小化・ラグランジュ乗数・感度"
     }
   ]
 }
