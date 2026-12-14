@@ -8,7 +8,7 @@
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
 | [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
-| [変化を分析する](problems/change.md) | 13 | 5 | `change` |
+| [変化を分析する](problems/change.md) | 13 | 6 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
@@ -50,7 +50,7 @@
 | 級数 | [実等比級数の収束条件と残差](relations.md#mc-kn-000022) | 理論のみ |
 | 多変数解析 | [微分可能な曲線に沿う連鎖律](relations.md#mc-kn-000023) | `differential` |
 | 多変数解析 | [対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001) | `quadratic_potential` |
-| 微分方程式 | [定係数の一階線形初期値問題と解の一意性](relations.md#mc-kn-000024) | 理論のみ |
+| 微分方程式 | [定係数の一階線形初期値問題と解の一意性](relations.md#mc-kn-000024) | `initial_value` |
 | ベクトル解析 | [勾配場の線積分と経路独立性](relations.md#mc-kn-000025) | 理論のみ |
 | 統計学 | [独立同分布標本における不偏分散](relations.md#mc-kn-000027) | `sample` |
 | 確率分布 | [独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028) | `distribution` |

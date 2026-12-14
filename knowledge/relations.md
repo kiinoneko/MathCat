@@ -383,7 +383,7 @@
 
 ## MC-KN-000024
 
-**定係数の一階線形初期値問題と解の一意性**　微分方程式 · 理論のみ
+**定係数の一階線形初期値問題と解の一意性**　微分方程式 · `initial_value`
 
 [登録と反例](MC-KN-000024.md) · [証明](../proofs/MC-KN-000024.md) · [接続データ](connections/MC-KN-000024.json)
 
@@ -392,6 +392,7 @@
 - 前提　[微分可能な曲線に沿う連鎖律](relations.md#mc-kn-000023)　指数関数と一次式の合成の微分が積分因子の計算に必要。
 - 関連　[連続関数の積分と微分の基本定理](relations.md#mc-kn-000021)
 - 関連　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)
+- 関連　[一次元線形反復の固定点と安定性](relations.md#mc-kn-000037)
 - 出典　[Calculus Volume 1](https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay)　§6.8 指数成長・減衰。任意の実初期値と一意性は積の微分から導出。
 
 [索引に戻る](index.md)

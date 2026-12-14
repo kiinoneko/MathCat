@@ -18,9 +18,11 @@ from .centrality import centrality
 from .constrained import constrained
 from .differential import differential
 from .integral import integral
+from .initial_value import initial_value
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "initial_value": ("MC-KN-000024", initial_value, ["一次元斉次なら指数関数の厳密解。"]),
     "integral": ("MC-KN-000021", integral, ["原始関数の両端差で照合。"]),
     "differential": ("MC-KN-000023", differential, ["多項式なら calculus。"]),
     "constrained": ("MC-KN-000035", constrained, ["線形目的には optimization の program。"]),

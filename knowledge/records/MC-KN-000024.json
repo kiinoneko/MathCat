@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000024",
   "kind": "theorem",
   "name": "定係数の一階線形初期値問題と解の一意性",
@@ -14,7 +14,8 @@
   },
   "definition": "初期値問題は微分方程式と特定時点で与えた値を同時に満たす関数を求める問題である。 変化率が現在値の一定倍になる方程式は、任意の実初期値に対して一意の指数関数型の解を持つ。",
   "formulas": [
-    "y^{\\prime}(t)=k y(t),\\quad y(t_0)=a\\quad\\Longrightarrow\\quad y(t)=a e^{k(t-t_0)}"
+    "y^{\\prime}(t)=k y(t),\\quad y(t_0)=a\\quad\\Longrightarrow\\quad y(t)=a e^{k(t-t_0)}",
+    "y^+=y+h(k_1+2k_2+2k_3+k_4)/6"
   ],
   "conditions": [
     "k と a は実定数。t₀ を含む実区間上の微分可能な解を考える。t₀ は内点とする。"
@@ -27,25 +28,60 @@
     "method": "analytic"
   },
   "scope": [
-    "一定の相対変化率を仮定する増減や緩和。"
+    "一定の相対変化率を仮定する増減や緩和。",
+    "線形初期値問題のEuler法・古典RK4法。定係数 y′=Ay+b。時刻0の initial、正の刻み h、0〜5000ステップ。times と states は初期値を含む。1変数でも行列とベクトルで渡す。"
   ],
   "limitations": [
-    "外力や係数の時間変動を含まない。時間の単位に合わせて k を換算する。"
+    "外力や係数の時間変動を含まない。時間の単位に合わせて k を換算する。",
+    "32次元以下。固定刻み陽解法で硬い系の安定性や長時間精度は保証しない。"
   ],
   "counterexamples": [
     "係数が t の方程式 y′=ty、y(0)=1 は exp(t²/2) が解。係数の初期値0を固定すると誤って定数解を得る。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "k=−2、t₀=1、a=3。",
-      "expected": "時刻2では 3e⁻² となる。初期時刻での変化率は−6。"
+      "description": "線形初期値問題のEuler法・古典RK4法",
+      "input": {
+        "scheme": "euler",
+        "a": [
+          [
+            -1
+          ]
+        ],
+        "b": [
+          0
+        ],
+        "initial": [
+          1
+        ],
+        "h": 0.5,
+        "steps": 1
+      },
+      "expected": {
+        "times": [
+          0.0,
+          0.5
+        ],
+        "states": [
+          [
+            1.0
+          ],
+          [
+            0.5
+          ]
+        ]
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/initial_value.py",
+    "symbol": "initial_value",
+    "method": "float64 の固定刻み近似。"
+  },
   "related": [
     "MC-KN-000021",
-    "MC-MOD-000001"
+    "MC-MOD-000001",
+    "MC-KN-000037"
   ],
   "applications": [
     "一定の割合で変化する量の将来値を式で求めたい。"
@@ -63,6 +99,11 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 線形初期値問題のEuler法・古典RK4法"
     }
   ]
 }

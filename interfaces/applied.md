@@ -203,3 +203,13 @@ local の差分はfloat64。小さ過ぎる差分幅で桁落ち。剰余上界�
 interpolate は異なる nodes（30点以下）、対応する values、target のみで補間値 value を返す。newton は昇べき coefficients（30次以下）、initial、絶対残差 tolerance（0と1の間）、iterations（0〜100）のみ。点 point、残差 residual、回数、stop（residual, zero_derivative, limit）を返す。
 
 補間は有理数、newton はfloat64。補間は外挿精度を保証しない。小さな残差は根への近さを保証せず、初期値で発散し得る。 符号変化のある連続区間なら二分法を検討。
+
+## 線形初期値問題のEuler法・古典RK4法（initial_value）
+
+[MC-KN-000024](../knowledge/MC-KN-000024.md) · [導出](../proofs/MC-KN-000024.md) · [検査](../verification/records/MC-VER-000024.json)
+
+`scheme:euler/rk4 a:m b:v initial:v h:f steps:i`
+
+定係数 y′=Ay+b。時刻0の initial、正の刻み h、0〜5000ステップ。times と states は初期値を含む。1変数でも行列とベクトルで渡す。
+
+float64 の固定刻み近似。32次元以下。固定刻み陽解法で硬い系の安定性や長時間精度は保証しない。 一次元斉次なら指数関数の厳密解。

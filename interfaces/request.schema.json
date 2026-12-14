@@ -1360,6 +1360,54 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "initial_value"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": [
+                  "euler",
+                  "rk4"
+                ]
+              },
+              "a": {
+                "$ref": "#/$defs/matrix"
+              },
+              "b": {
+                "$ref": "#/$defs/vector"
+              },
+              "initial": {
+                "$ref": "#/$defs/vector"
+              },
+              "h": {
+                "type": "number"
+              },
+              "steps": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "scheme",
+              "a",
+              "b",
+              "initial",
+              "h",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {
