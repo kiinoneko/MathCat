@@ -17,3 +17,9 @@ point は1〜5変数の評価点、terms は [係数, x0の指数, x1の指数, 
 ## probability
 
 op は conditional(joint, given) で共通事象と条件事象の確率から条件付き確率、bayes(prior, likelihood, false_positive) で仮説の事前確率と仮説成立時・不成立時の観測確率から周辺確率と事後確率を計算。moments(x) は同長の y と weights をそれぞれ省略可。重みの既定は等重み。各列の母平均・母分散・標準偏差を配列で、2列なら共分散と相関も返す。零分散時の相関はnull。
+
+## optimization
+
+op は lp(c,a,b,lower,upper) で cᵀx を ax≤b と有限の成分上下限のもとで最小化。a,b を両方空配列にすれば箱のみ。実行可能なら feasible=true と最小値・最適点の一つ、空集合なら feasible=false。上下限の逆転は入力不正。候補の組合せは2000以下。
+
+quadratic(q,c,x) は対称行列 q について xᵀqx/2+cᵀx の値、勾配、凸性を返す。descent(q,c,x,step,iterations) は同じ関数で正定値を要求。正の固定幅は最大絶対行和の逆数以下、更新回数上限は0〜100。返却点・値・勾配・更新回数と停止理由（stationary は勾配零、limit は上限到達）を確認する。

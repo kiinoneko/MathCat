@@ -1,0 +1,31 @@
+import unittest
+from implementations.optimization import optimization
+
+
+class OptimizationTests(unittest.TestCase):
+    def test_lp(self):
+        r = optimization("lp", c=[-1, -1], a=[[2, 1], [1, 2]], b=[1, 1],
+                         lower=[0, 0], upper=[1, 1])
+        self.assertEqual(r, dict(feasible=True, minimum="-2/3", point=["1/3", "1/3"]))
+        self.assertEqual(optimization("lp", c=[1], a=[], b=[], lower=[-2], upper=[-2])["minimum"], "-2")
+        self.assertFalse(optimization("lp", c=[1], a=[[1]], b=[-1],
+                                      lower=[0], upper=[2])["feasible"])
+
+    def test_convexity(self):
+        for a, expected in [(1, True), (2, False)]:
+            r = optimization("quadratic", q=[[1, a], [a, 1]], c=[0, 0], x=[1, 1])
+            self.assertEqual(r, dict(value=str(1+a), gradient=[str(1+a)]*2, convex=expected))
+
+    def test_descent(self):
+        args = dict(q=[[2]], c=[-2], x=[3], iterations=3)
+        self.assertEqual(optimization("descent", step=0.5, **args)["stop"], "stationary")
+        r = optimization("descent", step=0.25, **args)
+        self.assertEqual(r["point"], ["5/4"])
+        self.assertEqual(r["stop"], "limit")
+
+    def test_invalid(self):
+        for q, step in [([[0]], 1), ([[2]], 1), ([[2]], 0)]:
+            with self.assertRaises(ValueError):
+                optimization("descent", q=q, c=[0], x=[1], step=step, iterations=1)
+        with self.assertRaises(ValueError):
+            optimization("lp", c=[1], a=[], b=[], lower=[2], upper=[1])

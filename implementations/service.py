@@ -7,9 +7,11 @@ from .linear import linear
 from .networks import networks
 from .calculus import calculus
 from .probability import probability
+from .optimization import optimization
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "optimization": ("MC-KN-000006", optimization, ["大規模線形計画は専用ソルバーを検討。"]),
     "probability": ("MC-KN-000005", probability, ["標本推定には別途推定量を選択。"]),
     "calculus": ("MC-KN-000004", calculus, ["退化点では高次項を解析。"]),
     "networks": ("MC-ALG-000002", networks, ["非負重みの単一始点はdijkstra。"]),

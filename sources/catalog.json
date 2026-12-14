@@ -107,6 +107,19 @@
       "role": "reference_documentation",
       "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
       "rights": "参照のみ。本文・コードの転載なし。"
+    },
+    {
+      "id": "MC-SRC-000009",
+      "title": "SciPy 1.17.0 optimize.linprog",
+      "authors": [
+        "SciPy developers"
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
+      "locator": "目的・不等式制約・上下限の標準形。二次目的については内部導出を参照。",
+      "accessed": "2026-12-14",
+      "role": "reference_documentation",
+      "original_status": "配布版の該当箇所で仕様・定義を照合。歴史的原著未確認。証明は独自導出。",
+      "rights": "参照のみ。本文・コードの転載なし。"
     }
   ]
 }
