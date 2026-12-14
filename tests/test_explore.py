@@ -64,7 +64,7 @@ class SelectionTests(unittest.TestCase):
 
     def test_problem_search_separates_population_from_estimation(self):
         rows = explore("uncertainty")
-        self.assertIn("MC-KN-000027", {r["id"] for r in rows if r["method"] is None})
+        self.assertIn("MC-KN-000027", {r["id"] for r in rows if r["method"] == "sample"})
         self.assertIn("probability", {r["method"] for r in rows})
-        self.assertNotIn("MC-KN-000027", {r["id"] for r in explore(implemented=True)})
+        self.assertIn("MC-KN-000027", {r["id"] for r in explore(implemented=True)})
         self.assertTrue(all(explore(key) for key in read(ROOT / "knowledge/problems.json")))

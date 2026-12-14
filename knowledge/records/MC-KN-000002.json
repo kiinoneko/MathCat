@@ -17,11 +17,14 @@
     "(x\\pm y)_i=x_i\\pm y_i,\\quad x^Ty=\\sum_i x_iy_i,\\quad\\lVert x\\rVert_2=\\sqrt{x^Tx}",
     "(A+B)_{ij}=A_{ij}+B_{ij},\\quad(AB)_{ij}=\\sum_k A_{ik}B_{kj}",
     "\\det A=\\sum_{\\sigma\\in S_n}\\mathrm{sgn}(\\sigma)\\prod_i A_{i\\sigma(i)}",
-    "Av=\\lambda v,\\ v\\ne0,\\quad Ax=b\\Rightarrow x=A^{-1}b\\ (\\det A\\ne0)"
+    "Av=\\lambda v,\\ v\\ne0,\\quad Ax=b\\Rightarrow x=A^{-1}b\\ (\\det A\\ne0)",
+    "A=Q\\Lambda Q^T,\\quad \\kappa_2=\\sigma_{\\max}/\\sigma_{\\min}",
+    "AV=V\\Lambda,\\quad V\\text{ invertible}\\Rightarrow A=V\\Lambda V^{-1}"
   ],
   "conditions": [
     "和差・内積は同形、積は内側次元一致。",
-    "行列式・固有対は正方、求解は正則かつ右辺の次元一致。"
+    "行列式・固有対は正方、求解は正則かつ右辺の次元一致。",
+    "symmetric_eigen は実対称、general_eigen は実正方。condition は長方形も可。"
   ],
   "assumptions": [
     "有限の実数入力。単位と尺度の整合は利用者が確認する。"
@@ -31,10 +34,14 @@
     "method": "constructive"
   },
   "scope": [
-    "有限次元実行列、固有空間は複素数上。"
+    "有限次元実行列、固有空間は複素数上。",
+    "実対称固有値分解・条件数。symmetric_eigen は実対称行列に限り固有値 values、列固有ベクトル vectors、AQ−QΛ の Frobenius 残差 residual を返す。condition は長方形も可。2ノルム条件数を返し、least_squares と同じ閾値で数値的に階数不足なら null。",
+    "一般実正方行列の複素固有対と分解。256次以下。values と列固有ベクトル vectors は実部 real と虚部 imag に分離。residual は AV−VΛ の Frobenius ノルム。固有ベクトル行列の最小特異値が最大値の√ε倍以下なら inverse は null、それ以外は数値逆行列。"
   ],
   "limitations": [
-    "固有対の実装は1次と2次。特異系の解分類は行わない。"
+    "厳密な eigen は1次と2次。特異系には linear_system を使う。",
+    "各次元512以下。重根の基底は一意でない。",
+    "小残差でも固有値の前進誤差や対角化可能性は保証できない。重根付近の判定は目安。"
   ],
   "counterexamples": [
     "零行列で右辺非零なら解なし。",
@@ -71,10 +78,11 @@
   "implementation": {
     "path": "implementations/linear.py",
     "symbol": "linear",
-    "method": "SymPyの厳密行列、LU求解、根号・複素数を含む表示文字列。"
+    "method": "SymPyの厳密行列、LU求解、根号・複素数を含む表示文字列。 symmetric_eigen と condition は float64 近似。 general_eigen はfloat64とcomplex128。"
   },
   "related": [
-    "MC-KN-000001"
+    "MC-KN-000001",
+    "MC-KN-000016"
   ],
   "applications": [
     "座標変換、振動解析、概念地形の局所主軸。"
@@ -97,6 +105,21 @@
       "date": "2026-12-14",
       "version": "0.1.1",
       "change": "第003号で2ノルムの両側の記号を復元。JSONと表示の分断を修正。演算仕様は同一。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.2",
+      "change": "第004号 実対称固有値分解・条件数"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.3",
+      "change": "第004号 一般実正方行列の複素固有対と分解"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.3.0",
+      "change": "第004号の計算範囲を成立条件に明示。"
     }
   ]
 }

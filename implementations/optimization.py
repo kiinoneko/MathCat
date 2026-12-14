@@ -74,7 +74,66 @@ def descent(q, c, x, step, iterations):
 
 
 def optimization(op, **data):
-    methods = {"lp": linear_program, "quadratic": quadratic, "descent": descent}
+    methods = {"pareto": pareto, "projected": projected, "program": program, "lp": linear_program, "quadratic": quadratic, "descent": descent}
     if op not in methods:
         raise ValueError("unknown optimization operation")
     return methods[op](**data)
+
+
+def program(c, a, b, integer):
+    """Free variables. Encode equalities and bounds as rows of A x <= b."""
+    from scipy.optimize import linprog
+    import numpy as np
+    from .numeric import array
+    c, a, b, integer = array(c), array(a, 2), array(b), array(integer)
+    if a.shape != (len(b), len(c)) or len(c) != len(integer) or max(a.shape) > 300:
+        raise ValueError("matching dimensions <= 300 required")
+    if not np.isin(integer, [0, 1]).all():
+        raise ValueError("integrality entries must be zero or one")
+    for values in (a, b, c):
+        magnitudes = np.abs(values[values != 0])
+        if np.any(magnitudes < 1e-8) or np.any(magnitudes > 1e10):
+            raise ValueError("rescale data for HiGHS")
+    res = linprog(c, A_ub=a, b_ub=b, bounds=(None, None), integrality=integer,
+                  method="highs", options={"time_limit": 5., "mip_rel_gap": 0.})
+    if not res.success:
+        return {"status": {1: "limit", 2: "infeasible", 3: "unbounded"}.get(res.status, "unknown")}
+    x = res.x
+    if (not np.isfinite(x).all() or not np.isfinite(res.fun) or
+            np.any(a@x-b > 1e-6) or np.any(integer*np.abs(x-np.rint(x)) > 1e-6)):
+        return {"status": "unknown"}
+    return dict(status="optimal", point=x.tolist(), minimum=float(res.fun),
+                marginal=None if integer.any() else res.ineqlin.marginals.tolist())
+
+
+def projected(q, c, x, lower, upper, iterations):
+    q, c, x = _inputs(q, c, x)
+    lo, hi = column(lower), column(upper)
+    if (len(lo) != len(x) or len(hi) != len(x) or len(x) > 24 or
+            not q.is_positive_definite or type(iterations) is not int or not 0 <= iterations <= 100):
+        raise ValueError("positive definite, matching sizes <=24, 0..100 steps required")
+    if any(not l <= z <= h for l, z, h in zip(lo, x, hi)):
+        raise ValueError("initial point outside box")
+    bound = max(sum(map(abs, row)) for row in q.tolist())
+    for k in range(iterations+1):
+        trial = x-(q*x+c)/bound
+        for i, (l, z, h) in enumerate(zip(lo, trial, hi)):
+            trial[i] = max(l, min(z, h))
+        if trial == x or k == iterations:
+            return dict(_evaluate(q, c, x), point=strings(x), iterations=k,
+                        stop="optimal" if trial == x else "limit")
+        x = trial
+
+
+def pareto(costs, weights):
+    """All objectives are minimized. Preserve ties between identical candidates."""
+    costs, weights = matrix(costs), column(weights)
+    if costs.cols != len(weights) or costs.rows > 300 or any(w <= 0 for w in weights):
+        raise ValueError("up to 300 rows and one positive weight per objective required")
+    rows = costs.tolist()
+    scores = list(costs*weights)
+    best = min(scores)
+    efficient = [i for i, x in enumerate(rows)
+                 if not any(y != x and all(a <= b for a, b in zip(y, x)) for y in rows)]
+    return dict(efficient=efficient, selected=[i for i, s in enumerate(scores) if s == best],
+                scores=strings(scores))

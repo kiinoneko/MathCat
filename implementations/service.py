@@ -9,9 +9,37 @@ from .calculus import calculus
 from .probability import probability
 from .optimization import optimization
 from .metrics import metrics
+from .linear_system import linear_system
+from .least_squares import least_squares
+from .sample import sample
+from .distribution import distribution
+from .monte_carlo import monte_carlo
+from .centrality import centrality
+from .constrained import constrained
+from .differential import differential
+from .integral import integral
+from .initial_value import initial_value
+from .dynamics import dynamics
+from .game import game
+from .information import information
+from .markov import markov
 from .registry import ROOT, read, validate_record, validate_schema
 
 METHODS = {
+    "markov": ("MC-KN-000031", markov, ["履歴が効く場合は状態を拡張する。"]),
+    "information": ("MC-KN-000030", information, ["数値の散らばりには分散。"]),
+    "game": ("MC-KN-000036", game, ["零和なら行利得の負を列利得にする。"]),
+    "dynamics": ("MC-KN-000037", dynamics, ["連立系の軌道は initial_value。"]),
+    "initial_value": ("MC-KN-000024", initial_value, ["一次元斉次なら指数関数の厳密解。"]),
+    "integral": ("MC-KN-000021", integral, ["原始関数の両端差で照合。"]),
+    "differential": ("MC-KN-000023", differential, ["多項式なら calculus。"]),
+    "constrained": ("MC-KN-000035", constrained, ["線形目的には optimization の program。"]),
+    "centrality": ("MC-KN-000032", centrality, ["到達可能性なら networks。"]),
+    "monte_carlo": ("MC-KN-000029", monte_carlo, ["既知の成功確率なら二項分布で直接評価。"]),
+    "distribution": ("MC-KN-000028", distribution, ["観測からの推定には sample。"]),
+    "sample": ("MC-KN-000027", sample, ["分布仮定を置けない標本比率には誤差上界を検討。"]),
+    "least_squares": ("MC-KN-000016", least_squares, ["厳密な整合性には linear_system。"]),
+    "linear_system": ("MC-KN-000015", linear_system, ["近似データには特異値による判断。"]),
     "metrics": ("MC-KN-000007", metrics, ["非対称な遷移費用には有向グラフ。"]),
     "optimization": ("MC-KN-000006", optimization, ["大規模線形計画は専用ソルバーを検討。"]),
     "probability": ("MC-KN-000005", probability, ["標本推定には別途推定量を選択。"]),
@@ -61,11 +89,12 @@ def handle(request):
         return error(response, "verification_failed", str(exc))
     try:
         result = function(**request["data"])
-    except (TypeError, ValueError, OverflowError) as exc:
+        json.dumps(result, allow_nan=False)
+    except (TypeError, ValueError, ArithmeticError) as exc:
         return error(response, "invalid_input", str(exc))
-    precision = "入力のint/float値を有理数として厳密計算。"
-    if function not in (cauchy_schwarz, quadratic_potential, dijkstra, networks):
-        precision = "入力を有理数化し記号計算。根号・複素数等の式は表示用で実行不可。"
+    precision = record["implementation"]["method"]
+    if function in (dijkstra, cauchy_schwarz, quadratic_potential):
+        precision = "入力のint/float値を有理数として厳密計算。"
     response.update(
         status="ok", result=result, knowledge_ids=[identifier],
         conditions=record["conditions"],

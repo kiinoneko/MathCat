@@ -6,23 +6,25 @@
   ],
   "reviewer": "Codex AI による自己点検",
   "independent_review": false,
-  "proof_check": "実数上の逆向きと複素数での反例を確認。",
+  "proof_check": "実数上の逆向きと複素数での反例を確認。 薄いSVD・最小二乗・直交射影の導出と適用条件を確認。",
   "source_check": "MC-SRC-000013 定義6.10・定理6.12。逆向きは実内積での展開による。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
+  "implementation_check": "第003号時点では理論専用。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 SVD再構成、特異系の最小ノルム、残差直交性と零行列。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m unittest discover -s tests -p test_notation.py"
+    "python -m unittest discover -s tests -p test_notation.py",
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
     "第三者査読・形式証明なし。例は証明を代替しない。現実のデータへの妥当性は未評価。"
   ],
   "artifacts": {
-    "knowledge/records/MC-KN-000016.json": "1bfb1daf0b4162fc37539cce036731e929f40b2b171d2a81d9bce56fb3cda373",
-    "knowledge/MC-KN-000016.md": "6f0eae4768b4818c6fdd54f096fac7332b69c209ac313215dc9769590f1cd6c8",
-    "proofs/MC-KN-000016.md": "92d85ecf0d8980ae96c240479780fbb6265ba610ae8854996d303f5169ac9b37",
-    "knowledge/connections/MC-KN-000016.json": "f89d067e88b7ffe09af41c64e726ae1dac713133c27bc5a339e2639d3520fbb6",
+    "knowledge/records/MC-KN-000016.json": "10ae6ad1bdda37bdbbb23602d87cc71669fbcf1257b3e0cb2a90130e1d52e0b2",
+    "knowledge/MC-KN-000016.md": "bce933e6aa0456944901d4b01f926e8a4d87980c6d2186276e67ec4d976f60b2",
+    "proofs/MC-KN-000016.md": "6c0b4b4c3333e39b890c1435c75c377e072a382fc1f54e3bb102fb82ab56fc25",
+    "knowledge/connections/MC-KN-000016.json": "2a57b7976ca4125f5cc43e1db6d83e7d65dfdd4a3932521af37ee5867a1e774c",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
     "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
@@ -34,6 +36,18 @@
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
     "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84"
+    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
+    "implementations/least_squares.py": "47ebd7f76e11e3be7bad8e6ef8ab697aed88c5e57527ceb3e4c89a0db7c8dfa5",
+    "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
+    "tests/test_least_squares.py": "1c41c4c71efeaca0fbd5a8284c41a7f9985fbd0fc09456b2a067a572a00df04b",
+    "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }

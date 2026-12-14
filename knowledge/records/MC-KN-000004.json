@@ -17,11 +17,13 @@
     "\\partial_i f(a)=\\lim_{t\\to0}\\frac{f(a+te_i)-f(a)}t",
     "\\nabla f=(\\partial_i f)_i,\\quad H=(\\partial_i\\partial_j f)_{ij}",
     "T_m(h)=\\sum_{\\lvert\\beta\\rvert\\le m}\\frac{\\partial^\\beta f(a)}{\\beta!}h^\\beta",
-    "\\nabla f(a)=0,\\ H(a)\\succ0\\implies a\\text{ is a strict local minimum}"
+    "\\nabla f(a)=0,\\ H(a)\\succ0\\implies a\\text{ is a strict local minimum}",
+    "L_i(t)=\\prod_{j\\ne i}(t-x_j)/(x_i-x_j),\\quad x^+=x-f(x)/f^\\prime(x)"
   ],
   "conditions": [
     "実多項式、全空間の内点、制約なし。",
-    "多重指数は非負整数、階乗は成分階乗の積。"
+    "多重指数は非負整数、階乗は成分階乗の積。",
+    "補間は相異なる節点、newton は昇べきの実係数。局所収束の評価には単根と十分近い初期値が必要。"
   ],
   "assumptions": [
     "有限の実数入力。単位と尺度の整合は利用者が確認する。"
@@ -31,11 +33,13 @@
     "method": "constructive"
   },
   "scope": [
-    "有限多項式の局所解析。"
+    "有限多項式の局所解析。",
+    "一変数補間とニュートン法。interpolate は異なる nodes（30点以下）、対応する values、target のみで補間値 value を返す。newton は昇べき coefficients（30次以下）、initial、絶対残差 tolerance（0と1の間）、iterations（0〜100）のみ。点 point、残差 residual、回数、stop（residual, zero_derivative, limit）を返す。"
   ],
   "limitations": [
-    "実装は5変数・総次数12まで。",
-    "退化時は判定保留の場合あり。打切りを超える項は返さない。"
+    "従来の多項式局所解析は5変数・総次数12まで。",
+    "退化時は判定保留の場合あり。打切りを超える項は返さない。",
+    "補間は外挿精度を保証しない。小さな残差は根への近さを保証せず、初期値で発散し得る。"
   ],
   "counterexamples": [
     "原点で x⁴ と −x⁴ と x³ は同じ零勾配・零ヘッセ行列だが極小、極大、非極値。"
@@ -81,7 +85,7 @@
   "implementation": {
     "path": "implementations/calculus.py",
     "symbol": "calculus",
-    "method": "SymPyで項別微分と平行移動後の総次数選択。"
+    "method": "SymPyで項別微分と平行移動後の総次数選択。 補間は有理数、newton はfloat64。"
   },
   "related": [
     "MC-MOD-000001"
@@ -107,6 +111,16 @@
       "date": "2026-12-14",
       "version": "0.1.1",
       "change": "第003号で多重指数の総次数を示す絶対値記号を復元。JSONと表示の分断を修正。演算仕様は同一。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.2",
+      "change": "第004号 一変数補間とニュートン法"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.3.0",
+      "change": "第004号の計算範囲を成立条件に明示。"
     }
   ]
 }

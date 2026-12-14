@@ -16,7 +16,7 @@ def _classify(gradient, second):
     return "inconclusive"
 
 
-def calculus(terms, point, order):
+def _polynomial(terms, point, order):
     p = column(point)
     if len(p) > 5 or type(order) is not int or not 0 <= order <= 12:
         raise ValueError("at most five variables and order 0..12 required")
@@ -41,3 +41,45 @@ def calculus(terms, point, order):
     return {"value": str(f.subs(at)), "partials": strings(partials),
             "gradient": strings(gradient), "hessian": rows_of(second),
             "taylor": series, "classification": _classify(gradient, second)}
+
+
+def calculus(*args, **data):
+    if not args and data.get("op") in ("interpolate", "newton"):
+        op = data.pop("op")
+        return (_interpolate if op == "interpolate" else _newton)(**data)
+    return _polynomial(*args, **data)
+
+
+def _interpolate(nodes, values, target):
+    x, y, t = column(nodes), column(values), scalar(target)
+    if len(x) != len(y) or len(set(x)) != len(x) or len(x) > 30:
+        raise ValueError("up to 30 distinct nodes with matching values required")
+    answer = sum(v*prod((t-b)/(a-b) for b in x if b != a) for a, v in zip(x, y))
+    return {"value": str(answer)}
+
+
+def _newton(coefficients, initial, tolerance, iterations):
+    from .numeric import array
+    import numpy as np
+    c = array(coefficients)
+    x, tol = float(scalar(initial)), float(scalar(tolerance))
+    if type(iterations) is not int or not 0 <= iterations <= 100 or not 0 < tol < 1 or len(c) > 31:
+        raise ValueError("order <=30, tolerance in (0,1), steps 0..100 required")
+    with np.errstate(all="raise", under="ignore"):
+        try:
+            for i in range(iterations+1):
+                value, slope = c[-1], 0.
+                for a in c[-2::-1]:
+                    slope, value = slope*x+value, value*x+a
+                if abs(value) <= tol:
+                    stop = "residual"
+                elif not slope:
+                    stop = "zero_derivative"
+                elif i == iterations:
+                    stop = "limit"
+                else:
+                    x -= value/slope
+                    continue
+                return dict(point=float(x), residual=float(abs(value)), iterations=i, stop=stop)
+        except FloatingPointError as exc:
+            raise ValueError("numerical range exceeded") from exc

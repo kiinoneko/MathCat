@@ -1,19 +1,20 @@
 {
   "id": "MC-VER-000003",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "target_ids": [
     "MC-ALG-000002"
   ],
   "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
   "independent_review": false,
-  "proof_check": "探索の閉包、辺数と中継点による帰納、負閉路検出を点検。",
+  "proof_check": "探索の閉包、辺数と中継点による帰納、負閉路検出を点検。 負閉路の影響範囲と最短経路復元の導出と適用条件を確認。 最小全域木と最大流・最小カットの導出と適用条件を確認。 辺数制約下の最小費用経路の導出と適用条件を確認。",
   "source_check": "SciPy 1.17.0 scipy.sparse.csgraph breadth_first_order, depth_first_order, connected_components, bellman_ford, floyd_warshall（配布版参照、歴史的原著未確認）",
-  "implementation_check": "探索順・連結性・負閉路と2法の一致、非負時のDijkstra照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
+  "implementation_check": "探索順・連結性・負閉路と2法の一致、非負時のDijkstra照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 負閉路の子孫、別成分、有限枝と既存法を照合。 第004号 負辺・零辺の木、非連結拒否、逆辺あり最大流をカットと照合。 第004号 零段、直接辺限定、負の自己辺経由を手計算と照合。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
@@ -24,22 +25,24 @@
   "artifacts": {
     "algorithms/graph.md": "f2352797af56db9345c51c4225996ae5ca321551ea597b0626d4c1d6e6fc444a",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
-    "implementations/networks.py": "fd2954f4489a3e127e078790a4fb6914c617c9a18b8a4096e6f785069cc63c10",
-    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
+    "implementations/networks.py": "ff952617852a46bb09d3d92f388beaee75296229322ee6c5f6c86365259f3b0c",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
-    "knowledge/MC-ALG-000002.md": "8cce647dce3eda982a3e0a5efe2c86f728231ad7882a638f7d4aea8bad246770",
-    "knowledge/records/MC-ALG-000002.json": "94ac1cf0e41a7508c82fa11ac1cc14f57a992bde805914e07dfdb697af011e51",
-    "proofs/MC-ALG-000002.md": "d5d94c869419c5023c9bf45009e7937b4532f2b6051823e1ab9d64b2b79a4188",
-    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "knowledge/MC-ALG-000002.md": "b5d19b0a1d93cff9f8750d64b1afc1433ac6035bfb2fcc7728cc888a9db7119f",
+    "knowledge/records/MC-ALG-000002.json": "389c31efeb87a1f974692f091509108ea0747cdd361e0a651cb2f074084a9a91",
+    "proofs/MC-ALG-000002.md": "15ba69311b39667459d761359b3fe379972e8e578cdae3dc45eb6e5448cbb14b",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
-    "tests/test_networks.py": "889634c63e2b5427a6fe1713af934288137094c159812886cb8c427b5c32f8d8",
+    "tests/test_networks.py": "6885be9302be336ae195f0faa499ca9e1c563164ea502d43500cda538899ab12",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
-    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
-    "knowledge/connections/MC-ALG-000002.json": "572cf580c84c6b1b5e3990bda961b7842084503e194a365e18ea73485e775bf0"
+    "knowledge/connections/MC-ALG-000002.json": "39e04cadd3913e6f42c85188ee80b02a2500858f62306a02dd6101320951ea36",
+    "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }

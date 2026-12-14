@@ -1,19 +1,20 @@
 {
   "id": "MC-VER-000006",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "target_ids": [
     "MC-KN-000006"
   ],
   "reviewer": "Codex AIによる自己点検。外部の独立査読者なし。",
   "independent_review": false,
-  "proof_check": "活性行の階数増加、凸性の等価条件、固有方向の収縮を確認。",
+  "proof_check": "活性行の階数増加、凸性の等価条件、固有方向の収縮を確認。 線形計画・整数計画・混合整数計画の導出と適用条件を確認。 箱制約への射影勾配降下の導出と適用条件を確認。 有限候補の多目的選択とパレート判定の導出と適用条件を確認。",
   "source_check": "SciPy 1.17.0 optimize.linprog 目的・不等式制約・上下限の標準形。二次目的については内部導出を参照。（配布版参照、歴史的原著未確認）",
-  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
+  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 連続・混合・整数の上限問題、感度、実行不能と非有界を確認。 第004号 上限停止と勾配非零の境界最適点。 第004号 非凸な候補、同点、重み0の拒否。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m implementations.service < interfaces/examples/dijkstra.request.json"
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
@@ -23,22 +24,25 @@
   ],
   "artifacts": {
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "implementations/dependencies.md": "8bbdae867c19e81f31f7965648a6b5906bc8a80f32569ec2079254ead9b00a21",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
-    "implementations/optimization.py": "1306d28259beda72a01c866c53e6afbbf9c5187cba04cb112d16548151d81241",
-    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
+    "implementations/optimization.py": "191f2addbec191a5ea0e73b2f528b017278b7955dff803e47120baab5f9f830e",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
-    "knowledge/MC-KN-000006.md": "6ac001281379ec6dc15b2a44b323ae1ccc977fa014310db08f7e56533cd97144",
-    "knowledge/records/MC-KN-000006.json": "2a7af84167a807bc895b54121e7fabd2f4858bd3dbc92ea9c4884adba6a6d373",
-    "proofs/MC-KN-000006.md": "136782fc19f5c92450e61ec7d61c43e3cc8817185a298bb3aff3b841be899654",
-    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "knowledge/MC-KN-000006.md": "f49bf959c87d651ed97983c3ca815a452c98b923a489778221376d37dd824e1a",
+    "knowledge/records/MC-KN-000006.json": "086906666600ad1077960a141dbff6b6a3cbb389a603c6191f7041b6879228a4",
+    "proofs/MC-KN-000006.md": "9d0e10a9f078366eab2b49620649cd9fe9e147e196ac53fded79de1077f3470f",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
-    "tests/test_optimization.py": "009ad849b87383e94b1523edf6df0bd35abfce17468995e7ba1bc5bd83fe7447",
+    "tests/test_optimization.py": "579c2c0e73d3dc5be23f3e800d0a54b5f68c22c8378934ad3552491db99a1b94",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
-    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
-    "knowledge/connections/MC-KN-000006.json": "b5938d0febb6191130dd67d041f368abbd496c0c189147266d1e5a5d0e140b2f"
+    "knowledge/connections/MC-KN-000006.json": "1a54bc5502af44b3ab59e53ec178a01a9e1cd4996f72c4f5f5722319f1689317",
+    "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
+    "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }

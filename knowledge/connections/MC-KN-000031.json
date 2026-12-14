@@ -1,10 +1,10 @@
 {
   "id": "MC-KN-000031",
   "field": "確率過程",
-  "inputs": "状態集合、行和1の推移行列、初期状態か分布、段数",
+  "inputs": "状態集合、行和1の推移行列、初期状態か分布、段数 有限推移行列・多段分布と吸収状態 は transition:m initial:v steps:i。 定常分布・ランダムウォーク・状態遷移シミュレーション は op:walk transition:m start:i steps:i seed:i。",
   "problems": {
-    "change": "状態が数段後にどう移るかを追いたい。",
-    "uncertainty": "将来の状態ごとの確率を知りたい。"
+    "change": "状態が数段後にどう移るかを追いたい。 初期分布から将来の分布と動けない状態を求めたい。",
+    "uncertainty": "将来の状態ごとの確率を知りたい。 定常状態の候補と一つの確率的経路を区別したい。"
   },
   "prerequisites": {
     "MC-KN-000002": "中間状態についての和が行列積となる。"
@@ -16,7 +16,9 @@
   "generalizes": {},
   "specializes": {},
   "alternatives": [
-    "時点別の推移が既知なら各行列を時間順に掛ける。過去が効く場合は状態の拡張を検討する。"
+    "時点別の推移が既知なら各行列を時間順に掛ける。過去が効く場合は状態の拡張を検討する。",
+    "履歴が効く場合は状態を拡張する。",
+    "単一試行と比較するには markov の多段分布。"
   ],
   "source_locators": {
     "MC-SRC-000020": "Lecture 24 の n-step transition probabilities。"

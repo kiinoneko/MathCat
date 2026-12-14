@@ -36,3 +36,39 @@ class NetworksTests(unittest.TestCase):
         for g in ({}, {"a": {"b": 1}}, {"a": {"a": True}}, {"a": []}):
             with self.assertRaises(ValueError):
                 networks("adjacency", g)
+
+    def test_routes(self):
+        g = {"a": {"b": 1, "d": 2}, "b": {"c": -3}, "c": {"b": 1, "e": 0},
+             "d": {"f": -1}, "e": {}, "f": {}, "z": {"z": -1}}
+        r = networks("routes", g, source="a")
+        self.assertEqual(r["unbounded"], ["b", "c", "e"])
+        self.assertEqual(r["paths"]["f"], ["a", "d", "f"])
+        self.assertIsNone(r["distances"]["z"])
+        self.assertEqual(networks("routes", self.g, source="a")["distances"],
+                         networks("bellman_ford", self.g, source="a")["distances"])
+        self.assertEqual(networks("routes", {"a": {"a": -1}}, source="a")["paths"], {})
+
+    def test_tree(self):
+        g = {"a": {"b": 2, "c": 0}, "b": {"a": 2, "c": -1}, "c": {"a": 0, "b": -1}}
+        self.assertEqual(networks("tree", g)["weight"], "-1")
+        with self.assertRaises(ValueError):
+            networks("tree", dict(g, d={}))
+
+    def test_flow(self):
+        g = {"a": {"b": 2, "c": 1}, "b": {"a": 1, "c": 1, "d": 1}, "c": {"d": 2}, "d": {}}
+        r = networks("flow", g, source="a", sink="d")
+        self.assertEqual(r["value"], "3")
+        self.assertEqual(r["source_side"], ["a"])
+        self.assertEqual(r["flow"]["b"]["c"], "1")
+        with self.assertRaises(ValueError):
+            networks("flow", self.g, source="a", sink="b")
+
+    def test_budget(self):
+        g = {"a": {"b": 1, "c": 5}, "b": {"b": -1, "c": 2}, "c": {}}
+        def route(k):
+            return networks("bounded_route", g, source="a", target="c", max_edges=k)
+        self.assertIsNone(route(0)["path"])
+        self.assertEqual(route(1)["cost"], "5")
+        self.assertEqual(route(3), dict(cost="2", path=["a", "b", "b", "c"]))
+        with self.assertRaises(ValueError):
+            route(-1)

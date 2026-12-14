@@ -1,9 +1,9 @@
 {
   "id": "MC-KN-000028",
   "field": "確率分布",
-  "inputs": "試行回数、成功の定義、各回の成功確率と独立性の根拠",
+  "inputs": "試行回数、成功の定義、各回の成功確率と独立性の根拠 二項分布と3分布の質量・密度・累積確率 は model:binomial/poisson/normal/exponential x:f n?:i p?:f rate?:f mean?:f sd?:f。",
   "problems": {
-    "uncertainty": "決まった回数の試行で特定の成功数が出る確率を求めたい。"
+    "uncertainty": "決まった回数の試行で特定の成功数が出る確率を求めたい。 指定した分布で閾値以下となる確率を知りたい。"
   },
   "prerequisites": {
     "MC-KN-000026": "確率の排反加法性を使う。"
@@ -14,7 +14,8 @@
   "generalizes": {},
   "specializes": {},
   "alternatives": [
-    "有限集団からの一様な非復元抽出では超幾何分布を検討する。"
+    "有限集団からの一様な非復元抽出では超幾何分布を検討する。",
+    "観測からの推定には sample。"
   ],
   "source_locators": {
     "MC-SRC-000011": "§18.3 The General Binomial Distribution、定理14.6.4。"

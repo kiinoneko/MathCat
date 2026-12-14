@@ -23,7 +23,7 @@
 
 [登録と反例](MC-ALG-000002.md) · [証明](../proofs/MC-ALG-000002.md) · [接続データ](connections/MC-ALG-000002.json)
 
-[経路を探索する](problems/path.md) · [構造を把握する](problems/structure.md)
+[経路を探索する](problems/path.md) · [構造を把握する](problems/structure.md) · [最適解を求める](problems/optimum.md)
 
 - 導出元　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)　許す辺数または中継点を一つずつ増やして最短距離の漸化式を正当化する。
 - 関連　[Dijkstra法（非負重みの有向グラフ）](relations.md#mc-alg-000001)
@@ -107,6 +107,7 @@
 - 前提　[有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002)　制約の交点は連立方程式、曲率は対称行列で扱う。
 - ここから導く結果　[凸最小化における局所解の大域性](relations.md#mc-kn-000035)　定義の凸結合不等式を局所最小点と改善候補に使う。
 - 一般化した対象　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)　二次目的で Q=diag(w), c=−Qa とすると定数差を除き対角地形。
+- 関連　[半順序集合の最小元の一意性](relations.md#mc-kn-000013)
 - 出典　[SciPy 1.17.0 optimize.linprog](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html)　SciPy linprog の制約記法。二次関数の保証は内部導出。
 
 [索引に戻る](index.md)
@@ -240,7 +241,7 @@
 
 ## MC-KN-000015
 
-**線形写像の階数・零化次数定理**　線形代数学 · 理論のみ
+**線形写像の階数・零化次数定理**　線形代数学 · `linear_system`
 
 [登録と反例](MC-KN-000015.md) · [証明](../proofs/MC-KN-000015.md) · [接続データ](connections/MC-KN-000015.json)
 
@@ -254,7 +255,7 @@
 
 ## MC-KN-000016
 
-**実内積空間の直交と三平方の定理**　幾何学 · 理論のみ
+**実内積空間の直交と三平方の定理**　幾何学 · `least_squares`
 
 [登録と反例](MC-KN-000016.md) · [証明](../proofs/MC-KN-000016.md) · [接続データ](connections/MC-KN-000016.json)
 
@@ -264,6 +265,7 @@
 - これを前提とする項目　[平面回転から導く正弦・余弦の加法定理](relations.md#mc-kn-000017)　互いに直交する単位ベクトルを確認する。
 - 関連　[Cauchy–Schwarz不等式（実数有限次元）](relations.md#mc-kn-000001)
 - 関連　[距離の公理と擬距離・ユークリッド距離・マンハッタン距離・ミンコフスキー距離](relations.md#mc-kn-000007)
+- 関連　[線形写像の階数・零化次数定理](relations.md#mc-kn-000015)
 - 出典　[Linear Algebra Done Right, 4th edition](https://linear.axler.net/LADR4e.pdf)　定義6.10・定理6.12。逆向きは実内積での展開による。
 
 [索引に戻る](index.md)
@@ -306,7 +308,7 @@
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　有限集合とその部分集合を使って積の選択を数える。
 - ここから導く結果　[実等比級数の収束条件と残差](relations.md#mc-kn-000022)　二項展開から幾何的減衰を一次式の逆数で上から抑える。
-- ここから導く結果　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　成功位置の個数と確率の総和を二項定理で確認する。
+- ここから導く結果　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　成功位置の個数と確率の総和を二項定理で確認する。
 - 関連　[多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定](relations.md#mc-kn-000004)
 - 関連　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§14.5、定理14.6.4（二項定理）。
@@ -332,7 +334,7 @@
 
 ## MC-KN-000021
 
-**連続関数の積分と微分の基本定理**　微分積分学 · 理論のみ
+**連続関数の積分と微分の基本定理**　微分積分学 · `integral`
 
 [登録と反例](MC-KN-000021.md) · [証明](../proofs/MC-KN-000021.md) · [接続データ](connections/MC-KN-000021.json)
 
@@ -362,7 +364,7 @@
 
 ## MC-KN-000023
 
-**微分可能な曲線に沿う連鎖律**　多変数解析 · 理論のみ
+**微分可能な曲線に沿う連鎖律**　多変数解析 · `differential`
 
 [登録と反例](MC-KN-000023.md) · [証明](../proofs/MC-KN-000023.md) · [接続データ](connections/MC-KN-000023.json)
 
@@ -374,13 +376,14 @@
 - ここから導く結果　[勾配場の線積分と経路独立性](relations.md#mc-kn-000025)　曲線上の内積を合成関数の導関数に置き換える。
 - 関連　[多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定](relations.md#mc-kn-000004)
 - 関連　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)
+- 関連　[連続関数の積分と微分の基本定理](relations.md#mc-kn-000021)
 - 出典　[Calculus Volume 3](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule)　§4.5 曲線に沿う合成関数の微分。有限次元への拡張は全微分の定義を使う。
 
 [索引に戻る](index.md)
 
 ## MC-KN-000024
 
-**定係数の一階線形初期値問題と解の一意性**　微分方程式 · 理論のみ
+**定係数の一階線形初期値問題と解の一意性**　微分方程式 · `initial_value`
 
 [登録と反例](MC-KN-000024.md) · [証明](../proofs/MC-KN-000024.md) · [接続データ](connections/MC-KN-000024.json)
 
@@ -389,6 +392,7 @@
 - 前提　[微分可能な曲線に沿う連鎖律](relations.md#mc-kn-000023)　指数関数と一次式の合成の微分が積分因子の計算に必要。
 - 関連　[連続関数の積分と微分の基本定理](relations.md#mc-kn-000021)
 - 関連　[対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001)
+- 関連　[一次元線形反復の固定点と安定性](relations.md#mc-kn-000037)
 - 出典　[Calculus Volume 1](https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay)　§6.8 指数成長・減衰。任意の実初期値と一意性は積の微分から導出。
 
 [索引に戻る](index.md)
@@ -418,7 +422,7 @@
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　区分の重なりがないことを確かめる。
 - 導出元　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　正の質量では条件付き確率を比で定義する。
-- これを前提とする項目　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　確率の排反加法性を使う。
+- これを前提とする項目　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　確率の排反加法性を使う。
 - ここから導く結果　[有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031)　中間状態の排反な事象で場合分けする。
 - 一般化した対象　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　二値ベイズの分母に現れる観測確率の計算を有限分割に広げる。
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§17.5 全確率。有限個の区分への拡張は排反加法性から導出。
@@ -427,7 +431,7 @@
 
 ## MC-KN-000027
 
-**独立同分布標本における不偏分散**　統計学 · 理論のみ
+**独立同分布標本における不偏分散**　統計学 · `sample`
 
 [登録と反例](MC-KN-000027.md) · [証明](../proofs/MC-KN-000027.md) · [接続データ](connections/MC-KN-000027.json)
 
@@ -435,13 +439,14 @@
 
 - 前提　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　分散・共分散の定義と中心化を使う。一般の標本では有限二次モーメントを仮定。
 - ここから導く結果　[標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029)　独立標本の平均の分散公式を指示変数に適用。n=1 は直接確認。
+- 関連　[実内積空間の直交と三平方の定理](relations.md#mc-kn-000016)
 - 出典　[Sampling and Bootstrapping, CS 109, Lecture Notes 17](https://web.stanford.edu/class/archive/cs/cs109/cs109.1178/lectureHandouts/170-samples.pdf)　Estimating Mean and Variance from Sample。標本平均を用いる分散推定の導出。
 
 [索引に戻る](index.md)
 
 ## MC-KN-000028
 
-**独立ベルヌーイ試行と二項分布**　確率分布 · 理論のみ
+**二項分布と有限点でのポアソン・正規・指数分布の評価**　確率分布 · `distribution`
 
 [登録と反例](MC-KN-000028.md) · [証明](../proofs/MC-KN-000028.md) · [接続データ](connections/MC-KN-000028.json)
 
@@ -450,19 +455,20 @@
 - 前提　[有限分割による全確率の公式](relations.md#mc-kn-000026)　確率の排反加法性を使う。
 - 導出元　[二項定理と部分集合の数](relations.md#mc-kn-000019)　成功位置の個数と確率の総和を二項定理で確認する。
 - これを前提とする項目　[標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029)　二項分布の総成功数を n で割る。
+- 関連　[独立同分布標本における不偏分散](relations.md#mc-kn-000027)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§18.3 The General Binomial Distribution、定理14.6.4。
 
 [索引に戻る](index.md)
 
 ## MC-KN-000029
 
-**標本比率の不偏性とチェビシェフの誤差上界**　統計的推定 · 理論のみ
+**標本比率の不偏性とチェビシェフの誤差上界**　統計的推定 · `monte_carlo`
 
 [登録と反例](MC-KN-000029.md) · [証明](../proofs/MC-KN-000029.md) · [接続データ](connections/MC-KN-000029.json)
 
 [不確実性を評価する](problems/uncertainty.md)
 
-- 前提　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　二項分布の総成功数を n で割る。
+- 前提　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　二項分布の総成功数を n で割る。
 - 導出元　[独立同分布標本における不偏分散](relations.md#mc-kn-000027)　独立標本の平均の分散公式を指示変数に適用。n=1 は直接確認。
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§§19.2–19.4 チェビシェフの定理、分散と無作為標本による推定。
 
@@ -470,7 +476,7 @@
 
 ## MC-KN-000030
 
-**有限離散エントロピーの連鎖律**　情報理論 · 理論のみ
+**有限離散エントロピーの連鎖律**　情報理論 · `information`
 
 [登録と反例](MC-KN-000030.md) · [証明](../proofs/MC-KN-000030.md) · [接続データ](connections/MC-KN-000030.json)
 
@@ -483,7 +489,7 @@
 
 ## MC-KN-000031
 
-**有限マルコフ連鎖の多段推移**　確率過程 · 理論のみ
+**有限マルコフ連鎖の多段推移**　確率過程 · `markov`
 
 [登録と反例](MC-KN-000031.md) · [証明](../proofs/MC-KN-000031.md) · [接続データ](connections/MC-KN-000031.json)
 
@@ -492,20 +498,22 @@
 - 前提　[有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002)　中間状態についての和が行列積となる。
 - 導出元　[有限分割による全確率の公式](relations.md#mc-kn-000026)　中間状態の排反な事象で場合分けする。
 - 導出元　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)　零段から n 段への帰納法を使う。
+- 関連　[有限無向グラフの握手補題と奇数次数の頂点](relations.md#mc-kn-000032)
 - 出典　[Introduction to Probability, Lecture 24, Finite-State Markov Chains](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/b6df3134854be35c002ca7ba9991d428_MITRES_6_012S18_L24AS.pdf#page=4)　Lecture 24 の n-step transition probabilities。
 
 [索引に戻る](index.md)
 
 ## MC-KN-000032
 
-**有限無向グラフの握手補題と奇数次数の頂点**　グラフ理論 · 理論のみ
+**有限無向グラフの握手補題と奇数次数の頂点**　グラフ理論 · `centrality`
 
 [登録と反例](MC-KN-000032.md) · [証明](../proofs/MC-KN-000032.md) · [接続データ](connections/MC-KN-000032.json)
 
-[構造を把握する](problems/structure.md) · [論理的矛盾を検出する](problems/logic.md)
+[構造を把握する](problems/structure.md) · [論理的矛盾を検出する](problems/logic.md) · [関係性を測定する](problems/relation.md)
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　有限集合の要素数を異なる分割で数える。
 - 関連　[有向グラフの探索・連結性・Bellman–Ford法とFloyd–Warshall法](relations.md#mc-alg-000002)
+- 関連　[有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　補題11.2.1。次数和から奇数次数の個数を導く。
 
 [索引に戻る](index.md)
@@ -541,7 +549,7 @@
 
 ## MC-KN-000035
 
-**凸最小化における局所解の大域性**　数理最適化 · 理論のみ
+**凸最小化における局所解の大域性**　数理最適化 · `constrained`
 
 [登録と反例](MC-KN-000035.md) · [証明](../proofs/MC-KN-000035.md) · [接続データ](connections/MC-KN-000035.json)
 
@@ -549,13 +557,14 @@
 
 - 前提　[距離から生成される位相と開集合の公理](relations.md#mc-kn-000034)　集合内の局所近傍を開球で表す。
 - 導出元　[目的関数と制約・凸性・線形計画法・二次目的の勾配降下法](relations.md#mc-kn-000006)　定義の凸結合不等式を局所最小点と改善候補に使う。
+- 関連　[線形写像の階数・零化次数定理](relations.md#mc-kn-000015)
 - 出典　[Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=152)　§4.2.2 Local and global optima。実行可能集合上での主張を使う。
 
 [索引に戻る](index.md)
 
 ## MC-KN-000036
 
-**二人零和ゲームの純粋戦略と鞍点**　ゲーム理論 · 理論のみ
+**二人零和ゲームの純粋戦略と鞍点**　ゲーム理論 · `game`
 
 [登録と反例](MC-KN-000036.md) · [証明](../proofs/MC-KN-000036.md) · [接続データ](connections/MC-KN-000036.json)
 
@@ -569,7 +578,7 @@
 
 ## MC-KN-000037
 
-**一次元線形反復の固定点と安定性**　力学系 · 理論のみ
+**一次元線形反復の固定点と安定性**　力学系 · `dynamics`
 
 [登録と反例](MC-KN-000037.md) · [証明](../proofs/MC-KN-000037.md) · [接続データ](connections/MC-KN-000037.json)
 

@@ -6,23 +6,25 @@
   ],
   "reviewer": "Codex AI による自己点検",
   "independent_review": false,
-  "proof_check": "正負の境界倍率と安定・収束の違いを確認。",
+  "proof_check": "正負の境界倍率と安定・収束の違いを確認。 離散反復・連続平衡・局所安定性の導出と適用条件を確認。",
   "source_check": "MC-SRC-000023 §1.6、式 (1.15)–(1.16)。一次元への制限と境界分類は直接導出。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
+  "implementation_check": "第003号時点では理論専用。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 平衡維持、固定点なし、全点平衡と安定境界を確認。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
-    "python -m unittest discover -s tests -p test_notation.py"
+    "python -m unittest discover -s tests -p test_notation.py",
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.catalog --check"
   ],
   "result": "pass",
   "limitations": [
     "第三者査読・形式証明なし。例は証明を代替しない。現実のデータへの妥当性は未評価。"
   ],
   "artifacts": {
-    "knowledge/records/MC-KN-000037.json": "bbe423c6bef5d15fc760d2c39368ecb8dd96b878cda9fef36b97456edb2e6797",
-    "knowledge/MC-KN-000037.md": "191d246b306124a878791ccdd1867a76d80590c22990296acd30bd8c73d812e2",
-    "proofs/MC-KN-000037.md": "73240833e50a26a9e3db36b7bab9b41afd6b769ae1df03fcdbe78dfc3c42abd3",
-    "knowledge/connections/MC-KN-000037.json": "305542a65e7f1536241091556d9a99ce5243a9ab39b103ff0acf343a94910ed8",
+    "knowledge/records/MC-KN-000037.json": "fa97460803ec668d700745f53955ba3faa5f218f1b53c2e1cc4c0668c53b54a6",
+    "knowledge/MC-KN-000037.md": "864baf5c874a72063fa37c55d2fd27401ab60d3a2d78c6bf0d7a33f3567f667f",
+    "proofs/MC-KN-000037.md": "9eca9786c3ef826e2517ced00d2b1e5b9075c91a57b959aa7e118ea96c891a98",
+    "knowledge/connections/MC-KN-000037.json": "2c2b3ad918cc2c0728776ec9b570e69911b70e0e8229e8a574303b3368005df6",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
     "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
@@ -34,6 +36,17 @@
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
     "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84"
+    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
+    "tests/test_dynamics.py": "c90da0c02a3bd145b331be58cc82209db506df8f7ef3880caf923b42f92731e0",
+    "implementations/dynamics.py": "07c21d5c981f7464dd257420453c1551d9524a05ced506400a0f94332a9b516f",
+    "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }

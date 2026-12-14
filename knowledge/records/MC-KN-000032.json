@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000032",
   "kind": "theorem",
   "name": "有限無向グラフの握手補題と奇数次数の頂点",
@@ -14,7 +14,10 @@
   },
   "definition": "単純無向グラフの次数は、その頂点に接続する辺の本数をいう。孤立点の次数は0である。 全頂点の次数和は辺数の2倍である。従って奇数次数の頂点の個数は偶数となる。",
   "formulas": [
-    "\\sum_{v\\in V}\\deg v=2|E|,\\qquad \\bigl|\\{v\\in V:\\deg v\\text{ is odd}\\}\\bigr|\\equiv0\\pmod 2"
+    "\\sum_{v\\in V}\\deg v=2|E|,\\qquad \\bigl|\\{v\\in V:\\deg v\\text{ is odd}\\}\\bigr|\\equiv0\\pmod 2",
+    "C_D(v)=d_v/(n-1),\\quad D=2|E|/(n(n-1)),\\quad C_v=2|E(N_v)|/(d_v(d_v-1))\\ (d_v>1)",
+    "C_C(v)=r^2/((n-1)\\sum_{w\\ne v,\\ d<\\infty}d(v,w)),\\quad B(v)\\propto\\sum_{s\\ne v\\ne t}\\sigma_{st}(v)/\\sigma_{st}",
+    "Ac=\\lambda_{\\max}c,\\quad (I-0.85P^T)r=0.15\\mathbf1/n"
   ],
   "conditions": [
     "有限で各辺に異なる二つの端点を持つ単純無向グラフ。全ての頂点について数える。"
@@ -27,25 +30,55 @@
     "method": "analytic"
   },
   "scope": [
-    "接続表と辺数の突合、集計値の必要条件の点検。"
+    "接続表と辺数の突合、集計値の必要条件の点検。",
+    "次数中心性・密度・局所クラスタリング。2〜250点、自己辺なし、各辺を双方向に記載。数値重みは無視。degree は次数、centrality は次数中心性、density は全体密度、clustering は隣人間の辺密度（次数2未満は0）。",
+    "媒介・近接中心性。同じ単純無向グラフで betweenness は端点を除いた順序付き対で規格化（2点なら0）。closeness は到達割合で補正。孤立点はともに0。",
+    "固有ベクトル中心性とPageRank。単純無向の隣接行列で eigenvector は連結時の単位主固有ベクトル（非連結は null）。pagerank は減衰率0.85、一様再出発、孤立点から一様遷移。"
   ],
   "limitations": [
-    "偶奇が合っても実現可能とは限らない。次数列 (3,3,1,1) は二つの次数3の点が全点とつながるため実現できない。"
+    "偶奇が合っても実現可能とは限らない。次数列 (3,3,1,1) は二つの次数3の点が全点とつながるため実現できない。",
+    "重み付き・有向指標には使わない。",
+    "重みは無視。最短路が複数なら等分。",
+    "密行列の直接法。順位は因果的な影響力を意味しない。"
   ],
   "counterexamples": [
     "有向辺 A→B の出次数だけを足すと1で、辺数の2倍にはならない。自己ループを許す場合は両端の数え方に注意が要る。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "辺 AB, BC, CA, CD と孤立点 E。",
-      "expected": "次数は 2,2,3,1,0 で和は8。辺は4本、奇数次数は2点。"
+      "description": "次数中心性・密度・局所クラスタリング",
+      "input": {
+        "graph": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "expected": {
+        "degree": {
+          "a": 0,
+          "b": 0
+        },
+        "clustering": {
+          "a": "0",
+          "b": "0"
+        },
+        "centrality": {
+          "a": "0",
+          "b": "0"
+        },
+        "density": "0"
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/centrality.py",
+    "symbol": "centrality",
+    "method": "有理数による厳密計算。 spectral はNumPy float64。"
+  },
   "related": [
     "MC-ALG-000002",
-    "MC-KN-000008"
+    "MC-KN-000008",
+    "MC-KN-000031"
   ],
   "applications": [
     "接続総数と各点の接続数の対応を知りたい。",
@@ -64,6 +97,21 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 次数中心性・密度・局所クラスタリング"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.2",
+      "change": "第004号 媒介・近接中心性"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.3",
+      "change": "第004号 固有ベクトル中心性とPageRank"
     }
   ]
 }

@@ -37,11 +37,11 @@
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
     "implementations/registry.py": "f1a04812549a11081bb09a95d489129a6222c4d74760fece344f20bec9d48163",
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
-    "implementations/service.py": "cd752dd5d3b2613996a85cd1d825a9e3dace2dffd339b36263a86dd5f49652c3",
-    "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "interfaces/examples/dijkstra.request.json": "421971244393cefe31f770890f3978053c04a7053f38b62863570680e13c51b9",
     "interfaces/examples/dijkstra.response.json": "2bf3e70b706fc2437c35b73e0d7c80f3dbd00342c005f4a2bdb6c942951e5401",
-    "interfaces/request.schema.json": "e3af8ae9e93d2651df4f679873e15afed1e7d94d24bc80f4ff26420df44795b3",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-ALG-000001.md": "6190a3b855299a9cf699ff8f4cd9169113a0f058aeb278e6474a50db3fdbdd0f",
     "knowledge/MC-KN-000001.md": "15f21990ac455f9970dd94e157ff8db48bb8caf9377e2335925534126d275d2a",
@@ -57,7 +57,7 @@
     "proofs/MC-KN-000001.md": "20e8fda5206d853fb695e5ef7f63ec48905ba0f066441e1d2c4c86b8aedd8729",
     "proofs/MC-MOD-000001.md": "93be5410971c9c2a5b9321c506e5eb3203f39239f9f204eedb802c4948747eb2",
     "proofs/README.md": "58596de6db92934228c180fdbf7bb832d23836c5e00825ac2f10075edbfba4e8",
-    "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
     "sources/README.md": "9b23bf5d0fab6f7472b6b8fc885791ca915831327bd65bb203a06669b7361718",
     "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
     "taxonomy/README.md": "c11e9c448df2ff698ac2bd3b581cf85af483620bed2f37457510f0fd3c395113",
@@ -75,7 +75,7 @@
     "knowledge/connections/MC-KN-000001.json": "7631e7758ec4a37ab29149083c6aee5d30c600e4f8a3e605b689a52a55222168",
     "knowledge/connections/MC-MOD-000001.json": "9c9834d77f7a3d825020f92984884f41b2fa7670859e31d31b95809acbd69841",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
-    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84",
+    "tests/test_explore.py": "23743e0a23a37400cb978744ba7bdc52b546837a32abbfd25a67074eb2528e75",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1"
   }
 }
