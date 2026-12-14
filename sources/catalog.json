@@ -14,6 +14,47 @@
       "role": "classification_authority",
       "original_status": "official classification",
       "rights": "CC BY-NC-SA 4.0; https://creativecommons.org/licenses/by-nc-sa/4.0/; code references only, no copied classification prose"
+    },
+    {
+      "id": "MC-SRC-000002",
+      "title": "Basic Analysis I, version 5.4 (2021-06-08)",
+      "authors": [
+        "Jiří Lebl"
+      ],
+      "url": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_basic_analysis.pdf",
+      "locator": "Lemma 7.1.4",
+      "accessed": "2026-12-14",
+      "role": "textbook_verification",
+      "original_status": "歴史的原著未確認。著者教科書で主張を照合。",
+      "rights": "本文は転載せず、定理の照合と独自の証明記述のみ。"
+    },
+    {
+      "id": "MC-SRC-000003",
+      "title": "MIT 6.006 Spring 2020 Lecture 13: Dijkstra’s Algorithm",
+      "authors": [
+        "Erik Demaine",
+        "Jason Ku",
+        "Justin Solomon"
+      ],
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf",
+      "locator": "pp.1–4",
+      "accessed": "2026-12-14",
+      "role": "lecture_notes_verification",
+      "original_status": "1959年の原著は今回未確認。講義資料で条件・証明を照合。",
+      "rights": "教材本文・図・コードを転載せず、独自記述。"
+    },
+    {
+      "id": "MC-SRC-000004",
+      "title": "MathCat 対角二次ポテンシャルの導出",
+      "authors": [
+        "MathCat (AI-assisted)"
+      ],
+      "url": "https://github.com/kiinoneko/MathCat/blob/main/proofs/MC-MOD-000001.md",
+      "locator": "proofs/MC-MOD-000001.md",
+      "accessed": "2026-12-14",
+      "role": "local_derivation",
+      "original_status": "説明用の独自構成・導出。新規定理や実証資料ではない。",
+      "rights": "MathCat独自記述。配布ライセンス未指定。"
     }
   ]
 }

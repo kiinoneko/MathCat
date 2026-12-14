@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "example-graph-001",
+  "status": "ok",
+  "method": "dijkstra",
+  "knowledge_ids": [
+    "MC-ALG-000001"
+  ],
+  "result": {
+    "distances": {
+      "A": "0",
+      "B": "2",
+      "C": "3",
+      "D": null
+    },
+    "previous": {
+      "A": null,
+      "B": "A",
+      "C": "B",
+      "D": null
+    }
+  },
+  "conditions": [
+    "有限グラフ、辺重みが非負、始点が頂点集合に属する",
+    "全頂点をキーに列挙、文字列頂点ID、辺重みは有限数"
+  ],
+  "code_refs": [
+    "implementations/core.py:dijkstra"
+  ],
+  "verification_refs": [
+    "verification/records/MC-VER-000001.json"
+  ],
+  "uncertainty": [
+    "入力のint/float値を有理数として厳密計算。十進小数の意図と二進float値の差、測定誤差は補正しない。",
+    "依頼元contextは申告であり、実証的妥当性・因果関係は検証していない。"
+  ],
+  "limitations": [
+    "負辺は非連結部分も含めて拒否",
+    "経路距離は一般に非対称で距離空間を保証しない",
+    "有理数算術のコストはビット長に依存。大規模用の性能保証なし。"
+  ],
+  "alternatives": [
+    "単位重みならBFS、負辺ありならBellman–Ford（いずれも未実装）"
+  ],
+  "errors": []
+}

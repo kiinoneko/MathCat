@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-ALG-000001",
+  "kind": "algorithm",
+  "name": "Dijkstra法（非負重みの有向グラフ）",
+  "classification": {
+    "local": [
+      "MC-TAX-discrete",
+      "MC-TAX-computation",
+      "MC-TAX-optimization"
+    ],
+    "msc2020": [
+      "05",
+      "68",
+      "90"
+    ],
+    "granularity": "root"
+  },
+  "definition": "有限有向グラフの単一始点からの最短経路距離を求める。",
+  "formulas": [
+    "d(v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)"
+  ],
+  "conditions": [
+    "有限グラフ、辺重みが非負、始点が頂点集合に属する",
+    "全頂点をキーに列挙、文字列頂点ID、辺重みは有限数"
+  ],
+  "assumptions": [
+    "計算中に辺重みは変わらない",
+    "抽象グラフと現実との対応は依頼元の仮定"
+  ],
+  "proof": {
+    "path": "proofs/MC-ALG-000001.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "経路・依存関係・状態遷移の非負コスト計算"
+  ],
+  "limitations": [
+    "負辺は非連結部分も含めて拒否",
+    "経路距離は一般に非対称で距離空間を保証しない",
+    "有理数算術のコストはビット長に依存。大規模用の性能保証なし。"
+  ],
+  "counterexamples": [
+    "s→a=2,s→b=5,b→a=-4でaを2として先に確定すると真の距離1を逃す"
+  ],
+  "examples": [
+    {
+      "description": "未到達頂点を含む有向グラフ",
+      "input": {
+        "graph": {
+          "A": {
+            "B": 2,
+            "C": 7
+          },
+          "B": {
+            "C": 1
+          },
+          "C": {},
+          "D": {}
+        },
+        "source": "A"
+      },
+      "expected": {
+        "distances": {
+          "A": "0",
+          "B": "2",
+          "C": "3",
+          "D": null
+        },
+        "previous": {
+          "A": null,
+          "B": "A",
+          "C": "B",
+          "D": null
+        }
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/core.py",
+    "symbol": "dijkstra",
+    "method": "有限のint/float入力をFractionで正確な有理数に変換。結果は有理数文字列。"
+  },
+  "related": [],
+  "applications": [
+    "交通・計算手順・情報経路など、非負加算コストとして表現できる場合"
+  ],
+  "sources": [
+    "MC-SRC-000003"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000001.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第001号で試験登録。AI自己点検、独立査読・形式証明なし。"
+    }
+  ]
+}

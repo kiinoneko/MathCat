@@ -1,0 +1,94 @@
+"""Versioned JSON CLI; no network service or automatic model selection."""
+import json
+import sys
+from jsonschema import ValidationError
+from .core import cauchy_schwarz, dijkstra, quadratic_potential
+from .registry import ROOT, read, validate_record, validate_schema
+
+METHODS = {
+    "cauchy_schwarz": ("MC-KN-000001", cauchy_schwarz, ["Hölderの不等式（未実装）"]),
+    "dijkstra": ("MC-ALG-000001", dijkstra, ["単位重みならBFS、負辺ありならBellman–Ford（いずれも未実装）"]),
+    "quadratic_potential": ("MC-MOD-000001", quadratic_potential, ["非対角正定値二次形式、非凸ポテンシャル（いずれも未実装）"]),
+}
+
+
+def envelope(request=None):
+    request = request if isinstance(request, dict) else {}
+    return {
+        "schema_version": "0.1.0",
+        "request_id": request.get("request_id") if isinstance(request.get("request_id"), str) else None,
+        "status": "invalid_input",
+        "method": request.get("method") if isinstance(request.get("method"), str) else None,
+        "knowledge_ids": [], "result": None, "conditions": [], "code_refs": [],
+        "verification_refs": [], "uncertainty": [], "limitations": [],
+        "alternatives": [], "errors": [],
+    }
+
+
+def error(response, status, message):
+    response.update(status=status, result=None, errors=[{"code": status, "message": message}])
+    validate_schema(response, ROOT / "interfaces/response.schema.json")
+    return response
+
+
+def handle(request):
+    response = envelope(request)
+    try:
+        validate_schema(request, ROOT / "interfaces/request.schema.json")
+    except ValidationError as exc:
+        return error(response, "invalid_input", exc.message)
+    if request["method"] not in METHODS:
+        return error(response, "unsupported_method", "手法が実装されていません")
+    identifier, function, alternatives = METHODS[request["method"]]
+    try:
+        record = read(ROOT / f"knowledge/records/{identifier}.json")
+        if record["verification"]["status"] != "verified":
+            raise ValueError("提供停止中の知識")
+        validate_record(record)
+    except (OSError, ValueError, KeyError, ValidationError) as exc:
+        return error(response, "verification_failed", str(exc))
+    try:
+        result = function(**request["data"])
+    except (TypeError, ValueError, OverflowError) as exc:
+        return error(response, "invalid_input", str(exc))
+    response.update(
+        status="ok", result=result, knowledge_ids=[identifier],
+        conditions=record["conditions"],
+        code_refs=[record["implementation"]["path"] + ":" + record["implementation"]["symbol"]],
+        verification_refs=[record["verification"]["record"]],
+        uncertainty=["入力のint/float値を有理数として厳密計算。十進小数の意図と二進float値の差、測定誤差は補正しない。",
+                     "依頼元contextは申告であり、実証的妥当性・因果関係は検証していない。"],
+        limitations=record["limitations"], alternatives=alternatives,
+    )
+    validate_schema(response, ROOT / "interfaces/response.schema.json")
+    return response
+
+
+def strict_loads(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    def constant(value):
+        raise ValueError("non-finite JSON constant: " + value)
+
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+
+
+def main():
+    try:
+        request = strict_loads(sys.stdin.read())
+    except (ValueError, RecursionError) as exc:
+        response = error(envelope(), "invalid_input", str(exc))
+    else:
+        response = handle(request)
+    print(json.dumps(response, ensure_ascii=False, indent=2, allow_nan=False))
+    return 0 if response["status"] == "ok" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

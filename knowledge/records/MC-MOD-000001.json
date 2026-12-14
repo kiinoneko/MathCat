@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-000001",
+  "kind": "model",
+  "name": "対角二次ポテンシャルによる概念的地形",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis",
+      "MC-TAX-optimization",
+      "MC-TAX-dynamics"
+    ],
+    "msc2020": [
+      "26",
+      "49",
+      "34"
+    ],
+    "granularity": "root"
+  },
+  "definition": "無次元状態の中心からの二乗偏差を正の重みで合成する説明用モデル。",
+  "formulas": [
+    "V(x)=\\frac12\\sum_iw_i(x_i-a_i)^2",
+    "\\nabla V=\\operatorname{diag}(w)(x-a)",
+    "\\frac{\\partial V}{\\partial w_i}=\\frac12(x_i-a_i)^2",
+    "F=-\\nabla V",
+    "x_i(t)=a_i+(x_i(0)-a_i)e^{-w_it}"
+  ],
+  "conditions": [
+    "x,a,wは同じ有限次元、全ての重みw_i>0",
+    "座標・重みは無次元化済み、wとaは定数、制約なし"
+  ],
+  "assumptions": [
+    "試験値x=(3,-1),a=(1,2),w=(2,4)は全て説明用の仮定",
+    "負の勾配による動きは数学的定義であり実際の行動法則ではない"
+  ],
+  "proof": {
+    "path": "proofs/MC-MOD-000001.md",
+    "method": "constructive"
+  },
+  "scope": [
+    "抽象的な偏差の可視化、感度計算、厳密凸最適化の基本例"
+  ],
+  "limitations": [
+    "実証なし。現実の因果関係や望ましい状態を保証しない",
+    "座標間の相互作用・非凸性・制約・不確実な動態は含まない",
+    "CLIは時間積分を実装していない"
+  ],
+  "counterexamples": [
+    "w_i=0で一意性を失い、w_i<0で下に非有界"
+  ],
+  "examples": [
+    {
+      "description": "仮定上の2次元地形",
+      "input": {
+        "x": [
+          3,
+          -1
+        ],
+        "center": [
+          1,
+          2
+        ],
+        "weights": [
+          2,
+          4
+        ]
+      },
+      "expected": {
+        "potential": "22",
+        "gradient": [
+          "4",
+          "-12"
+        ],
+        "weight_sensitivity": [
+          "2",
+          "9/2"
+        ],
+        "minimizer": [
+          "1",
+          "2"
+        ],
+        "minimum": "0"
+      }
+    }
+  ],
+  "implementation": {
+    "path": "implementations/core.py",
+    "symbol": "quadratic_potential",
+    "method": "有限のint/float入力をFractionで正確な有理数に変換。結果は有理数文字列。"
+  },
+  "related": [
+    "MC-KN-000001"
+  ],
+  "applications": [
+    "分野を限定しない概念的状態の表現。現実への適用時は規格化・重み・観測の検証が必要。"
+  ],
+  "sources": [
+    "MC-SRC-000004"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000001.json",
+    "empirical_status": "not_tested"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第001号で試験登録。AI自己点検、独立査読・形式証明なし。"
+    }
+  ]
+}
