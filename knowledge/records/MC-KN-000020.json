@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000020",
+  "kind": "theorem",
+  "name": "実数列の収束と極限の一意性",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis"
+    ],
+    "msc2020": [
+      "40",
+      "26"
+    ],
+    "granularity": "root"
+  },
+  "definition": "実数列が L に収束するとは、どんな正の誤差幅に対しても、ある番号以降の全ての項が L からその幅未満の距離に入ることである。 同一の実数列が二つの実数に収束するなら、その二つの値は一致する。",
+  "formulas": [
+    "\\left(\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N:\\ \\lvert x_n-L\\rvert<\\varepsilon\\right)\\ \\land\\ x_n\\to M\\ \\Longrightarrow\\ L=M"
+  ],
+  "conditions": [
+    "同じ添字列全体について、同じ実数の距離で比較する。L,M は有限の実数。"
+  ],
+  "assumptions": [
+    "絶対値の三角不等式と、異なる二実数の距離が正であることを使う。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000020.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "近似値の収束先の比較。"
+  ],
+  "limitations": [
+    "収束自体は別途示す必要がある。有限の観測から極限を断定できない。"
+  ],
+  "counterexamples": [
+    "二点間の距離も0とする擬距離では、一方に留まる定数列が両方へ収束する。実数列 (−1)ⁿ の偶数・奇数部分列の極限も全体の極限と混同できない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "数列 xₙ=1/n を n=1 から考える。",
+      "expected": "任意の ε>0 について N>1/ε を選ぶと n≥N で 1/n<ε。極限は0だけである。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000009",
+    "MC-KN-000007",
+    "MC-KN-000010"
+  ],
+  "applications": [
+    "繰り返し近似の行き先が一つに決まるか確かめたい。",
+    "同じ列に異なる極限を主張する二つの計算を検討したい。"
+  ],
+  "sources": [
+    "MC-SRC-000002"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000020.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
