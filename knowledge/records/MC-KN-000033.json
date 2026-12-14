@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000033",
+  "kind": "theorem",
+  "name": "逆三角不等式と基準点までの距離の変動",
+  "classification": {
+    "local": [
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "54"
+    ],
+    "granularity": "root"
+  },
+  "definition": "基準点 z を固定し、各点 x を z までの距離に写す。入力の距離を超えない範囲で出力が変化するとき、この写像を 1 リプシッツという。 基準点までの距離の差の絶対値は、二つの入力点の間の距離以下である。",
+  "formulas": [
+    "|d(x,z)-d(y,z)|\\le d(x,y)"
+  ],
+  "conditions": [
+    "x,y,z は同じ距離空間に属する。対称性と三角不等式を持つ擬距離でも成立する。"
+  ],
+  "assumptions": [
+    "有限値の距離を用いる。異点の分離性は証明に使わない。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000033.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "距離に基づく評価値の誤差上界、近傍検索の絞り込み。"
+  ],
+  "limitations": [
+    "距離差が小さいだけでは点同士の近さは言えない。原点から同じ距離の点が反対側にあり得る。"
+  ],
+  "counterexamples": [
+    "二点 x,y の向き付き費用を d(x,y)=1、d(y,x)=3、対角を0とする。z=x では左辺3、右辺1となる。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "実数直線の通常の距離で x=2、y=5、z=0。",
+      "expected": "距離差は |2−5|=3 で点間距離と一致する。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000007"
+  ],
+  "applications": [
+    "入力のずれが基準点までの距離に与える影響を抑えたい。",
+    "距離から連続な実数値関数を作りたい。"
+  ],
+  "sources": [
+    "MC-SRC-000002"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000033.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
