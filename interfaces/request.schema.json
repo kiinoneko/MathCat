@@ -373,6 +373,29 @@
                   "source"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "routes"
+                    ]
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph",
+                  "source"
+                ],
+                "additionalProperties": false
               }
             ]
           }

@@ -103,3 +103,13 @@ PCG64とfloat64による確率的近似。独立試行モデルの上界で、�
 単純無向の隣接行列で eigenvector は連結時の単位主固有ベクトル（非連結は null）。pagerank は減衰率0.85、一様再出発、孤立点から一様遷移。
 
 spectral はNumPy float64。密行列の直接法。順位は因果的な影響力を意味しない。 直接の接続数だけなら次数中心性。
+
+## 負閉路の影響範囲と最短経路復元（networks）
+
+[MC-ALG-000002](../knowledge/MC-ALG-000002.md) · [導出](../proofs/MC-ALG-000002.md) · [検査](../verification/records/MC-VER-000003.json)
+
+`op:routes graph:g source:s`
+
+始点 source と250点以下のグラフ。paths は有限な宛先ごとに最短路を一つ、unbounded は下限なしの頂点、distances は距離（未到達・下限なしは null）。
+
+有理数による厳密計算。同率経路の列挙はしない。 非負辺なら dijkstra。

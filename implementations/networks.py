@@ -73,6 +73,8 @@ def _floyd(g):
 
 def networks(op, graph, **data):
     g = _validate(graph)
+    if op == "routes":
+        return _routes(g, **data)
     if op in ("bfs", "dfs", "bellman_ford"):
         if set(data) != {"source"} or data["source"] not in g:
             raise ValueError("valid source required")
@@ -89,3 +91,36 @@ def networks(op, graph, **data):
     if op == "floyd_warshall":
         return {"distances": _floyd(g)}
     raise ValueError("unknown graph operation")
+
+
+def _routes(g, source):
+    if source not in g or len(g) > 250:
+        raise ValueError("valid source and at most 250 vertices required")
+    d = dict.fromkeys(g, inf)
+    d[source] = 0
+    for _ in range(len(g)-1):
+        old = d.copy()
+        for u in g:
+            if old[u] != inf:
+                for v, w in g[u].items():
+                    d[v] = min(d[v], old[u]+w)
+        if old == d:
+            break
+    # Seed all relaxable endpoints, then take their forward closure.
+    bad = {v for u in g if d[u] != inf for v, w in g[u].items() if d[u]+w < d[v]}
+    queue = deque(bad)
+    while queue:
+        for v in g[queue.popleft()]:
+            if v not in bad:
+                bad.add(v)
+                queue.append(v)
+    paths = {} if source in bad else {source: [source]}
+    queue = deque(paths)
+    while queue:
+        u = queue.popleft()
+        for v, w in g[u].items():
+            if v not in paths and v not in bad and d[u]+w == d[v]:
+                paths[v] = paths[u]+[v]
+                queue.append(v)
+    return {"paths": paths, "unbounded": sorted(bad),
+            "distances": {v: str(d[v]) if v in paths else None for v in g}}

@@ -36,3 +36,14 @@ class NetworksTests(unittest.TestCase):
         for g in ({}, {"a": {"b": 1}}, {"a": {"a": True}}, {"a": []}):
             with self.assertRaises(ValueError):
                 networks("adjacency", g)
+
+    def test_routes(self):
+        g = {"a": {"b": 1, "d": 2}, "b": {"c": -3}, "c": {"b": 1, "e": 0},
+             "d": {"f": -1}, "e": {}, "f": {}, "z": {"z": -1}}
+        r = networks("routes", g, source="a")
+        self.assertEqual(r["unbounded"], ["b", "c", "e"])
+        self.assertEqual(r["paths"]["f"], ["a", "d", "f"])
+        self.assertIsNone(r["distances"]["z"])
+        self.assertEqual(networks("routes", self.g, source="a")["distances"],
+                         networks("bellman_ford", self.g, source="a")["distances"])
+        self.assertEqual(networks("routes", {"a": {"a": -1}}, source="a")["paths"], {})

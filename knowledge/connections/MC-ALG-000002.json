@@ -1,9 +1,9 @@
 {
   "id": "MC-ALG-000002",
   "field": "グラフ理論",
-  "inputs": "頂点と有向辺、重み、探索時には始点、求める操作",
+  "inputs": "頂点と有向辺、重み、探索時には始点、求める操作 負閉路の影響範囲と最短経路復元 は op:routes graph:g source:s。",
   "problems": {
-    "path": "負の辺を許す単一始点距離か全点対の距離が必要。到達可能な負閉路に注意。",
+    "path": "負の辺を許す単一始点距離か全点対の距離が必要。到達可能な負閉路に注意。 負閉路の影響を受けない宛先への最短路を復元したい。",
     "structure": "連結性、到達範囲、探索順を調べる。"
   },
   "prerequisites": {},
@@ -13,7 +13,8 @@
   "generalizes": {},
   "specializes": {},
   "alternatives": [
-    "非負辺で一つの始点から経路復元も要るなら dijkstra。"
+    "非負辺で一つの始点から経路復元も要るなら dijkstra。",
+    "非負辺なら dijkstra。"
   ],
   "source_locators": {
     "MC-SRC-000006": "SciPy csgraph の探索・連結性・2種の最短路関数。導出は証明ファイル。"
