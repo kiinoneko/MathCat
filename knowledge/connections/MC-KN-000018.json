@@ -1,0 +1,20 @@
+{
+  "id": "MC-KN-000018",
+  "field": "整数論",
+  "inputs": "二つの整数と符号・零の扱い",
+  "problems": {
+    "structure": "二つの個数をともに割り切る最大単位を知りたい。"
+  },
+  "prerequisites": {
+    "MC-KN-000013": "正の約数の大小と整除による半順序を区別する。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "小さな整数なら素因数分解後に指数の小さい方を取ってもよい。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§8.2 最大公約数と Euclid のアルゴリズム。"
+  }
+}

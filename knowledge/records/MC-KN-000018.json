@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000018",
+  "kind": "theorem",
+  "name": "ユークリッドの互除法と最大公約数",
+  "classification": {
+    "local": [
+      "MC-TAX-algebra"
+    ],
+    "msc2020": [
+      "11"
+    ],
+    "granularity": "root"
+  },
+  "definition": "同時には零でない二整数の最大公約数は、両者を割り切る正の整数のうち最大のもの。 除数と余りへの置換は最大公約数を保ち、反復すると有限回で余りが零となる。",
+  "formulas": [
+    "a=qb+r,\\quad 0\\le r<b\\quad\\Longrightarrow\\quad\\gcd(a,b)=\\gcd(b,r)"
+  ],
+  "conditions": [
+    "整数 a≥0、b>0。符号付き入力は絶対値を取る。終了時の gcd(b,0) は b。"
+  ],
+  "assumptions": [
+    "整数の除法定理と、非負整数に無限に続く狭義減少列がないことを用いる。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000018.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "整数比の約分や共通の単位への分割。"
+  ],
+  "limitations": [
+    "実測小数にそのまま適用できない。零同士に規約で値を与える場合は別の定義になる。"
+  ],
+  "counterexamples": [
+    "両方が0だと全ての正整数が公約数になり、最大の正整数はない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "84 と30を取る。",
+      "expected": "(84,30) → (30,24) → (24,6) → (6,0)。最大公約数は6。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000012",
+    "MC-KN-000013"
+  ],
+  "applications": [
+    "二つの個数をともに割り切る最大単位を知りたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000018.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
