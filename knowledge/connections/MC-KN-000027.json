@@ -1,0 +1,21 @@
+{
+  "id": "MC-KN-000027",
+  "field": "統計学",
+  "inputs": "標本値、標本数、抽出設計と重複・依存の有無",
+  "problems": {
+    "uncertainty": "標本から母集団のばらつきを推定したい。",
+    "relation": "同じ値の並びで母量と標本推定の違いを確認したい。"
+  },
+  "prerequisites": {
+    "MC-KN-000005": "分散・共分散の定義と中心化を使う。一般の標本では有限二次モーメントを仮定。"
+  },
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "全母集団と各質量が既知なら probability の moments で母分散を求める。"
+  ],
+  "source_locators": {
+    "MC-SRC-000018": "Estimating Mean and Variance from Sample。標本平均を用いる分散推定の導出。"
+  }
+}
