@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000013",
+  "kind": "theorem",
+  "name": "半順序集合の最小元の一意性",
+  "classification": {
+    "local": [
+      "MC-TAX-discrete"
+    ],
+    "msc2020": [
+      "06"
+    ],
+    "granularity": "root"
+  },
+  "definition": "二項関係が反射的、反対称的、推移的なら半順序という。最小元は全ての元以下の元。極小元は自分より真に小さい元がない元である。 半順序集合の最小元は存在すればただ一つである。",
+  "formulas": [
+    "a,b\\in S,\\quad(\\forall x\\in S,\\ a\\preceq x\\land b\\preceq x)\\ \\Longrightarrow\\ a=b"
+  ],
+  "conditions": [
+    "同じ集合と同じ順序を使い、二つの最小元を仮定する。比較不能な対があってもよい。"
+  ],
+  "assumptions": [
+    "反射性は各元が自身以下、推移性は二つの比較の連結、反対称性は両方向で比較が成立すると二元が等しいことを要求する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000013.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "依存関係や包含関係での最小候補の判定。"
+  ],
+  "limitations": [
+    "最小元の存在も、極小元の一意性もこの主張だけからは従わない。"
+  ],
+  "counterexamples": [
+    "空集合を除くと {1} と {2} は両方とも極小で最小元はない。また二元の全ての対を関係づけると反対称性が失われ、二元とも最小になる。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "集合族 {∅,{1},{2}} を包含で比較する。",
+      "expected": "空集合は全ての元に含まれる唯一の最小元。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000008",
+    "MC-KN-000009"
+  ],
+  "applications": [
+    "全候補以下の元と、これ以上小さくできない元を区別したい。",
+    "比較不能な候補を含む選択肢で最小元を確認したい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000013.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
