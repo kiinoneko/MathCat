@@ -163,3 +163,13 @@ program はSciPy HiGHS float64。各次元300以下、非零係数の絶対値�
 costs は行が候補、列が最小化する目的。weights は全て正。efficient は非支配行、selected は重み付き合計 scores が最小の行。添字は0始まりで同値を保持。
 
 有理数による厳密計算。300候補以下。選好重みの根拠と単位調整は依頼元で確認する。 連続な線形目的の加重和なら program。
+
+## 非多項式の勾配・ヤコビ行列・ヘッセ行列（differential）
+
+[MC-KN-000023](../knowledge/MC-KN-000023.md) · [導出](../proofs/MC-KN-000023.md) · [検査](../verification/records/MC-VER-000023.json)
+
+`function:sin/cos/exp a:m b:v point:v`
+
+点 point で Ax+b の各成分に同じ sin, cos, exp を適用。values が値、jacobian の各行が成分勾配、hessians が各成分の二階微分。
+
+SymPyの記号式を表示用に返す。各次元12以下。角度はラジアン。任意の式は受理しない。 多項式なら calculus。

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.1.0",
   "id": "MC-KN-000023",
   "kind": "theorem",
   "name": "微分可能な曲線に沿う連鎖律",
@@ -14,7 +14,8 @@
   },
   "definition": "全微分とは増分を一次の線形写像と、増分の長さに比べて無視できる剰余とに分けること。実数値関数のその線形写像は勾配との内積で表す。 曲線に沿う関数値の変化率は、その点の勾配と曲線の速度の内積になる。",
   "formulas": [
-    "(f\\circ\\gamma)^{\\prime}(t)=\\nabla f(\\gamma(t))\\cdot\\gamma^{\\prime}(t)"
+    "(f\\circ\\gamma)^{\\prime}(t)=\\nabla f(\\gamma(t))\\cdot\\gamma^{\\prime}(t)",
+    "F_i=f(a_i^Tx+b_i),\\quad \\nabla F_i=f^\\prime a_i,\\quad H_i=f^{\\prime\\prime}a_i a_i^T"
   ],
   "conditions": [
     "γ は開区間から実有限次元空間への曲線で t で微分可能。f は γ(t) の開近傍で定義され、その点で全微分可能。"
@@ -27,22 +28,57 @@
     "method": "analytic"
   },
   "scope": [
-    "移動に伴う局所変化と感度の合成。"
+    "移動に伴う局所変化と感度の合成。",
+    "非多項式の勾配・ヤコビ行列・ヘッセ行列。点 point で Ax+b の各成分に同じ sin, cos, exp を適用。values が値、jacobian の各行が成分勾配、hessians が各成分の二階微分。"
   ],
   "limitations": [
-    "偏微分が存在するだけで全微分可能とは限らない。"
+    "偏微分が存在するだけで全微分可能とは限らない。",
+    "各次元12以下。角度はラジアン。任意の式は受理しない。"
   ],
   "counterexamples": [
     "f(x,y)=xy/(x²+y²) を原点で0と定めると原点で両偏微分は0。しかし γ(t)=(t,t) 上では t≠0 で1/2となり原点で不連続。"
   ],
   "examples": [
     {
-      "description": "条件を満たす例",
-      "input": "f(x,y)=xy、γ(t)=(t,t²)、t=2。",
-      "expected": "勾配 (4,2) と速度 (1,4) の内積は12。合成した t³ の導関数も12。"
+      "description": "非多項式の勾配・ヤコビ行列・ヘッセ行列",
+      "input": {
+        "function": "sin",
+        "a": [
+          [
+            2
+          ]
+        ],
+        "b": [
+          0
+        ],
+        "point": [
+          0
+        ]
+      },
+      "expected": {
+        "values": [
+          "0"
+        ],
+        "jacobian": [
+          [
+            "2"
+          ]
+        ],
+        "hessians": [
+          [
+            [
+              "0"
+            ]
+          ]
+        ]
+      }
     }
   ],
-  "implementation": null,
+  "implementation": {
+    "path": "implementations/differential.py",
+    "symbol": "differential",
+    "method": "SymPyの記号式を表示用に返す。"
+  },
   "related": [
     "MC-KN-000004",
     "MC-MOD-000001",
@@ -65,6 +101,11 @@
       "date": "2026-12-15",
       "version": "0.1.0",
       "change": "第003号の初期登録。定義と証明を点検。"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "0.2.1",
+      "change": "第004号 非多項式の勾配・ヤコビ行列・ヘッセ行列"
     }
   ]
 }

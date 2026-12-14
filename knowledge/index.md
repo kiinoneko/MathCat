@@ -8,7 +8,7 @@
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
 | [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
-| [変化を分析する](problems/change.md) | 13 | 3 | `change` |
+| [変化を分析する](problems/change.md) | 13 | 4 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
@@ -48,7 +48,7 @@
 | 組合せ数学 | [二項定理と部分集合の数](relations.md#mc-kn-000019) | 理論のみ |
 | 極限 | [実数列の収束と極限の一意性](relations.md#mc-kn-000020) | 理論のみ |
 | 級数 | [実等比級数の収束条件と残差](relations.md#mc-kn-000022) | 理論のみ |
-| 多変数解析 | [微分可能な曲線に沿う連鎖律](relations.md#mc-kn-000023) | 理論のみ |
+| 多変数解析 | [微分可能な曲線に沿う連鎖律](relations.md#mc-kn-000023) | `differential` |
 | 多変数解析 | [対角二次ポテンシャルによる概念的地形](relations.md#mc-mod-000001) | `quadratic_potential` |
 | 微分方程式 | [定係数の一階線形初期値問題と解の一意性](relations.md#mc-kn-000024) | 理論のみ |
 | ベクトル解析 | [勾配場の線積分と経路独立性](relations.md#mc-kn-000025) | 理論のみ |

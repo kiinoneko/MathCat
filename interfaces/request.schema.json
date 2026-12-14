@@ -1196,6 +1196,47 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "differential"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "function": {
+                "enum": [
+                  "sin",
+                  "cos",
+                  "exp"
+                ]
+              },
+              "a": {
+                "$ref": "#/$defs/matrix"
+              },
+              "b": {
+                "$ref": "#/$defs/vector"
+              },
+              "point": {
+                "$ref": "#/$defs/vector"
+              }
+            },
+            "required": [
+              "function",
+              "a",
+              "b",
+              "point"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {
