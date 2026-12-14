@@ -1237,6 +1237,47 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "integral"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "function": {
+                "enum": [
+                  "sin",
+                  "cos",
+                  "exp"
+                ]
+              },
+              "a": {
+                "type": "number"
+              },
+              "b": {
+                "type": "number"
+              },
+              "steps": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "function",
+              "a",
+              "b",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {

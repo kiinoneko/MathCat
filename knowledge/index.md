@@ -8,7 +8,7 @@
 |---|---:|---:|---|
 | [構造を把握する](problems/structure.md) | 13 | 4 | `structure` |
 | [関係性を測定する](problems/relation.md) | 9 | 7 | `relation` |
-| [変化を分析する](problems/change.md) | 13 | 4 | `change` |
+| [変化を分析する](problems/change.md) | 13 | 5 | `change` |
 | [不確実性を評価する](problems/uncertainty.md) | 7 | 4 | `uncertainty` |
 | [経路を探索する](problems/path.md) | 3 | 2 | `path` |
 | [最適解を求める](problems/optimum.md) | 7 | 5 | `optimum` |
@@ -28,7 +28,7 @@
 | 線形代数学 | [有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002) | `linear` |
 | 線形代数学 | [線形写像の階数・零化次数定理](relations.md#mc-kn-000015) | `linear_system` |
 | 微分積分学 | [多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定](relations.md#mc-kn-000004) | `calculus` |
-| 微分積分学 | [連続関数の積分と微分の基本定理](relations.md#mc-kn-000021) | 理論のみ |
+| 微分積分学 | [連続関数の積分と微分の基本定理](relations.md#mc-kn-000021) | `integral` |
 | 確率論 | [有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005) | `probability` |
 | 確率論 | [有限分割による全確率の公式](relations.md#mc-kn-000026) | 理論のみ |
 | 数理最適化 | [目的関数と制約・凸性・線形計画法・二次目的の勾配降下法](relations.md#mc-kn-000006) | `optimization` |

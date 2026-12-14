@@ -173,3 +173,13 @@ costs は行が候補、列が最小化する目的。weights は全て正。eff
 点 point で Ax+b の各成分に同じ sin, cos, exp を適用。values が値、jacobian の各行が成分勾配、hessians が各成分の二階微分。
 
 SymPyの記号式を表示用に返す。各次元12以下。角度はラジアン。任意の式は受理しない。 多項式なら calculus。
+
+## 記号積分・台形則・打切り誤差（integral）
+
+[MC-KN-000021](../knowledge/MC-KN-000021.md) · [導出](../proofs/MC-KN-000021.md) · [検査](../verification/records/MC-VER-000021.json)
+
+`function:sin/cos/exp a:f b:f steps:i`
+
+sin, cos, exp、−100≤a<b≤100、等分数 steps は1〜10万。primitive は原始関数の一つ、exact は定積分、estimate は台形近似、error は厳密式の数値化との差の絶対値、truncation_bound は理論上界の近似。
+
+原始関数は記号計算、台形則はfloat64。丸め誤差を上界に含めない。 原始関数の両端差で照合。
