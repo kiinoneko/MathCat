@@ -63,3 +63,13 @@ SciPy float64。密度は点確率ではない。極端な裾で0や1に丸ま�
 x は応答、design は切片を除く説明変数（観測ごとに1行）。切片を自動追加し列独立・残差自由度正を要求。coefficients は切片から順に係数、残差 residuals、てこ比 leverage、条件数 condition、決定係数 r2（定数応答は null）を返す。
 
 回帰はNumPy float64。最大1万行128変数。因果や外挿性能は保証しない。回帰の計算自体には正規性不要。 共線性があれば least_squares で最小ノルム解を検討。
+
+## ベルヌーイ型モンテカルロと推定誤差（monte_carlo）
+
+[MC-KN-000029](../knowledge/MC-KN-000029.md) · [導出](../proofs/MC-KN-000029.md) · [検査](../verification/records/MC-VER-000029.json)
+
+`p:f n:i seed:i epsilon:f`
+
+確率 p、試行数 n（1〜百万）、符号なし64ビット種、正の許容誤差。hits は成功数、estimate は比率、standard_error は理論標準誤差、bound は絶対誤差が許容値以上となる確率の理論上界。
+
+PCG64とfloat64による確率的近似。独立試行モデルの上界で、特定の擬似乱数列への保証ではない。 既知の成功確率なら二項分布で直接評価。

@@ -917,6 +917,43 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "monte_carlo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "p": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "epsilon": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "p",
+              "n",
+              "seed",
+              "epsilon"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
     }
   ],
   "$defs": {
