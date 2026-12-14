@@ -18,7 +18,14 @@ def render(record):
     for key, label in LABELS.items():
         lines.extend([f"## {label}", ""])
         value = record[key]
-        if key == "formulas":
+        if key == "implementation" and value is None:
+            lines.append("文献・証明のみ。計算サービスには未実装。")
+        elif key == "proof" and record["implementation"] is None:
+            lines.append(f"[証明と導出](../{value['path']})")
+        elif key == "examples" and record["implementation"] is None:
+            for case in value:
+                lines.extend([f"**{case['description']}**", "", case["input"], "", case["expected"]])
+        elif key == "formulas":
             lines.extend("$$\n" + formula + "\n$$\n" for formula in value)
         elif isinstance(value, str):
             lines.append(value)
@@ -29,6 +36,9 @@ def render(record):
         else:
             lines.extend(["```json", json.dumps(value, ensure_ascii=False, indent=2), "```"])
         lines.append("")
+    if record["implementation"] is None:
+        lines.extend([f"[関連と出典の詳細](connections/{record['id']}.json) · "
+                      f"[検証記録](../{record['verification']['record']})", ""])
     return "\n".join(lines)
 
 

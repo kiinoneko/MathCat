@@ -1,0 +1,18 @@
+{
+  "id": "MC-ALG-000001",
+  "field": "グラフ理論",
+  "inputs": "全頂点を含む有向隣接表、各辺の非負費用、始点",
+  "problems": {
+    "path": "一つの出発点から各点までの最小費用と経路を復元したい。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "負辺があれば networks の bellman_ford、全点対なら floyd_warshall。"
+  ],
+  "source_locators": {
+    "MC-SRC-000003": "MIT 6.006 Lecture 13 pp.1–4"
+  }
+}

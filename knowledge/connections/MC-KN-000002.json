@@ -1,0 +1,22 @@
+{
+  "id": "MC-KN-000002",
+  "field": "線形代数学",
+  "inputs": "行列と演算名、必要に応じて右辺または第2の行列・ベクトル",
+  "problems": {
+    "structure": "ベクトルの合成、連立方程式や固有方向を調べる。",
+    "relation": "同じ座標系で二つのベクトルの内積を取る。",
+    "space": "座標を行列で変換する。"
+  },
+  "prerequisites": {},
+  "derived_from": {
+    "MC-KN-000001": "標準2ノルムの三角不等式で交差項を評価。"
+  },
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "特異な系の自由度には階数・零化次数を調べる。"
+  ],
+  "source_locators": {
+    "MC-SRC-000005": "SymPy Matrix の dot, norm, det, eigenvects, LUsolve"
+  }
+}

@@ -45,8 +45,9 @@ def validate_record(record, root=ROOT):
     sources = read(root / "sources/catalog.json")["sources"]
     if not set(record["sources"]) <= {s["id"] for s in sources}:
         raise ValueError("missing source")
-    for field in ("proof", "implementation"):
-        local_path(root, record[field]["path"])
+    local_path(root, record["proof"]["path"])
+    if record["implementation"] is not None:
+        local_path(root, record["implementation"]["path"])
     for related in record["related"]:
         if related == record["id"]:
             raise ValueError("self reference")
@@ -57,7 +58,13 @@ def validate_record(record, root=ROOT):
         validate_schema(audit, root / "verification/record.schema.json")
         if audit["result"] != "pass" or record["id"] not in audit["target_ids"]:
             raise ValueError("verification does not cover record")
-        required = {f"knowledge/records/{record['id']}.json", record["proof"]["path"], record["implementation"]["path"]}
+        required = {f"knowledge/records/{record['id']}.json", record["proof"]["path"]}
+        if record["implementation"] is not None:
+            required.add(record["implementation"]["path"])
+        else:
+            required.update({f"knowledge/connections/{record['id']}.json",
+                             f"knowledge/{record['id']}.md", "sources/catalog.json",
+                             "governance/connection.schema.json", "governance/knowledge.schema.json"})
         if not required <= set(audit["artifacts"]):
             raise ValueError("incomplete verification hashes")
         for name, expected in audit["artifacts"].items():
@@ -94,6 +101,8 @@ def validate_repository(root=ROOT):
             raise ValueError("ID kind mismatch")
         seen.add(rec["id"])
         validate_record(rec, root)
+    from .explore import check_connections
+    check_connections(root)
     return len(records)
 
 

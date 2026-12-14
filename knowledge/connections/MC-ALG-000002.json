@@ -1,0 +1,19 @@
+{
+  "id": "MC-ALG-000002",
+  "field": "グラフ理論",
+  "inputs": "頂点と有向辺、重み、探索時には始点、求める操作",
+  "problems": {
+    "path": "負の辺を許す単一始点距離か全点対の距離が必要。到達可能な負閉路に注意。",
+    "structure": "連結性、到達範囲、探索順を調べる。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "非負辺で一つの始点から経路復元も要るなら dijkstra。"
+  ],
+  "source_locators": {
+    "MC-SRC-000006": "SciPy csgraph の探索・連結性・2種の最短路関数。導出は証明ファイル。"
+  }
+}

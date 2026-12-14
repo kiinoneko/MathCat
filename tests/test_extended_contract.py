@@ -10,6 +10,9 @@ class ExtendedContract(unittest.TestCase):
         base = read(ROOT / "interfaces/examples/dijkstra.request.json")
         for path in (ROOT / "knowledge/records").glob("*.json"):
             rec = read(path)
+            if rec["implementation"] is None:
+                self.assertEqual(rec["schema_version"], "0.2.0")
+                continue
             data = dict(rec["examples"][0]["input"], extra=0)
             request = dict(base, method=rec["implementation"]["symbol"], data=data)
             with self.subTest(method=request["method"]), self.assertRaises(ValidationError):

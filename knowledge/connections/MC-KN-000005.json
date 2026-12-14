@@ -1,0 +1,21 @@
+{
+  "id": "MC-KN-000005",
+  "field": "確率論",
+  "inputs": "事象確率または尤度・事前確率、母量にはデータ列と質量",
+  "problems": {
+    "uncertainty": "条件付き確率、ベイズ更新や有限分布のばらつきを求める。",
+    "relation": "二つの量が一緒に変動する度合いを共分散と相関で測る。"
+  },
+  "prerequisites": {},
+  "derived_from": {
+    "MC-KN-000001": "中心化ベクトルを質量の平方根で重み付けし相関の上限を得る。"
+  },
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "標本からの母分散推定には抽出条件を確認し不偏分散を使う。"
+  ],
+  "source_locators": {
+    "MC-SRC-000008": "SymPy stats の P, E, variance, covariance, correlation"
+  }
+}

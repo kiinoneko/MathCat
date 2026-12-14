@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat connections 0.1.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MC-(KN|MOD|ALG)-[0-9]{6}$"
+    },
+    "field": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "inputs": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "problems": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "structure",
+          "relation",
+          "change",
+          "uncertainty",
+          "path",
+          "optimum",
+          "space",
+          "logic"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1
+    },
+    "prerequisites": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^MC-(KN|MOD|ALG)-[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^MC-(KN|MOD|ALG)-[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "generalizes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^MC-(KN|MOD|ALG)-[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "specializes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^MC-(KN|MOD|ALG)-[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_locators": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^MC-SRC-[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "id",
+    "field",
+    "inputs",
+    "problems",
+    "prerequisites",
+    "derived_from",
+    "generalizes",
+    "specializes",
+    "alternatives",
+    "source_locators"
+  ],
+  "additionalProperties": false
+}

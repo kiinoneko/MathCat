@@ -1,0 +1,22 @@
+{
+  "id": "MC-MOD-000001",
+  "field": "多変数解析",
+  "inputs": "無次元の状態・中心・正の重みと、尺度を選んだ理由",
+  "problems": {
+    "change": "重みの変更に対する高さの感度を求める。",
+    "space": "仮定した目標からの偏差を概念的な地形で表す。",
+    "optimum": "相互作用や制約のない二次地形の最小点を得る。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {
+    "MC-KN-000004": "勾配・ヘッセ行列は対角二次多項式の場合に限定。"
+  },
+  "alternatives": [
+    "座標間の相互作用を取り込むときは optimization の quadratic。"
+  ],
+  "source_locators": {
+    "MC-SRC-000004": "内部導出 MC-MOD-000001。現実の適合性は未検証。"
+  }
+}

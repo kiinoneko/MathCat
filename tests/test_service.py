@@ -16,6 +16,9 @@ class ServiceContract(unittest.TestCase):
         self.assertEqual(handle(self.request), read(ROOT / "interfaces/examples/dijkstra.response.json"))
         for path in (ROOT / "knowledge/records").glob("*.json"):
             record = read(path)
+            if record["implementation"] is None:
+                self.assertEqual(record["schema_version"], "0.2.0")
+                continue
             for example in record["examples"]:
                 request = copy.deepcopy(self.request)
                 request.update(method=record["implementation"]["symbol"], data=example["input"])

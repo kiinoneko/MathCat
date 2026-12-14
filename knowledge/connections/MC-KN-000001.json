@@ -1,0 +1,18 @@
+{
+  "id": "MC-KN-000001",
+  "field": "線形代数学",
+  "inputs": "同じ次元の実ベクトル2本",
+  "problems": {
+    "relation": "内積の大きさの上限を知りたい。約束した尺度で評価する。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "角度そのものが必要なら非零ベクトルの余弦類似度。"
+  ],
+  "source_locators": {
+    "MC-SRC-000002": "Lebl, Lemma 7.1.4"
+  }
+}

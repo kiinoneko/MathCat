@@ -1,0 +1,19 @@
+{
+  "id": "MC-KN-000004",
+  "field": "微分積分学",
+  "inputs": "多項式の各項の係数・多重指数、評価点、展開次数",
+  "problems": {
+    "change": "複数変数の局所感度や曲率を調べる。",
+    "optimum": "制約なしの停留点で二次項が極値を判定できるか調べる。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "退化点は高次の項や方向別評価を使う。"
+  ],
+  "source_locators": {
+    "MC-SRC-000007": "SymPy の Poly.diff、hessian 等。極値の判定は内部導出。"
+  }
+}

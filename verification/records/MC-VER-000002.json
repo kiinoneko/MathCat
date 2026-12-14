@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "内積展開、消去と符号、特性式・重根の核を点検。",
   "source_check": "SymPy 1.14.0 Matrix API Matrix.dot, norm, det, eigenvects, LUsolve（配布版参照、歴史的原著未確認）",
-  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。",
+  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -34,10 +34,11 @@
     "knowledge/records/MC-KN-000002.json": "0f060648adde7919dd8174d887aae837585e1381705d7a1335e39dd5159f9626",
     "proofs/MC-KN-000002.md": "a52ef6424d3e15a9e925ef9649ce59967005719d5d0aec47d6898141676fc7c8",
     "requirements-dev.txt": "b4f108fe00b1e335b474d6fd50a20976fd5b30b41faa21d0d07ed86fb1cbbc0d",
-    "sources/catalog.json": "8fb565dfce4d10e70651c3ade503b06b2357f1d293b89493093ff2a8b2c43ca4",
+    "sources/catalog.json": "63a841e49c480dee66b71857903ddd42e5ade37c742e5b7d48777cd9b30ce535",
     "tests/test_linear.py": "fbfd6519bb5648293f4a128db764935730cc0a387113d33a6dcc6047dc82c37f",
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
     "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
-    "tests/test_extended_contract.py": "4774df0e5eda43528820a9e6c7e693f38645c7bb00044cba80cb99c96209dbdb"
+    "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
+    "knowledge/connections/MC-KN-000002.json": "3160a89c8db5dc0f1fd1e01c2d81472203338a6c5681576a49effaab71865477"
   }
 }

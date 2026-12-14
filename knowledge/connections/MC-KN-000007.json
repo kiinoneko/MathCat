@@ -1,0 +1,22 @@
+{
+  "id": "MC-KN-000007",
+  "field": "距離空間",
+  "inputs": "2点の座標と尺度・指数・重み、または有限集合の距離候補表",
+  "problems": {
+    "relation": "点の隔たりを測定したい。",
+    "space": "距離公理を満たすか、異なる状態が距離ゼロになるかを調べる。",
+    "logic": "表の非対称性や三角不等式の違反を検出する。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {
+    "MC-KN-000002": "2ノルムによる距離は p=2、全重み1の特殊例。"
+  },
+  "specializes": {},
+  "alternatives": [
+    "向きを保つ必要があれば有向グラフの費用で表す。"
+  ],
+  "source_locators": {
+    "MC-SRC-000010": "SciPy spatial.distance の euclidean, cityblock, minkowski と表検査の仕様。三角不等式は独自判定。"
+  }
+}

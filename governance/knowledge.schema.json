@@ -1,10 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MathCat knowledge record v0.1.0",
+  "title": "MathCat knowledge records 0.1.0 / 0.2.0",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "enum": [
+        "0.1.0",
+        "0.2.0"
+      ]
     },
     "id": {
       "type": "string",
@@ -152,27 +155,14 @@
       }
     },
     "implementation": {
-      "type": "object",
-      "properties": {
-        "path": {
-          "type": "string",
-          "minLength": 1
+      "oneOf": [
+        {
+          "$ref": "#/$defs/callable"
         },
-        "symbol": {
-          "type": "string",
-          "minLength": 1
-        },
-        "method": {
-          "type": "string",
-          "minLength": 1
+        {
+          "type": "null"
         }
-      },
-      "required": [
-        "path",
-        "symbol",
-        "method"
-      ],
-      "additionalProperties": false
+      ]
     },
     "related": {
       "type": "array",
@@ -307,6 +297,74 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "0.1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "implementation": {
+            "$ref": "#/$defs/callable"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "implementation": {
+            "type": "null"
+          },
+          "kind": {
+            "enum": [
+              "theorem",
+              "definition"
+            ]
+          },
+          "examples": {
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "expected": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
     }
-  ]
+  ],
+  "$defs": {
+    "callable": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "symbol",
+        "method"
+      ],
+      "additionalProperties": false
+    }
+  }
 }
