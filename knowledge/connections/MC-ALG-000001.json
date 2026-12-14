@@ -6,7 +6,9 @@
     "path": "一つの出発点から各点までの最小費用と経路を復元したい。"
   },
   "prerequisites": {},
-  "derived_from": {},
+  "derived_from": {
+    "MC-KN-000012": "確定した頂点の個数について帰納し、次の取り出しでも距離が最短であることを示す。"
+  },
   "generalizes": {},
   "specializes": {},
   "alternatives": [

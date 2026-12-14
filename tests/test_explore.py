@@ -54,3 +54,17 @@ class SelectionTests(unittest.TestCase):
         record["implementation"] = dict(path="fake", symbol="fake", method="fake")
         with self.assertRaises(ValidationError):
             validate_schema(record, schema)
+
+    def test_broader_narrower_and_dependencies(self):
+        entries = {row["id"]: row for row in explore()}
+        self.assertIn("MC-KN-000026", entries["MC-KN-000005"]["generalizations"])
+        self.assertIn("MC-MOD-000001", entries["MC-KN-000004"]["specializations"])
+        self.assertIn("MC-KN-000025", entries["MC-KN-000023"]["derivations"])
+        self.assertIn("MC-KN-000021", entries["MC-KN-000025"]["derived_from"])
+
+    def test_problem_search_separates_population_from_estimation(self):
+        rows = explore("uncertainty")
+        self.assertIn("MC-KN-000027", {r["id"] for r in rows if r["method"] is None})
+        self.assertIn("probability", {r["method"] for r in rows})
+        self.assertNotIn("MC-KN-000027", {r["id"] for r in explore(implemented=True)})
+        self.assertTrue(all(explore(key) for key in read(ROOT / "knowledge/problems.json")))

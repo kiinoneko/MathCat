@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "直接代入で存在を示し、零解を失わず一意性を確認。",
   "source_check": "MC-SRC-000016 §6.8 指数成長・減衰。任意の実初期値と一意性は積の微分から導出。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。",
+  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
@@ -22,7 +22,7 @@
     "knowledge/records/MC-KN-000024.json": "3704b956ee88c3896ad77a8d6c01460a17af9740ceb24e6ffc5a9d3586bf6eaf",
     "knowledge/MC-KN-000024.md": "6423316320a6012be8c8c728acda853e7a40053721f1f9ea5063e70c40f41ff0",
     "proofs/MC-KN-000024.md": "97f76dd75ca095ad0f27f60c75d2f8fc1803d91b5b0049b8dfb84683c28cc742",
-    "knowledge/connections/MC-KN-000024.json": "2fbdc99605e89b57314d5d586555a35b15b1e208bf718af2f6e8ea37daccfac4",
+    "knowledge/connections/MC-KN-000024.json": "f6922073690133ba5168780d4ebfca5acc18062042d7c24ffb8b2231b4d9a19e",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
     "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
@@ -32,8 +32,8 @@
     "taxonomy/msc2020-crosswalk.json": "2088d87fc26e44c5bfdf879caa2d856ed04eea75b70b0e8e73e09bdf393b1926",
     "implementations/registry.py": "f1a04812549a11081bb09a95d489129a6222c4d74760fece344f20bec9d48163",
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
-    "implementations/explore.py": "4cca7a177e58eda797bd2979de7ab6e6453256583b416d94c7cf101525148f7b",
+    "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "9d5e9d9205555bc4d79f8a34587d80b1a64053e4d62356a6f48b5d3ad7632d42"
+    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84"
   }
 }

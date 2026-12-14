@@ -10,7 +10,7 @@
   "independent_review": false,
   "proof_check": "KN: y=0と非零の分岐、平方和展開、等号条件、不定値形式の反例を確認。ALG: 暫定距離の上界、不変条件、非負辺による最小確定、未到達、0閉路、停止性を確認。MOD: 平方和の最小点、勾配・Hessian・重み感度、勾配流の解析解と一意性を直接導出し、重み0/負の反例を確認。形式証明ではない。",
   "source_check": "MSC2020公式PDF p.1の63コード、Lebl Basic Analysis I v5.4 Lemma 7.1.4、MIT 6.006 Spring 2020 Lecture 13 pp.1–4を閲覧照合。歴史的原著は未確認と明示。モデルは内部の独自導出で、現実の裏付け資料はない。",
-  "implementation_check": "Cauchy–Schwarzを625組の2次元整数ベクトルでLagrange恒等式と照合。Dijkstraを固定seedの40グラフ×5始点でFloyd–Warshallと照合し経路も復元。二次関数の勾配を中心差分、重み感度を厳密差分で照合。境界・不正入力の拒否を確認。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
+  "implementation_check": "Cauchy–Schwarzを625組の2次元整数ベクトルでLagrange恒等式と照合。Dijkstraを固定seedの40グラフ×5始点でFloyd–Warshallと照合し経路も復元。二次関数の勾配を中心差分、重み感度を厳密差分で照合。境界・不正入力の拒否を確認。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -70,12 +70,12 @@
     "verification/standard.md": "82a3ac96fcd7d3f093e52c110c8467b7439e40f2fa209531788d191a06eeeae3",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
     "governance/connection.schema.json": "5f836385f4ce0bad6493371be8be5aafb07c7c15832cffe8d674dfa84cfb292b",
-    "implementations/explore.py": "4cca7a177e58eda797bd2979de7ab6e6453256583b416d94c7cf101525148f7b",
-    "knowledge/connections/MC-ALG-000001.json": "9eb920f23505c23db6f00d10c74af84e7de62c75b0d06a6cd9e46c4e5e44594c",
+    "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
+    "knowledge/connections/MC-ALG-000001.json": "1f343e4152eabdeb62e11457a84864fb9d25773b368f90894986aa923fddee23",
     "knowledge/connections/MC-KN-000001.json": "7631e7758ec4a37ab29149083c6aee5d30c600e4f8a3e605b689a52a55222168",
     "knowledge/connections/MC-MOD-000001.json": "9c9834d77f7a3d825020f92984884f41b2fa7670859e31d31b95809acbd69841",
     "knowledge/problems.json": "5f61fec8f5eeb18143b8763db14c5d4891b91ed889b728dc6e4506d76f0c9f49",
-    "tests/test_explore.py": "9d5e9d9205555bc4d79f8a34587d80b1a64053e4d62356a6f48b5d3ad7632d42",
+    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1"
   }
 }

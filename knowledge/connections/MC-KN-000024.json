@@ -5,7 +5,9 @@
   "problems": {
     "change": "一定の割合で変化する量の将来値を式で求めたい。"
   },
-  "prerequisites": {},
+  "prerequisites": {
+    "MC-KN-000023": "指数関数と一次式の合成の微分が積分因子の計算に必要。"
+  },
   "derived_from": {},
   "generalizes": {},
   "specializes": {},

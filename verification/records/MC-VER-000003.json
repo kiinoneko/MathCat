@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "探索の閉包、辺数と中継点による帰納、負閉路検出を点検。",
   "source_check": "SciPy 1.17.0 scipy.sparse.csgraph breadth_first_order, depth_first_order, connected_components, bellman_ford, floyd_warshall（配布版参照、歴史的原著未確認）",
-  "implementation_check": "探索順・連結性・負閉路と2法の一致、非負時のDijkstra照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。",
+  "implementation_check": "探索順・連結性・負閉路と2法の一致、非負時のDijkstra照合。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -40,6 +40,6 @@
     "implementations/README.md": "ace02695c46f271b4e69bcec54db1b924b7b36809698fe63bef7fea1e1cfc940",
     "interfaces/README.md": "a6ec976b6680cdb892b6ba49f9437f931804f167dc9bb11119d724250ba703d8",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
-    "knowledge/connections/MC-ALG-000002.json": "113c538128c662621a22df10a95a932e728b2f0abbe67b5b95d0da7a20ab0720"
+    "knowledge/connections/MC-ALG-000002.json": "572cf580c84c6b1b5e3990bda961b7842084503e194a365e18ea73485e775bf0"
   }
 }

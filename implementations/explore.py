@@ -5,7 +5,7 @@ from graphlib import TopologicalSorter
 from .registry import ROOT, read, validate_schema
 
 INVERSE = {"prerequisites": "required_by", "derived_from": "derivations",
-           "generalizes": "specializations", "specializes": "generalizations"}
+           "generalizes": "generalizations", "specializes": "specializations"}
 
 
 def load_index(root=ROOT):

@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "位置集合と積の選択の対応、空積と非可換の境界を確認。",
   "source_check": "MC-SRC-000011 §14.5、定理14.6.4（二項定理）。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。",
+  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
@@ -32,8 +32,8 @@
     "taxonomy/msc2020-crosswalk.json": "2088d87fc26e44c5bfdf879caa2d856ed04eea75b70b0e8e73e09bdf393b1926",
     "implementations/registry.py": "f1a04812549a11081bb09a95d489129a6222c4d74760fece344f20bec9d48163",
     "implementations/render.py": "0a9408b867f3adae45b4c6e35c28a32aa53b5e657010468190a7f41a83bbebd7",
-    "implementations/explore.py": "4cca7a177e58eda797bd2979de7ab6e6453256583b416d94c7cf101525148f7b",
+    "implementations/explore.py": "04d0c75eb59ce9a6c617dd6956026f8428326fdbe3cb32b40121d54fb5fd9b3f",
     "tests/test_notation.py": "8f020a6e57bd0a8cf5ec99fc3d626caf6b45813d711f11dd0ecffc8bf25975d1",
-    "tests/test_explore.py": "9d5e9d9205555bc4d79f8a34587d80b1a64053e4d62356a6f48b5d3ad7632d42"
+    "tests/test_explore.py": "c7aca3bbbcaf16ae8f9d2e609bc1cd0b596d5db2d36e3a1e1fb726a687327b84"
   }
 }

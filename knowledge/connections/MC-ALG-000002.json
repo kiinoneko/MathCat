@@ -7,7 +7,9 @@
     "structure": "連結性、到達範囲、探索順を調べる。"
   },
   "prerequisites": {},
-  "derived_from": {},
+  "derived_from": {
+    "MC-KN-000012": "許す辺数または中継点を一つずつ増やして最短距離の漸化式を正当化する。"
+  },
   "generalizes": {},
   "specializes": {},
   "alternatives": [
