@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000009",
+  "kind": "theorem",
+  "name": "命題の含意と反例による矛盾の判定",
+  "classification": {
+    "local": [
+      "MC-TAX-foundations"
+    ],
+    "msc2020": [
+      "03"
+    ],
+    "granularity": "root"
+  },
+  "definition": "命題は真偽の定まる文。含意は前件が真で後件が偽のときだけ偽となる。矛盾とは同時に真にできる割当てがないこと。 含意の否定は「前件が真かつ後件が偽」と同値である。従って含意とその反例を同時に満たす割当ては存在しない。",
+  "formulas": [
+    "\\neg(P\\Rightarrow Q)\\ \\Longleftrightarrow\\ P\\land\\neg Q"
+  ],
+  "conditions": [
+    "古典二値命題論理の実質含意を使う。P と Q は判定中に同じ意味と時点を保つ。"
+  ],
+  "assumptions": [
+    "真理値は真または偽のいずれか一つ。記号の含意に因果の意味を含めない。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000009.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "明示した規則群の両立可能性と全称命題の反例探索。"
+  ],
+  "limitations": [
+    "反例が未発見というだけで全称命題は証明できない。未知を偽とみなすこともできない。"
+  ],
+  "counterexamples": [
+    "Q と P⇒Q が真でも P は導けない。P が偽、Q が真の割当てがある。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "「4の倍数なら偶数」の逆を検討し、整数6を選ぶ。",
+      "expected": "6は偶数だが4の倍数ではないので逆は偽。元の命題への反例にはならない。"
+    }
+  ],
+  "implementation": null,
+  "related": [],
+  "applications": [
+    "ある規則と観測の記述が両立するか調べたい。"
+  ],
+  "sources": [
+    "MC-SRC-000011"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000009.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "MC-KN-000009",
+  "field": "数理論理学",
+  "inputs": "命題の意味、真偽割当ての範囲、調べる規則",
+  "problems": {
+    "logic": "ある規則と観測の記述が両立するか調べたい。"
+  },
+  "prerequisites": {},
+  "derived_from": {},
+  "generalizes": {},
+  "specializes": {},
+  "alternatives": [
+    "変数の少ない系は真理表、変数が多い系は充足可能性判定を検討する。"
+  ],
+  "source_locators": {
+    "MC-SRC-000011": "§3.1（含意の真理表）。"
+  }
+}
