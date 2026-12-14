@@ -253,3 +253,13 @@ minimax はSciPy HiGHS float64。絶対利得1e8以下、400組まで。有限�
 行 X・列 Y の同時確率表。周辺 x, y、同時 joint、条件付き x_given_y, y_given_x をビットで返す。一変数なら1列にする。
 
 底2、float64 近似。10万要素以下、非負で総和と1の差が1e−12以下なら正規化。差の丸めで微小負値があり得る。 数値の散らばりには分散。
+
+## 相互情報量・情報利得とKLダイバージェンス（information）
+
+[MC-KN-000030](../knowledge/MC-KN-000030.md) · [導出](../proofs/MC-KN-000030.md) · [検査](../verification/records/MC-VER-000030.json)
+
+`op:kl p:v q:v`
+
+joint 形式の出力に mutual と information_gain（Y を知るときの X の平均情報利得）を含む。別形式 op=kl は同じ順で並ぶ二つの確率ベクトルを比較。P が正で Q が零の点があれば infinite=true, bits=null。
+
+KL は底2のfloat64。KL は非対称で距離ではない。情報利得は因果を示さない。 対称な比較には両分布の平均へのKLの平均を検討。

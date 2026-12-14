@@ -1515,16 +1515,42 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "joint": {
-                "$ref": "#/$defs/matrix"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "joint": {
+                    "$ref": "#/$defs/matrix"
+                  }
+                },
+                "required": [
+                  "joint"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "kl"
+                    ]
+                  },
+                  "p": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "q": {
+                    "$ref": "#/$defs/vector"
+                  }
+                },
+                "required": [
+                  "op",
+                  "p",
+                  "q"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "joint"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }
