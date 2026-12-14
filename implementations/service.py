@@ -89,13 +89,12 @@ def handle(request):
         return error(response, "verification_failed", str(exc))
     try:
         result = function(**request["data"])
-    except (TypeError, ValueError, OverflowError) as exc:
+        json.dumps(result, allow_nan=False)
+    except (TypeError, ValueError, ArithmeticError) as exc:
         return error(response, "invalid_input", str(exc))
-    precision = "入力のint/float値を有理数として厳密計算。"
-    if function not in (cauchy_schwarz, quadratic_potential, dijkstra, networks):
-        precision = "入力を有理数化し記号計算。根号・複素数等の式は表示用で実行不可。"
-    if any(h["change"].startswith("第004号") for h in record["history"]):
-        precision = record["implementation"]["method"]
+    precision = record["implementation"]["method"]
+    if function in (dijkstra, cauchy_schwarz, quadratic_potential):
+        precision = "入力のint/float値を有理数として厳密計算。"
     response.update(
         status="ok", result=result, knowledge_ids=[identifier],
         conditions=record["conditions"],

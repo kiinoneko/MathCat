@@ -53,7 +53,7 @@
 | 微分方程式 | [定係数の一階線形初期値問題と解の一意性](relations.md#mc-kn-000024) | `initial_value` |
 | ベクトル解析 | [勾配場の線積分と経路独立性](relations.md#mc-kn-000025) | 理論のみ |
 | 統計学 | [独立同分布標本における不偏分散](relations.md#mc-kn-000027) | `sample` |
-| 確率分布 | [独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028) | `distribution` |
+| 確率分布 | [二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028) | `distribution` |
 | 統計的推定 | [標本比率の不偏性とチェビシェフの誤差上界](relations.md#mc-kn-000029) | `monte_carlo` |
 | 情報理論 | [有限離散エントロピーの連鎖律](relations.md#mc-kn-000030) | `information` |
 | 確率過程 | [有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031) | `markov` |

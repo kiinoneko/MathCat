@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "分散の n 倍と平均化、二乗誤差による評価、確率の上限を確認。 ベルヌーイ型モンテカルロと推定誤差の導出と適用条件を確認。",
   "source_check": "MC-SRC-000011 §§19.2–19.4 チェビシェフの定理、分散と無作為標本による推定。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 固定種の再現、理論上界、端点と無効試行数。",
+  "implementation_check": "第003号時点では理論専用。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 固定種の再現、理論上界、端点と無効試行数。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
@@ -41,12 +41,13 @@
     "tests/test_monte_carlo.py": "9ce25e487a6076a8d922517b3f9515e08ae869f70be8eed085f0c277c6c6cd49",
     "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
     "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
-    "implementations/service.py": "b7ee088edb90c4f2d288b8989f3b8bbbe8d2a849fb40bad227b57b0ac8f5a222",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "68eb78a3799bd50e89642eba446314613d15ba31aeaded3320f2b6f9aa2a9afe",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
-    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }

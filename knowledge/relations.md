@@ -308,7 +308,7 @@
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　有限集合とその部分集合を使って積の選択を数える。
 - ここから導く結果　[実等比級数の収束条件と残差](relations.md#mc-kn-000022)　二項展開から幾何的減衰を一次式の逆数で上から抑える。
-- ここから導く結果　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　成功位置の個数と確率の総和を二項定理で確認する。
+- ここから導く結果　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　成功位置の個数と確率の総和を二項定理で確認する。
 - 関連　[多項式の微分・勾配・ヘッセ行列・テイラー展開と極値判定](relations.md#mc-kn-000004)
 - 関連　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§14.5、定理14.6.4（二項定理）。
@@ -422,7 +422,7 @@
 
 - 前提　[有限集合の和と包除原理](relations.md#mc-kn-000008)　区分の重なりがないことを確かめる。
 - 導出元　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　正の質量では条件付き確率を比で定義する。
-- これを前提とする項目　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　確率の排反加法性を使う。
+- これを前提とする項目　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　確率の排反加法性を使う。
 - ここから導く結果　[有限マルコフ連鎖の多段推移](relations.md#mc-kn-000031)　中間状態の排反な事象で場合分けする。
 - 一般化した対象　[有限分布の条件付き確率・ベイズの定理と母モーメント](relations.md#mc-kn-000005)　二値ベイズの分母に現れる観測確率の計算を有限分割に広げる。
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§17.5 全確率。有限個の区分への拡張は排反加法性から導出。
@@ -446,7 +446,7 @@
 
 ## MC-KN-000028
 
-**独立ベルヌーイ試行と二項分布**　確率分布 · `distribution`
+**二項分布と有限点でのポアソン・正規・指数分布の評価**　確率分布 · `distribution`
 
 [登録と反例](MC-KN-000028.md) · [証明](../proofs/MC-KN-000028.md) · [接続データ](connections/MC-KN-000028.json)
 
@@ -468,7 +468,7 @@
 
 [不確実性を評価する](problems/uncertainty.md)
 
-- 前提　[独立ベルヌーイ試行と二項分布](relations.md#mc-kn-000028)　二項分布の総成功数を n で割る。
+- 前提　[二項分布と有限点でのポアソン・正規・指数分布の評価](relations.md#mc-kn-000028)　二項分布の総成功数を n で割る。
 - 導出元　[独立同分布標本における不偏分散](relations.md#mc-kn-000027)　独立標本の平均の分散公式を指示変数に適用。n=1 は直接確認。
 - 出典　[Mathematics for Computer Science, 18 May 2015](https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf)　§§19.2–19.4 チェビシェフの定理、分散と無作為標本による推定。
 

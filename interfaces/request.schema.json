@@ -420,33 +420,6 @@
                 "properties": {
                   "op": {
                     "enum": [
-                      "tree",
-                      "flow"
-                    ]
-                  },
-                  "graph": {
-                    "$ref": "#/$defs/graph"
-                  },
-                  "source": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "sink": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "op",
-                  "graph"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "op": {
-                    "enum": [
                       "bounded_route"
                     ]
                   },
@@ -471,6 +444,48 @@
                   "source",
                   "target",
                   "max_edges"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "const": "tree"
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "const": "flow"
+                  },
+                  "graph": {
+                    "$ref": "#/$defs/graph"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sink": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "op",
+                  "graph",
+                  "source",
+                  "sink"
                 ],
                 "additionalProperties": false
               }
@@ -534,10 +549,7 @@
                 "type": "object",
                 "properties": {
                   "op": {
-                    "enum": [
-                      "interpolate",
-                      "newton"
-                    ]
+                    "const": "interpolate"
                   },
                   "nodes": {
                     "$ref": "#/$defs/vector"
@@ -547,6 +559,21 @@
                   },
                   "target": {
                     "type": "number"
+                  }
+                },
+                "required": [
+                  "op",
+                  "nodes",
+                  "values",
+                  "target"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "const": "newton"
                   },
                   "coefficients": {
                     "$ref": "#/$defs/vector"
@@ -562,7 +589,11 @@
                   }
                 },
                 "required": [
-                  "op"
+                  "op",
+                  "coefficients",
+                  "initial",
+                  "tolerance",
+                  "iterations"
                 ],
                 "additionalProperties": false
               }
@@ -1076,7 +1107,15 @@
                 "required": [
                   "x"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "dependentRequired": {
+                  "confidence": [
+                    "null_mean"
+                  ],
+                  "null_mean": [
+                    "confidence"
+                  ]
+                }
               },
               {
                 "type": "object",
@@ -1110,40 +1149,96 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "model": {
-                "enum": [
-                  "binomial",
-                  "poisson",
-                  "normal",
-                  "exponential"
-                ]
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "poisson"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "rate": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "model",
+                  "x",
+                  "rate"
+                ],
+                "additionalProperties": false
               },
-              "x": {
-                "type": "number"
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "exponential"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "rate": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "model",
+                  "x",
+                  "rate"
+                ],
+                "additionalProperties": false
               },
-              "n": {
-                "type": "integer"
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "normal"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "mean": {
+                    "type": "number"
+                  },
+                  "sd": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "model",
+                  "x",
+                  "mean",
+                  "sd"
+                ],
+                "additionalProperties": false
               },
-              "p": {
-                "type": "number"
-              },
-              "rate": {
-                "type": "number"
-              },
-              "mean": {
-                "type": "number"
-              },
-              "sd": {
-                "type": "number"
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "const": "binomial"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "n": {
+                    "type": "integer"
+                  },
+                  "p": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "model",
+                  "x",
+                  "n",
+                  "p"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "model",
-              "x"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }

@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "接続対の二重計数と偶奇だけでは不足する次数列を確認。 次数中心性・密度・局所クラスタリングの導出と適用条件を確認。 媒介・近接中心性の導出と適用条件を確認。 固有ベクトル中心性とPageRankの導出と適用条件を確認。",
   "source_check": "MC-SRC-000011 補題11.2.1。次数和から奇数次数の個数を導く。 歴史的初出は未確認。",
-  "implementation_check": "理論のため計算コードなし。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 三角形、道、非対称入力。 第004号 道の中央、正方形の等長経路、孤立点を照合。 第004号 三点の道で主軸と固定点を検算し孤立点を確認。",
+  "implementation_check": "第003号時点では理論専用。例を手計算し、下記の登録・表示・式の構造を検査。 第003号の接続検査で一般化・特殊化の逆引き方向を修正し、再点検。 第004号 三角形、道、非対称入力。 第004号 道の中央、正方形の等長経路、孤立点を照合。 第004号 三点の道で主軸と固定点を検算し孤立点を確認。 追加のJSON入力分岐をテスト。",
   "commands": [
     "python -m implementations.registry",
     "python -m implementations.render --check",
@@ -41,12 +41,13 @@
     "implementations/centrality.py": "2d97ce40224862b1a46a005972c22741b34edcaacb1b2f92618265e655b875da",
     "implementations/networks.py": "ff952617852a46bb09d3d92f388beaee75296229322ee6c5f6c86365259f3b0c",
     "interfaces/applied.md": "25d3230451310ed2e5488aa206c0b0fdb9078f2dd9581d5cc16896cac054981a",
-    "implementations/service.py": "b7ee088edb90c4f2d288b8989f3b8bbbe8d2a849fb40bad227b57b0ac8f5a222",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
-    "interfaces/request.schema.json": "68eb78a3799bd50e89642eba446314613d15ba31aeaded3320f2b6f9aa2a9afe",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
-    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062"
+    "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
+    "tests/test_applied.py": "5c0042f1aa15be8ea54836b99d9b30aa59bfef53deefc6df2839a1426ebcc27b"
   }
 }
