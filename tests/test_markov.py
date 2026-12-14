@@ -11,3 +11,14 @@ class Chains(unittest.TestCase):
         for bad in ([[1, 0]], [[.2]], [[2, -1], [0, 1]]):
             with self.assertRaises(ValueError):
                 markov(bad, [1], 1)
+
+    def test_stationary(self):
+        def run(p):
+            return markov(p, op="walk", start=0, seed=5, steps=3)
+        r = run([[0, 1], [1, 0]])
+        self.assertEqual(r["stationary"], [["1/2", "1/2"]])
+        self.assertEqual(r["trajectory"], [0, 1, 0, 1])
+        p = [[0, .5, .5], [0, 1, 0], [0, 0, 1]]
+        self.assertEqual(run(p)["stationary"], [["0", "1", "0"], ["0", "0", "1"]])
+        self.assertEqual(run(p), run(p))
+        self.assertEqual(run([[.5, .5], [1, 0]])["stationary"], [["2/3", "1/3"]])

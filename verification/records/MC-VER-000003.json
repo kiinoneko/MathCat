@@ -30,7 +30,7 @@
     "implementations/networks.py": "098d8f4ce1ba1238c7fd6e4f2208e2d38e602612fa999bb83570c4a59641c6fb",
     "implementations/service.py": "b7ee088edb90c4f2d288b8989f3b8bbbe8d2a849fb40bad227b57b0ac8f5a222",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
-    "interfaces/request.schema.json": "12898981e8f322275f83f6450b87701950ee5b22c33e59b3b177b8ecc71b1b3e",
+    "interfaces/request.schema.json": "bcddc4fe0f3dcceaeb2ed2b452b13c23ed340bac5da86628fb478f3824839b4b",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
     "knowledge/MC-ALG-000002.md": "fa20b0cc010a9e5f19b5adb7c9401798b1c1c89b23d194df965ea883a998f8df",
     "knowledge/records/MC-ALG-000002.json": "ec8f262229e6407a8e360a6be61a6a8b6958af007268e455c019dd6ec4c829a7",
@@ -42,6 +42,6 @@
     "interfaces/README.md": "fde387a6309c454151937b85191111205c70f873dfb26616940894596ccb8cda",
     "tests/test_extended_contract.py": "6ed12416b29282cff8c1971987f2129baa952302c2df7f5b22af5961ce163585",
     "knowledge/connections/MC-ALG-000002.json": "dc75bc89c0077e9713a35888c2e819fb10654c1b81d798c191b6af6d33b2e2e5",
-    "interfaces/applied.md": "7ea72d8ca8f382967cd254a86f9f4283737136dee359bfa325c7c457e59de601"
+    "interfaces/applied.md": "62ef5ae89df7961979e93c057d7d67cb82b142e7f784df4d8e501b24d2e442ac"
   }
 }

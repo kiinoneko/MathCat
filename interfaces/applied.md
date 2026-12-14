@@ -273,3 +273,13 @@ KL は底2のfloat64。KL は非対称で距離ではない。情報利得は因
 16状態以下。transition は非負の正方行列、initial は分布。行と初期分布は総和が1から1e−12以内なら規格化。steps は0〜100。power は行列べき、distribution は推移後の分布、absorbing は吸収状態の0始まり番号。
 
 規格化後は有理数計算。分数が大きい場合は文字列変換上限あり。吸収状態が存在しても必ず吸収されるとは限らない。 履歴が効く場合は状態を拡張する。
+
+## 定常分布・ランダムウォーク・状態遷移シミュレーション（markov）
+
+[MC-KN-000031](../knowledge/MC-KN-000031.md) · [導出](../proofs/MC-KN-000031.md) · [検査](../verification/records/MC-VER-000031.json)
+
+`op:walk transition:m start:i steps:i seed:i`
+
+同じ推移行列、0始まりの開始番号 start、0〜1万段、符号なし64ビット種。stationary は閉じた通信類ごとの極端な定常分布のリスト、trajectory は初期点を含むランダムウォーク。
+
+定常分布は有理数、経路はPCG64とfloat64。定常分布はリストの任意の凸結合。周期性による非収束や、微小遷移の丸めに注意。 単一試行と比較するには markov の多段分布。

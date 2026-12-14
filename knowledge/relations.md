@@ -498,6 +498,7 @@
 - 前提　[有限次元ベクトル・行列演算と固有空間](relations.md#mc-kn-000002)　中間状態についての和が行列積となる。
 - 導出元　[有限分割による全確率の公式](relations.md#mc-kn-000026)　中間状態の排反な事象で場合分けする。
 - 導出元　[数学的帰納法と連続する整数の和](relations.md#mc-kn-000012)　零段から n 段への帰納法を使う。
+- 関連　[有限無向グラフの握手補題と奇数次数の頂点](relations.md#mc-kn-000032)
 - 出典　[Introduction to Probability, Lecture 24, Finite-State Markov Chains](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/b6df3134854be35c002ca7ba9991d428_MITRES_6_012S18_L24AS.pdf#page=4)　Lecture 24 の n-step transition probabilities。
 
 [索引に戻る](index.md)

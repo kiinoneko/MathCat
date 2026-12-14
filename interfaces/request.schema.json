@@ -1566,24 +1566,58 @@
       "then": {
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "transition": {
-                "$ref": "#/$defs/matrix"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "transition": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "initial": {
+                    "$ref": "#/$defs/vector"
+                  },
+                  "steps": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "transition",
+                  "initial",
+                  "steps"
+                ],
+                "additionalProperties": false
               },
-              "initial": {
-                "$ref": "#/$defs/vector"
-              },
-              "steps": {
-                "type": "integer"
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "walk"
+                    ]
+                  },
+                  "transition": {
+                    "$ref": "#/$defs/matrix"
+                  },
+                  "start": {
+                    "type": "integer"
+                  },
+                  "steps": {
+                    "type": "integer"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "op",
+                  "transition",
+                  "start",
+                  "steps",
+                  "seed"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "transition",
-              "initial",
-              "steps"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       }
