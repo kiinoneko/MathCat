@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000022",
+  "kind": "theorem",
+  "name": "実等比級数の収束条件と残差",
+  "classification": {
+    "local": [
+      "MC-TAX-analysis"
+    ],
+    "msc2020": [
+      "40"
+    ],
+    "granularity": "root"
+  },
+  "definition": "無限級数の和は部分和の極限。初項 a、公比 r の等比級数では第0項を a とする。 初項が零でないとき収束の必要十分条件は |r|<1。収束時は打ち切った後の残差も厳密に表せる。",
+  "formulas": [
+    "S_N=\\sum_{k=0}^N ar^k,\\qquad \\lvert r\\rvert<1\\ \\Longrightarrow\\ S=\\frac{a}{1-r},\\quad S-S_N=\\frac{ar^{N+1}}{1-r}"
+  ],
+  "conditions": [
+    "a,r は実数、N は非負整数。a=0 なら公比にかかわらず全ての部分和は0。"
+  ],
+  "assumptions": [
+    "通常の実数の極限を用い、有限和の第0項のべき因子は1とする。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000022.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "定率で減衰する効果の累積と打切り誤差。"
+  ],
+  "limitations": [
+    "公比が段ごとに異なるときはこの和の式を使えない。"
+  ],
+  "counterexamples": [
+    "a=1、r=−1 では部分和が1と0を交互に取り、形式的に 1/(1−r) を計算しても極限にはならない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "a=3、r=1/2 として第2項までを使う。",
+      "expected": "和は6、最初の3項の和は21/4、残差は3/4。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000020",
+    "MC-KN-000019"
+  ],
+  "applications": [
+    "減衰を何回まで足せば残りが許容範囲に入るか知りたい。"
+  ],
+  "sources": [
+    "MC-SRC-000002"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000022.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
