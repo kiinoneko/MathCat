@@ -17,7 +17,9 @@ README・AGENTS・基本規程・基本仕様、14ディレクトリ、MSC2020�
 | 3 | 7e171e8 | 登録・検証・受付規格 |
 | 4 | 65776fe | 外部連携・概念地形仕様 |
 | 5 | 07d71db | 3件の試験登録・証明・実装 |
-| 6 | 本報告書を追加したコミット | 最終検査・CI設定・報告 |
+| 6 | aab3dad | 最終検査・CI設定・報告 |
+
+反映後の補正：初回Actions実行49224737518は依存キャッシュの対象ファイル未指定によりテスト前に停止した。追加コミットで `cache-dependency-path: requirements-dev.txt` を明示した。修正後の実行状態は [Actions](https://github.com/kiinoneko/MathCat/actions/workflows/verify.yml) で確認できる。
 
 各段階を検査し、その段階のコミットをGitHub mainへ登録してから次段階へ進めた。初期mainは228d6e4、READMEの名称・標語と既存.gitignoreを保持した。既存成果の削除や履歴の強制上書きは行っていない。
 
