@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.2.0",
+  "id": "MC-KN-000034",
+  "kind": "theorem",
+  "name": "距離から生成される位相と開集合の公理",
+  "classification": {
+    "local": [
+      "MC-TAX-geometry"
+    ],
+    "msc2020": [
+      "54"
+    ],
+    "granularity": "root"
+  },
+  "definition": "開球 B(x,r) は中心 x からの距離が r 未満の点の集合。集合 U の各点が U に含まれる正半径の開球の中心になれるとき U を開と呼ぶ。 距離に関する開集合の族は位相をなす。空集合と全体集合を含み、任意の和集合と有限個の共通部分について閉じる。",
+  "formulas": [
+    "\\mathcal T_d=\\{U\\subseteq X:\\ \\forall x\\in U\\ \\exists r>0,\\ B(x,r)\\subseteq U\\}"
+  ],
+  "conditions": [
+    "距離空間 (X,d) を固定する。共通部分について要求するのは有限個。空族の共通部分は X とする。"
+  ],
+  "assumptions": [
+    "位相の公理を上の三条件として採用する。ここでは距離を与えた後でその公理を確認する。"
+  ],
+  "proof": {
+    "path": "proofs/MC-KN-000034.md",
+    "method": "analytic"
+  },
+  "scope": [
+    "連続的な状態空間での近傍の定義。"
+  ],
+  "limitations": [
+    "開集合の族だけから元の距離の数値は復元できない。距離を正定数倍しても開集合は同じ。"
+  ],
+  "counterexamples": [
+    "全ての正整数 n にわたる開区間 (−1/n,1/n) の共通部分は {0} で、通常の実数直線では開でない。"
+  ],
+  "examples": [
+    {
+      "description": "条件を満たす例",
+      "input": "通常の実数直線で開区間 (0,3) と (1,4) を取る。",
+      "expected": "共通部分 (1,3) の点2には半径1の開球が取れる。"
+    }
+  ],
+  "implementation": null,
+  "related": [
+    "MC-KN-000008",
+    "MC-KN-000007",
+    "MC-KN-000010"
+  ],
+  "applications": [
+    "近さの尺度から近傍や開集合を構成したい。",
+    "無限個の条件を重ねても開集合といえるか点検したい。"
+  ],
+  "sources": [
+    "MC-SRC-000002"
+  ],
+  "verification": {
+    "status": "verified",
+    "record": "verification/records/MC-VER-000034.json",
+    "empirical_status": "not_applicable"
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "version": "0.1.0",
+      "change": "第003号の初期登録。定義と証明を点検。"
+    }
+  ]
+}
