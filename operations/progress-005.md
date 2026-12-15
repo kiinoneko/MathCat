@@ -4,15 +4,15 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。CQA の検査を実施。反映と CI の状態を確認して 回帰検査・再実行・検証記録の確定 から再開する。
-- 直近の GitHub 合格点は `d63fb44958b6eb81ba97545b1738afa5707b022f`。
+- **005-A・B・C 完了**。次回指令では GitHub の状態と未記録差分を先に照合し、005-D（動的概念地形）から再開する。
+- 第005-C号の実装・参照例の確定点は `e56ccd77c882f40022e94a64f5478631fab1b921`。検証記録を加えた先頭の反映・CI は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) と照合する。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
 |---|---|---|
 | 005-A | 複合数理モデル標準規格 | 完了 |
 | 005-B | 数理機能接続機構 | 完了 |
-| 005-C | 静的概念地形 | 作業中 |
+| 005-C | 静的概念地形 | 完了 |
 | 005-D | 動的概念地形 | 未着手 |
 | 005-E | 多次元属性分析 | 未着手 |
 | 005-F | 分布図及び密度地形 | 未着手 |
@@ -198,3 +198,11 @@ R34 反映済み [`d63fb44958b6eb81ba97545b1738afa5707b022f`](https://github.com
 地形37テスト、知識39件と索引の検査に合格。全点欠損時の係数と領域外の異常入力を拒否し、16軸で値620を検算。制約を保つ無限方向と上限導入後の解を確認。旧モデルの検証対象文書へのリンク追加はハッシュ不一致で検出したため取り消し、案内をルートREADMEと接続規格に置いた。
 
 対象は `README.md`、`implementations/terrain/feasible.py`、`implementations/terrain/plan.py`、`implementations/terrain/space.py`、`interfaces/pipeline.md`、`interfaces/terrain-result.schema.json`、`models/static-terrain.md`、`tests/test_terrain_feasible.py`、`tests/test_terrain_plan.py` と本台帳。
+
+CQA 反映済み [`e56ccd77c882f40022e94a64f5478631fab1b921`](https://github.com/kiinoneko/MathCat/commit/e56ccd77c882f40022e94a64f5478631fab1b921) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49663243745)
+
+### 確定検査と保存物
+
+既存134件と追加37件、合計171件が手元の Python 3.12 で合格。知識39件、計算対応23件、従来の23操作と追加3操作を照合。第005-A号の登録票、第005-B号の二状態系、既存の出力・索引検査も合格。4出力を再実行してバイト単位で一致し、5計画を証跡から再実行して一致を確認した。今回は数学的な検算とプログラムの検査を行い、実証は行っていない。
+
+[第005-C号の検証記録](../verification/catalog-005-C.json)と [4出力](../verification/terrain-005-C/)を追加し、本台帳・[引継ぎ](handover-005.md)・[課題台帳](issues.md)を更新した。C1〜C6・参照モデルの対象範囲を完了。条件付きで大域性を証明できない場合の扱い、一般非線形・非凸問題と実データ校正の残件は MC-ISSUE-015、018、020、022 を参照。第005-D号以降、PR、main への統合は未実施。

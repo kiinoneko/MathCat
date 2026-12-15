@@ -54,6 +54,23 @@ python -m unittest discover -s tests
 - 再現するときは実行記録の `plan` を入力する。同じ実装と入力で結果が一致するかを確認する。保存した記録は作業差分のない上記コミットで生成した。別コミットでは少なくとも `environment.commit_sha` が変わる。
 - 手法固有の数値誤差、観測の信頼性、仮定の適否は別途審査する。実行計画に含まれるデータと仮定は記録にも残る。実データを含む記録の扱いは依頼元の条件を確認する。
 
+## 第005-C号　静的概念地形
+
+2026-12-16。実行記録を採取した実装の確定点は `e56ccd77c882f40022e94a64f5478631fab1b921`。既存の登録39件、計算機能23件、従来の接続23操作を維持。追加した3操作は手法ごとに許可した profile で選ぶ。[標準仕様](../models/static-terrain.md)・[4例の数式と手計算](../models/terrain/README.md)・[検証記録](../verification/catalog-005-C.json)・[出力の保存先](../verification/terrain-005-C/)を参照。
+
+```sh
+python -m unittest discover -s tests -p 'test_terrain*.py'
+python -m implementations.terrain < models/terrain/convex.json
+python -m implementations.terrain < models/terrain/saddle.json
+python -m implementations.terrain < models/terrain/constrained.json
+python -m implementations.terrain --compare < models/terrain/attributes.json
+python -m unittest discover -s tests
+```
+
+[座標](../interfaces/terrain-space.schema.json)・[地形](../interfaces/terrain.schema.json)・[結果](../interfaces/terrain-result.schema.json)の契約を使う。実行計画は各記録の pipeline.plan。比較では baseline と alternative の各記録に含む。保存時は上記の同一コミット、作業差分なし。別環境では環境欄を切り分け、数値結果、仮定、入力・計画のハッシュを照合する。第004号・第005-A/B号の検証目録は各時点の記録を保った。
+
+固定した仮定での計算から実証や因果を認定しない。最大24工程、入力各軸16要素、地形は基準点と最大15標本。格子の座標を明示する。制約外と未知・欠損を分ける。最適性は status、global_guaranteed とその根拠を参照する。大規模探索や一般の非凸問題などの限界は [MC-ISSUE-015、018、020、022](issues.md) へ引き継ぐ。
+
 ## 再開地点
 
-次の指令で最新状態と照合した後の対象は 005-C（静的概念地形）。[概念地形仕様](../models/terrain-framework.md)と[既存の対角二次モデル](../models/quadratic-terrain.md)を確認する。005-C〜J は未着手。[MC-ISSUE-020](issues.md) の統合・実データでの校正は継続する。専門機関との実接続や PR、main への統合は今回行っていない。
+次の指令では GitHub の先頭と[台帳](progress-005.md)、Actions、手元の未コミット差分を照合して 005-D（動的概念地形）に進む。005-D〜J は未着手。静的な制約適合は時間発展に伴う到達可能性を意味しない。可視化は第005-F号、実接続は後続の指令に委ねる。PR の作成と main への反映は行っていない。
