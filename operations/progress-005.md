@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。B1 の検査を実施。反映と CI の状態を確認して B2 の明示変換 から再開する。
-- 直近の GitHub 合格点は `9c5525e458eb2257b797660a3151a918100e11fb`。
+- **005-A 完了、005-B 作業中**。B2 の検査を実施。反映と CI の状態を確認して B3 の依存順と搬送 から再開する。
+- 直近の GitHub 合格点は `c8b5316d76b1992d97575a3e66d8a9dede00c330`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -68,3 +68,11 @@
 計算対応23手法ごとに1操作と搬送対象を指定した。接続テスト4件に合格。全23操作の入出力を既存サービスと照合し、次元、状態数、尺度、単位、確率の異常を拒否した。
 
 対象は `implementations/pipeline/__init__.py`、`implementations/pipeline/contracts.py`、`interfaces/pipeline.schema.json`、`interfaces/pipeline.md`、`tests/test_pipeline_contracts.py` と本台帳。
+
+B1 反映済み [`c8b5316d76b1992d97575a3e66d8a9dede00c330`](https://github.com/kiinoneko/MathCat/commit/c8b5316d76b1992d97575a3e66d8a9dede00c330) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49654832303)
+
+### B2
+
+有理数、浮動小数、列とベクトル、確率、長さ・時間を検査。対象9テストに合格。1/2 は厳密変換でき、1/3 では絶対許容誤差0の拒否と微小誤差の記録を確認した。
+
+対象は `implementations/pipeline/conversion.py`、`tests/test_pipeline_conversion.py`、`interfaces/pipeline.md` と本台帳。
