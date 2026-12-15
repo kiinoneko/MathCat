@@ -1,12 +1,13 @@
 """Plan and dispatch closed, typed calls through the existing MathCat service."""
 from dataclasses import dataclass
 from graphlib import TopologicalSorter
-import json
+from jsonschema import ValidationError
 
 from .. import service
 from ..composite_model import validate_model
 from ..registry import ROOT, validate_schema
 from .contracts import CONTRACTS, VERSION, check, ports
+from .control import MAX_STEPS, argument_limits, guard, operation_limits, plan_limits
 from .conversion import check_link, convert
 
 
@@ -26,7 +27,7 @@ def source_port(steps, ref):
 
 
 def compile_plan(plan):
-    json.dumps(plan, allow_nan=False)
+    plan_limits(plan)
     validate_schema(plan, ROOT / "interfaces/pipeline.schema.json")
     model = plan["model"]
     validate_model(model)
@@ -59,7 +60,10 @@ def compile_plan(plan):
         step = steps[key]
         entry = definitions[key]
         if "when" in entry:
-            raise ValueError("conditions not enabled")
+            condition = entry["when"]
+            parent, port = source_port(steps, condition["from"])
+            guard(port, condition, condition["value"])
+            step.parents.add(parent)
         for name, arg in entry["inputs"].items():
             if "from" in arg:
                 parent, port = source_port(steps, arg["from"])
@@ -92,6 +96,7 @@ def dispatch(plan, key, steps, records, log):
             value = convert(value, source, port, arg["convert"], arg["atol"], history["operations"])
         else:
             value = arg["value"]
+        argument_limits(value)
         check(port, value, sizes)
         variable = arg.get("quantity", name if name in alias["quantities"] else None)
         declared = quantities[variable].get("value") if variable else None
@@ -99,6 +104,7 @@ def dispatch(plan, key, steps, records, log):
             raise ValueError(f"{name}: numeric parameter differs from model")
         data[name] = value
 
+    operation_limits(step.method, data)
     if "steps" in data:
         sizes["t"] = data["steps"] + 1
     context = {"purpose": model["purpose"], "assumptions": model["assumptions"],
@@ -121,7 +127,37 @@ def dispatch(plan, key, steps, records, log):
 def execute(plan):
     steps, order = compile_plan(plan)
     records = {}
+    calls = []
     for key in order:
-        records[key] = {"inputs": {}, "outputs": {}, "transfers": []}
-        dispatch(plan, key, steps, records, records[key])
-    return {"schema_version": VERSION, "order": order, "steps": records}
+        definition = plan["steps"][key]
+        step = steps[key]
+        log = {"inputs": {}, "outputs": {}, "transfers": [], "reason": None}
+        records[key] = log
+        blocked = sorted(k for k in step.parents if records[k]["status"] != "ok")
+        if blocked:
+            log.update(status="blocked", reason="predecessor unavailable", blocked_by=blocked)
+            continue
+        if "when" in definition:
+            condition = definition["when"]
+            parent, port = source_port(steps, condition["from"])
+            actual = records[parent]["outputs"][condition["from"].split(".")[1]]
+            passed = guard(port, condition, actual)
+            log["condition"] = {"actual": actual, "passed": passed}
+            if not passed:
+                log.update(status="skipped", reason="condition false")
+                continue
+        if len(calls) >= plan.get("max_calls", MAX_STEPS):
+            log.update(status="failed", reason="call budget exhausted")
+            continue
+        calls.append(key)
+        try:
+            dispatch(plan, key, steps, records, log)
+        except (ValueError, TypeError, ArithmeticError, KeyError, OSError,
+                RuntimeError, ValidationError) as exc:
+            log.update(status="failed", reason=str(exc), error_type=type(exc).__name__)
+    outcomes = {item["status"] for item in records.values()}
+    status = "ok"
+    if "failed" in outcomes:
+        status = "partial" if "ok" in outcomes else "failed"
+    return {"schema_version": VERSION, "status": status, "order": order,
+            "attempted": calls, "steps": records}

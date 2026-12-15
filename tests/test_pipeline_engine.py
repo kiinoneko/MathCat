@@ -93,3 +93,84 @@ class PipelineTests(unittest.TestCase):
             step["inputs"]["x"]["convert"] = rules
             with self.subTest(unit=unit), self.assertRaises(ValueError):
                 compile_plan(plan)
+
+
+class ExecutionControlTests(unittest.TestCase):
+    def test_branch_taken_skipped_and_blocked(self):
+        plan = fixture()
+        decision = {"from": "sum.sum", "op": "eq", "value": "1000", "unit": "cm"}
+        add_step(plan, "gate", "sample", {"x": [2, 4]}, ["distance"])
+        plan["steps"]["gate"]["when"] = decision
+        add_step(plan, "next", "sample", {"x": [1, 4]}, ["gate"])
+        plan["steps"]["next"]["after"] = ["gate"]
+        with self.assertRaisesRegex(ValueError, "scalar"):
+            compile_plan(plan)
+        decision["from"] = "distance.distance"
+        result = execute(plan)
+        self.assertEqual(result["steps"]["next"]["status"], "ok")
+        decision["op"] = "gt"
+        result = execute(plan)
+        self.assertEqual(result["steps"]["gate"]["status"], "skipped")
+        self.assertEqual(result["steps"]["next"]["status"], "blocked")
+        self.assertEqual(result["steps"]["next"]["blocked_by"], ["gate"])
+        self.assertEqual(result["attempted"], ["sum", "distance"])
+        decision["unit"] = "m"
+        with self.assertRaisesRegex(ValueError, "unit"):
+            compile_plan(plan)
+
+    def test_middle_failure_preserves_results_and_independent_work(self):
+        plan = fixture()
+        plan["steps"]["distance"]["inputs"]["y"]["value"] = [0]
+        add_step(plan, "dependent", "sample", {"x": [1, 4]}, ["distance"])
+        plan["steps"]["dependent"]["after"] = ["distance"]
+        add_step(plan, "separate", "sample", {"x": [1, 3]})
+        result = execute(plan)
+        self.assertEqual(result["status"], "partial")
+        records = result["steps"]
+        self.assertEqual(records["sum"]["outputs"]["sum"], ["4", "6"])
+        self.assertEqual(records["distance"]["status"], "failed")
+        self.assertIn("dimension", records["distance"]["reason"])
+        self.assertEqual(records["dependent"]["status"], "blocked")
+        self.assertEqual(records["separate"]["outputs"]["mean"], "2")
+        self.assertNotIn("dependent", result["attempted"])
+
+    def test_bad_inputs_and_service_error(self):
+        plan = fixture()
+        for bad in ([0, None], ["x+2", 2], [0, True], [1] * 17):
+            plan["steps"]["sum"]["inputs"]["x"]["value"] = bad
+            with self.subTest(bad=bad), patch("implementations.service.handle") as call:
+                self.assertEqual(execute(plan)["status"], "failed")
+                call.assert_not_called()
+        plan = fixture()
+        with patch("implementations.service.handle", side_effect=ArithmeticError("numeric fault")):
+            records = execute(plan)["steps"]
+            self.assertEqual(records["sum"]["error_type"], "ArithmeticError")
+            self.assertEqual(records["distance"]["status"], "blocked")
+
+    def test_call_budget_and_global_limits(self):
+        plan = fixture()
+        plan["max_calls"] = 1
+        result = execute(plan)
+        self.assertEqual(result["attempted"], ["sum"])
+        self.assertIn("budget", result["steps"]["distance"]["reason"])
+        for budget in (0, 25, True, 1.0):
+            plan["max_calls"] = budget
+            with self.assertRaises((ValidationError, ValueError)):
+                compile_plan(plan)
+        for value in (float("inf"), float("nan"), 2**65, "x"*262145):
+            plan = fixture()
+            plan["steps"]["sum"]["inputs"]["x"]["value"] = [1, value]
+            with self.assertRaises(ValueError):
+                execute(plan)
+
+    def test_closed_arguments_conditions_and_work_limit(self):
+        plan = fixture()
+        add_step(plan, "simulation", "monte_carlo", dict(p=0.5, n=100001, seed=7, epsilon=0.1))
+        self.assertIn("budget", execute(plan)["steps"]["simulation"]["reason"])
+        plan["steps"]["sum"]["when"] = dict(op="exec", value=1, unit="1", **{"from": "simulation.hits"})
+        with self.assertRaises(ValidationError):
+            execute(plan)
+        plan = fixture()
+        plan["steps"]["sum"]["inputs"]["op"] = {"value": "solve"}
+        with self.assertRaisesRegex(ValueError, "expected inputs"):
+            execute(plan)

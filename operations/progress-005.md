@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。B3 の検査を実施。反映と CI の状態を確認して B4 の分岐・停止制御 から再開する。
-- 直近の GitHub 合格点は `95ddc5f1fcee42df01fb02864f53936b5d53f5c2`。
+- **005-A 完了、005-B 作業中**。B4 の検査を実施。反映と CI の状態を確認して B5 の証跡と再現性 から再開する。
+- 直近の GitHub 合格点は `948eb0e85e414fe21f9f58197d60e9a4711b8b74`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -84,3 +84,11 @@ B2 反映済み [`95ddc5f1fcee42df01fb02864f53936b5d53f5c2`](https://github.com/
 対象14テスト合格。記載順を逆にしたベクトル和から距離計算へ、m から cm に明示換算して搬送した。未定義の出力、循環、未知の手法、暗黙変換、未確定の量を拒否。
 
 対象は `implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。
+
+B3 反映済み [`948eb0e85e414fe21f9f58197d60e9a4711b8b74`](https://github.com/kiinoneko/MathCat/commit/948eb0e85e414fe21f9f58197d60e9a4711b8b74) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655322177)
+
+### B4
+
+対象19テスト合格。中間の次元不一致による停止、成功結果保持、独立枝の継続、分岐の両側、異常入力、予算超過を検査。
+
+対象は `implementations/pipeline/control.py`、`implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md`、`interfaces/pipeline.schema.json` と本台帳。
