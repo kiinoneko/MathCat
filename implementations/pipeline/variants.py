@@ -2,8 +2,9 @@
 from dataclasses import dataclass
 from typing import Callable
 
-from .contracts import Contract, Port, A, I, V, FLAG
+from .contracts import Contract, Port, A, I, V, FLAG, R, Q, W, S
 from ..terrain.distances import distance_table
+from ..terrain.fields import affine_exp, polynomial_check
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,13 @@ class Variant:
 
 
 VARIANTS = {
+    "quadratic_derivatives": Variant("calculus", Contract(
+        {"q": S, "c": V, "x": V}, {"value": Q, "gradient": W, "hessian": Port("rational", ("n", "n"))},
+        "無次元の実対称二次式、1〜4軸、定数項を除いて多項式で検算。", {}), polynomial_check),
+    "affine_exp": Variant("differential", Contract(
+        {"a": V, "offset": R, "x": V}, {"value": R, "gradient": V, "hessian": S},
+        "非定数のアフィン指数関数、1〜12軸、指数の絶対値50以下。", {}, "symbolic check, float64"),
+        affine_exp),
     "weighted_distances": Variant("metrics", Contract(
         {"points": A, "weights": V, "p": I},
         {"distances": Port(shape=("m", "m"), domain="distance"),
