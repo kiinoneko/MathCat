@@ -4,15 +4,15 @@
 
 ## 現在地
 
-- **005-A・005-B 完了**。次回「次」では最新の GitHub と[引継ぎ](handover-005.md)を照合して 005-C（静的概念地形）から再開する。
-- 005-B の機能・接続試験の確定 SHA は `6d7090f8692ccaae509db709a3c2ca08720eaab3`。GitHub の directive-005 に反映済み。
+- **005-A・B 完了、005-C 作業中**。C1 の検査を実施。反映と CI の状態を確認して C2 距離・近接構造 から再開する。
+- 直近の GitHub 合格点は `aae32418aba7e81ee71e70aef495a76edd83c3f5`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
 |---|---|---|
 | 005-A | 複合数理モデル標準規格 | 完了 |
 | 005-B | 数理機能接続機構 | 完了 |
-| 005-C | 静的概念地形 | 未着手 |
+| 005-C | 静的概念地形 | 作業中 |
 | 005-D | 動的概念地形 | 未着手 |
 | 005-E | 多次元属性分析 | 未着手 |
 | 005-F | 分布図及び密度地形 | 未着手 |
@@ -116,3 +116,13 @@ B5 反映済み [`a6dc946f1b027adbec1fed6d25a5912822bc779f`](https://github.com/
 2026-12-16。[接続規格](../interfaces/pipeline.md)、[入出力例](../interfaces/examples/markov-entropy.pipeline.json)、[検証記録](../verification/catalog-005-B.json)、[実行記録](../verification/markov-entropy-005-B.json)を照合した。接続試験のコミットで作業差分がないことを確認し、保存した計画から実行記録を再生成した。出力はバイト単位で一致した。検証・実行記録を追加し、専用台帳と引継ぎ資料を更新した。
 
 本工程で作業不能の項目はない。23手法の接続範囲は各1操作と契約に示した出力に限る。005-C〜J、実データの校正（[課題020](issues.md)）、外部専門機関との実接続、PR、main への統合は未実施。
+
+## 005-C の記録
+
+2026-12-16。基点は `aae32418aba7e81ee71e70aef495a76edd83c3f5`。第005-B号と第004号のハッシュ19件・169件を照合。既存134テスト、39件の登録、23手法、複合モデルの登録票と参照を確認した。main は c749166。
+
+### C1
+
+状態空間の5テスト合格。原座標への復元、次元・単位・尺度・重み・規格化の拒否、欠損・未知・領域外の区別を確認した。
+
+対象は `implementations/terrain/__init__.py`、`implementations/terrain/space.py`、`interfaces/terrain-space.schema.json`、`models/static-terrain.md`、`tests/test_terrain_space.py` と本台帳。
