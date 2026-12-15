@@ -1,0 +1,104 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-005302",
+  "run_id": "static-2",
+  "name": "架空例2　鞍点",
+  "purpose": "交差項による停留点の分類と非有界性を検査する。",
+  "data_basis": "simulated",
+  "assumptions": ["架空の特性値を同じ時点で比較する。", "基準点と評価条件は検算用の仮定である。"],
+  "limitations": ["全空間の鞍点の例で、境界を課した後の分類には使えない。", "現実の因果や実測値への適合性は検証していない。"],
+  "space": {
+    "target_set": {
+      "definition": "指定した属性の組で表す仮想状態",
+      "unit_of_analysis": "一つの状態",
+      "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+    },
+    "dimension": 2,
+    "axes": [
+      {
+        "key": "u",
+        "meaning": "第1属性",
+        "kind": "abstract",
+        "unit": "1",
+        "scale": "interval",
+        "basis": {
+          "kind": "assumed",
+          "reason": "解析解と照合するための架空の連続座標。"
+        },
+        "bounds": [null, null],
+        "normalization": {
+          "mode": "affine",
+          "origin": 0,
+          "span": 1,
+          "reason": "初めから無次元のため恒等変換。"
+        },
+        "weight": 1,
+        "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+      },
+      {
+        "key": "v",
+        "meaning": "第2属性",
+        "kind": "abstract",
+        "unit": "1",
+        "scale": "interval",
+        "basis": {
+          "kind": "assumed",
+          "reason": "解析解と照合するための架空の連続座標。"
+        },
+        "bounds": [null, null],
+        "normalization": {
+          "mode": "affine",
+          "origin": 0,
+          "span": 1,
+          "reason": "初めから無次元のため恒等変換。"
+        },
+        "weight": 1,
+        "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+      }
+    ],
+    "reference": {
+      "axes": ["u", "v"],
+      "units": ["1", "1"],
+      "values": [0, 0]
+    },
+    "reference_reason": "手計算との照合のため座標原点とする。",
+    "points": [
+      {
+        "id": "origin",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [0, 0]
+      },
+      {
+        "id": "ascending",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [1, 1]
+      },
+      {
+        "id": "descending",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [1, -1]
+      }
+    ]
+  },
+  "p": 2,
+  "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+  "field": {
+    "role": "potential",
+    "sense": "min",
+    "kind": "quadratic",
+    "q": [
+      [0, 2],
+      [2, 0]
+    ],
+    "c": [0, 0],
+    "offset": 0,
+    "reason": "交差項のみで二方向の符号を反転させる。"
+  },
+  "constraints": []
+}
