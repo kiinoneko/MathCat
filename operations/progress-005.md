@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- 作業中は 005-A。既存成果を確認済み。再開地点は複合モデルの JSON Schema、記入例と登録規格の整備。
-- GitHub で確認した直近の SHA は `c7491662a7114485cbc28b7087eecf9e675c480e`。main と同一の基点に作業ブランチを作成した。
+- 作業中は 005-A。既存成果と登録票の構造を確認済み。再開地点は参照整合性の検査と登録規格の文書化。
+- GitHub で確認した直近の SHA は `2f608e791c61229cc8ee1eff44d255de93a31412`。[A1 の自動検査](https://github.com/kiinoneko/MathCat/actions/runs/49501757881)に合格した。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。下表には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -30,3 +30,7 @@
 作業規程・基本規程・基本仕様、全体の進捗・課題、第004号報告、概念地形仕様、外部連携仕様と応用数学の依頼仕様を確認。Python 3.12.16 で既存91テスト、登録庫39件、表示と索引の再生成照合、Dijkstra 法の出力比較、マルコフ連鎖の3段分布の照合に合格。計算対応23件・理論専用16件、MSC2020 大分類63件、探索目的8種を確認した。
 
 追加は `operations/progress-005.md` と `operations/handover-005.md`。案内を `operations/README.md` に追記。未解決の [MC-ISSUE-020](issues.md) は概念地形の統合・校正と実データでの検証を含むため継続する。
+
+### A2　登録票の構造と記入例
+
+[JSON Schema](../governance/composite-model.schema.json)、[架空の二状態系の記入例](../models/examples/composite-model.json)、[検査コード](../tests/test_composite_model.py)を追加し、この台帳を更新した。Draft 2020-12 のメタスキーマ検査、記入例、根拠区分・証拠不足・未知値・余分なキー・概念地形の項目などを検査。対象テスト8件に合格。記入例は知識の登録件数に含めない。

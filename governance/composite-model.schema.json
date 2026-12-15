@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 複合数理モデル登録票 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "name", "purpose", "target_set", "state_variables",
+    "parameters", "assumptions", "constraints", "methods", "error_sources",
+    "uncertainty", "verification", "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "pattern": "^MC-MOD-[0-9]{6}$", "maxLength": 13},
+    "name": {"$ref": "#/$defs/text"},
+    "purpose": {"$ref": "#/$defs/text"},
+    "target_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "unit_of_analysis", "inclusion_rule"],
+      "properties": {
+        "definition": {"$ref": "#/$defs/text"},
+        "unit_of_analysis": {"$ref": "#/$defs/text"},
+        "inclusion_rule": {"$ref": "#/$defs/text"}
+      }
+    },
+    "state_variables": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/symbol"},
+      "additionalProperties": {"$ref": "#/$defs/variable"}
+    },
+    "parameters": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/symbol"},
+      "additionalProperties": {"$ref": "#/$defs/parameter"}
+    },
+    "assumptions": {"$ref": "#/$defs/notes"},
+    "constraints": {"$ref": "#/$defs/notes"},
+    "methods": {
+      "type": "object",
+      "minProperties": 2,
+      "propertyNames": {"$ref": "#/$defs/symbol"},
+      "additionalProperties": {"$ref": "#/$defs/method"}
+    },
+    "error_sources": {"$ref": "#/$defs/notes"},
+    "uncertainty": {"$ref": "#/$defs/notes"},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mathematical_checks", "empirical_status", "empirical_checks"],
+      "properties": {
+        "mathematical_checks": {"$ref": "#/$defs/notes"},
+        "empirical_status": {"enum": ["not_applicable", "not_tested", "supported", "refuted"]},
+        "empirical_checks": {"$ref": "#/$defs/notes"},
+        "evidence": {"$ref": "#/$defs/notes"}
+      },
+      "if": {"properties": {"empirical_status": {"enum": ["supported", "refuted"]}}},
+      "then": {"required": ["evidence"]},
+      "else": {"not": {"required": ["evidence"]}}
+    },
+    "limitations": {"$ref": "#/$defs/notes"},
+    "terrain": {
+      "description": "概念地形の場合に追加する説明。該当しない項目にも理由を書く。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinates", "relations", "distance", "potential", "time",
+        "sensitivity", "alternatives", "information_loss"
+      ],
+      "properties": {
+        "coordinates": {"$ref": "#/$defs/text"},
+        "relations": {"$ref": "#/$defs/text"},
+        "distance": {"$ref": "#/$defs/text"},
+        "potential": {"$ref": "#/$defs/text"},
+        "time": {"$ref": "#/$defs/text"},
+        "sensitivity": {"$ref": "#/$defs/text"},
+        "alternatives": {"$ref": "#/$defs/text"},
+        "information_loss": {"$ref": "#/$defs/text"}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "notes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "symbol": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": {"pattern": "[^a-z0-9_]"}},
+    "basis": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["defined", "assumed", "observed", "estimated", "unknown"]}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {"enum": ["defined", "assumed", "unknown"]},
+            "reason": {"$ref": "#/$defs/text"}
+          },
+          "required": ["reason"]
+        },
+        {
+          "properties": {
+            "kind": {"const": "observed"},
+            "source": {"$ref": "#/$defs/text"},
+            "locator": {"$ref": "#/$defs/text"},
+            "procedure": {"$ref": "#/$defs/text"}
+          },
+          "required": ["source", "locator", "procedure"]
+        },
+        {
+          "properties": {
+            "kind": {"const": "estimated"},
+            "source": {"$ref": "#/$defs/text"},
+            "locator": {"$ref": "#/$defs/text"},
+            "estimator": {"$ref": "#/$defs/text"},
+            "uncertainty": {"$ref": "#/$defs/text"}
+          },
+          "required": ["source", "locator", "estimator", "uncertainty"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "required": ["meaning", "unit", "scale", "domain", "basis"],
+      "properties": {
+        "meaning": {"$ref": "#/$defs/text"},
+        "unit": {"$ref": "#/$defs/text"},
+        "scale": {"enum": ["nominal", "ordinal", "interval", "ratio"]},
+        "domain": {"$ref": "#/$defs/text"},
+        "basis": {"$ref": "#/$defs/basis"}
+      }
+    },
+    "variable": {
+      "$ref": "#/$defs/quantity",
+      "unevaluatedProperties": false
+    },
+    "parameter": {
+      "$ref": "#/$defs/quantity",
+      "required": ["value"],
+      "properties": {
+        "value": {"anyOf": [{"type": "number"}, {"$ref": "#/$defs/text"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"basis": {"properties": {"kind": {"const": "unknown"}}}}},
+      "then": {"properties": {"value": {"type": "null"}}},
+      "else": {"properties": {"value": {"not": {"type": "null"}}}},
+      "unevaluatedProperties": false
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knowledge_id", "method", "role", "conditions", "quantities", "depends_on"],
+      "properties": {
+        "knowledge_id": {"type": "string", "pattern": "^MC-(KN|ALG|MOD)-[0-9]{6}$", "not": {"pattern": "[^A-Z0-9-]"}},
+        "method": {"anyOf": [{"$ref": "#/$defs/symbol"}, {"type": "null"}]},
+        "role": {"$ref": "#/$defs/text"},
+        "conditions": {"$ref": "#/$defs/notes"},
+        "quantities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/symbol"}},
+        "depends_on": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/symbol"},
+          "additionalProperties": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  }
+}

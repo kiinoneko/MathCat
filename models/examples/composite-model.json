@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-000002",
+  "name": "記入例　架空の二状態系の推移と情報量",
+  "purpose": "同じ初期状態から一段進むと、状態分布の不確実性はどう変わるかを記述する。",
+  "target_set": {
+    "definition": "状態 A または B をとる離散時間の仮想過程",
+    "unit_of_analysis": "各時点での系全体の状態分布",
+    "inclusion_rule": "時点 0 と 1 の周辺分布のみを対象にする。"
+  },
+  "state_variables": {
+    "state": {
+      "meaning": "時点ごとの状態",
+      "unit": "1",
+      "scale": "nominal",
+      "domain": "{A, B}",
+      "basis": {"kind": "defined", "reason": "相互に排他的で全体を覆う二つのラベルを置く。"}
+    },
+    "p": {
+      "meaning": "A、B の順に並べた状態確率の行ベクトル",
+      "unit": "1",
+      "scale": "ratio",
+      "domain": "各成分が 0 以上で総和が 1 の二次元ベクトル",
+      "basis": {"kind": "defined", "reason": "初期分布と推移行列で各時点の分布を定める。"}
+    }
+  },
+  "parameters": {
+    "initial": {
+      "meaning": "時点 0 の分布",
+      "value": "(1, 0)",
+      "unit": "1",
+      "scale": "ratio",
+      "domain": "二状態の確率分布",
+      "basis": {"kind": "assumed", "reason": "不確実性のない初期条件と比較するため A に固定する。"}
+    },
+    "transition": {
+      "meaning": "状態順 A、B の一段推移行列",
+      "value": "((1/2, 1/2), (0, 1))",
+      "unit": "1",
+      "scale": "ratio",
+      "domain": "行ごとに総和 1、全成分非負の 2 行 2 列行列",
+      "basis": {"kind": "assumed", "reason": "均等な分岐と吸収を手で確認できるように選んだ。実測値は使わない。"}
+    }
+  },
+  "assumptions": ["現在の状態だけで一段先の推移確率が決まる。", "行列は時間に依存しない。"],
+  "constraints": ["両手法で状態の並びと確率の意味をそろえる。", "確率ゼロの項の情報量への寄与を 0 とする。"],
+  "methods": {
+    "advance": {
+      "knowledge_id": "MC-KN-000031",
+      "method": "markov",
+      "role": "時点 0 の分布から一段先の分布を求める。",
+      "conditions": ["有限状態、行確率行列、初期分布、非負整数の段数。"],
+      "quantities": ["state", "p", "initial", "transition"],
+      "depends_on": {}
+    },
+    "entropy": {
+      "knowledge_id": "MC-KN-000030",
+      "method": "information",
+      "role": "各時点の周辺分布をそれぞれ一列の確率表として扱い、底 2 のエントロピーをビットで比較する。",
+      "conditions": ["各分布は有限で確率の合計が 1。"],
+      "quantities": ["p", "initial"],
+      "depends_on": {"advance": "比較する二つ目の分布は一段推移の結果である。"}
+    }
+  },
+  "error_sources": ["推移後の有理数を浮動小数点に直すと一般には丸め誤差が生じる。"],
+  "uncertainty": ["エントロピーは仮定した分布内の不確実性を表す。行列自体の推定誤差は評価していない。"],
+  "verification": {
+    "mathematical_checks": ["行和と非負性を確認する。", "手計算で (1, 0) から (1/2, 1/2) への推移と、0 ビットから 1 ビットへの変化を照合する。"],
+    "empirical_status": "not_applicable",
+    "empirical_checks": ["仮想例のため実証対象はない。実データに適用する際は独立の遷移記録で分布を点検する。"]
+  },
+  "limitations": ["一段の比較からエントロピーが常に増えるとはいえない。", "集団の分布から個体の行動や現実の因果関係は確定できない。"]
+}
