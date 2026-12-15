@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "schema_version": "0.1.0",
+    "id": "MC-MOD-005304",
+    "run_id": "static-4-base",
+    "name": "架空例4　多属性空間",
+    "purpose": "尺度・重み・基準点を変えたときの近接関係を同一資料で比較する。",
+    "data_basis": "simulated",
+    "assumptions": ["架空の特性値を同じ時点で比較する。", "基準点と評価条件は検算用の仮定である。"],
+    "limitations": ["三条件を同時に変えた差は個別の条件の効果に分解できない。", "現実の因果や実測値への適合性は検証していない。"],
+    "space": {
+      "target_set": {
+        "definition": "指定した属性の組で表す仮想状態",
+        "unit_of_analysis": "一つの状態",
+        "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+      },
+      "dimension": 3,
+      "axes": [
+        {
+          "key": "u",
+          "meaning": "長さ",
+          "kind": "physical",
+          "unit": "m",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 4],
+          "normalization": {
+            "mode": "affine",
+            "origin": 0,
+            "span": 2,
+            "reason": "試験域の半幅を比較の1単位と仮定。"
+          },
+          "weight": 1,
+          "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+        },
+        {
+          "key": "v",
+          "meaning": "所要時間",
+          "kind": "physical",
+          "unit": "s",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 8],
+          "normalization": {
+            "mode": "affine",
+            "origin": 0,
+            "span": 4,
+            "reason": "試験域の半幅を比較の1単位と仮定。"
+          },
+          "weight": 1,
+          "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+        },
+        {
+          "key": "w",
+          "meaning": "無次元の連続属性",
+          "kind": "abstract",
+          "unit": "1",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 8],
+          "normalization": {
+            "mode": "affine",
+            "origin": 0,
+            "span": 4,
+            "reason": "試験域の半幅を比較の1単位と仮定。"
+          },
+          "weight": 1,
+          "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+        }
+      ],
+      "reference": {
+        "axes": ["u", "v", "w"],
+        "units": ["m", "s", "1"],
+        "values": [0, 0, 0]
+      },
+      "reference_reason": "手計算との照合のため座標原点とする。",
+      "points": [
+        {
+          "id": "a",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [2, 0, 0]
+        },
+        {
+          "id": "b",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [0, 6, 0]
+        },
+        {
+          "id": "c",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [0, 0, 8]
+        },
+        {
+          "id": "partial",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [null, 0, "unknown"]
+        }
+      ]
+    },
+    "p": 2,
+    "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+    "field": {
+      "role": "potential",
+      "sense": "min",
+      "kind": "diagonal",
+      "reason": "距離の二乗の半分を比較指標とする。"
+    },
+    "constraints": []
+  },
+  "alternative": {
+    "schema_version": "0.1.0",
+    "id": "MC-MOD-005304",
+    "run_id": "static-4-alternative",
+    "name": "架空例4　多属性空間",
+    "purpose": "尺度・重み・基準点を変えたときの近接関係を同一資料で比較する。",
+    "data_basis": "simulated",
+    "assumptions": ["架空の特性値を同じ時点で比較する。", "基準点と評価条件は検算用の仮定である。"],
+    "limitations": ["三条件を同時に変えた差は個別の条件の効果に分解できない。", "現実の因果や実測値への適合性は検証していない。"],
+    "space": {
+      "target_set": {
+        "definition": "指定した属性の組で表す仮想状態",
+        "unit_of_analysis": "一つの状態",
+        "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+      },
+      "dimension": 3,
+      "axes": [
+        {
+          "key": "u",
+          "meaning": "長さ",
+          "kind": "physical",
+          "unit": "m",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 4],
+          "normalization": {
+            "mode": "minmax",
+            "reason": "仮定した試験域の全幅を1単位とする。"
+          },
+          "weight": 9,
+          "weight_reason": "近接先の逆転を調べるため、長さ方向の距離倍率を3と仮定。"
+        },
+        {
+          "key": "v",
+          "meaning": "所要時間",
+          "kind": "physical",
+          "unit": "s",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 8],
+          "normalization": {
+            "mode": "minmax",
+            "reason": "仮定した試験域の全幅を1単位とする。"
+          },
+          "weight": 1,
+          "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+        },
+        {
+          "key": "w",
+          "meaning": "無次元の連続属性",
+          "kind": "abstract",
+          "unit": "1",
+          "scale": "ratio",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [0, 8],
+          "normalization": {
+            "mode": "minmax",
+            "reason": "仮定した試験域の全幅を1単位とする。"
+          },
+          "weight": 1,
+          "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+        }
+      ],
+      "reference": {
+        "axes": ["u", "v", "w"],
+        "units": ["m", "s", "1"],
+        "values": [0, 6, 0]
+      },
+      "reference_reason": "比較の中心を点 b に移す架空条件。",
+      "points": [
+        {
+          "id": "a",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [2, 0, 0]
+        },
+        {
+          "id": "b",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [0, 6, 0]
+        },
+        {
+          "id": "c",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [0, 0, 8]
+        },
+        {
+          "id": "partial",
+          "role": "evaluation",
+          "axes": ["u", "v", "w"],
+          "units": ["m", "s", "1"],
+          "values": [null, 0, "unknown"]
+        }
+      ]
+    },
+    "p": 2,
+    "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+    "field": {
+      "role": "potential",
+      "sense": "min",
+      "kind": "diagonal",
+      "reason": "距離の二乗の半分を比較指標とする。"
+    },
+    "constraints": []
+  }
+}

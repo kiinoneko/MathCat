@@ -44,3 +44,34 @@ class LandscapeExamples(unittest.TestCase):
         self.assertEqual(points["origin"]["hessian"], [[0, 2], [2, 0]])
         self.assertEqual(points["ascending"]["value"], 2)
         self.assertEqual(points["descending"]["value"], -2)
+
+    def test_constrained(self):
+        r = example("constrained")
+        opt = r["optimum"]
+        self.assertEqual(opt["free_point"], [0, 0])
+        self.assertTrue(opt["global_guaranteed"])
+        self.assertEqual(opt["point"]["z"], [0.25, 0.75])
+        self.assertEqual(opt["exact_value"], "5/8")
+        self.assertEqual(opt["point"]["tight"], ["sum", "cap"])
+        self.assertEqual(opt["multipliers"], {"sum": "-3/2", "cap": "1"})
+        self.assertEqual(r["pipeline"]["steps"]["equalities"]["outputs"],
+                         {"point": ["1/2", "1/2"], "minimum": "1/2"})
+        points = r["space"]["points"]
+        self.assertEqual(points["equal"]["constraint_check"]["violations"], ["cap"])
+        self.assertEqual(points["free"]["constraint_check"]["violations"], ["sum"])
+        self.assertTrue(points["boundary"]["constraint_check"]["feasible"])
+
+    def test_attributes(self):
+        r = example("attributes", paired=True)
+        self.assertEqual(r["ids"], ["reference", "a", "b", "c"])
+        self.assertEqual(r["baseline"]["geometry"]["to_reference"], {"a": 1, "b": 1.5, "c": 2})
+        self.assertEqual(r["points"]["a"]["value_delta"], 29/32)
+        self.assertEqual(r["points"]["b"]["neighbors"], [["a"], ["c"]])
+        self.assertAlmostEqual(r["points"]["a"]["radial_delta"], 45**0.5/4-1)
+        self.assertEqual(r["points"]["b"]["radial_delta"], -1.5)
+        self.assertEqual(r["points"]["c"]["radial_delta"], -0.75)
+        self.assertEqual(r["representative_shift_raw"], [0, 6, 0])
+        self.assertFalse(r["points"]["partial"]["comparable"])
+        self.assertEqual(r["alternative"]["space"]["points"]["partial"]["axis_status"],
+                         ["missing", "present", "unknown"])
+        self.assertEqual(set(r["changes"]), {"weights", "normalization", "reference"})

@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。R12 の検査を実施。反映と CI の状態を確認して 参照モデル3・4 から再開する。
-- 直近の GitHub 合格点は `663a68419a1119c23624022edb2bc634c6f1c78e`。
+- **005-A・B 完了、005-C 作業中**。R34 の検査を実施。反映と CI の状態を確認して 全体検査と境界条件の点検 から再開する。
+- 直近の GitHub 合格点は `071aadb9446e5f657ea8a1530aeb44e5048bd9d1`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -182,3 +182,11 @@ C6 反映済み [`663a68419a1119c23624022edb2bc634c6f1c78e`](https://github.com/
 参照モデル1・2の2件合格。既存対角例の関数値22、勾配、ヘッセ行列、格子9点、最小点の一意性と交差項のみの不定値例の両方向・鞍点・非有界性を照合した。
 
 対象は `models/terrain/convex.json`、`models/terrain/saddle.json`、`models/terrain/README.md`、`tests/test_terrain_models.py` と本台帳。
+
+R12 反映済み [`071aadb9446e5f657ea8a1530aeb44e5048bd9d1`](https://github.com/kiinoneko/MathCat/commit/071aadb9446e5f657ea8a1530aeb44e5048bd9d1) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49662457274)
+
+### R34
+
+参照モデル4件合格。第3例で等式緩和の下界1/2、境界での最小値5/8、乗数と不適合点を検査。第4例で重み・規格化・基準点の変更、最近接先の逆転と不完全点の除外を確認した。
+
+対象は `models/terrain/constrained.json`、`models/terrain/attributes.json`、`models/terrain/README.md`、`tests/test_terrain_models.py` と本台帳。
