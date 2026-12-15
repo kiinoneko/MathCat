@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。C3 の検査を実施。反映と CI の状態を確認して C4 制約と実行可能領域 から再開する。
-- 直近の GitHub 合格点は `cc3a963a88a1ff1d7d0fc5cd946beac6925f070a`。
+- **005-A・B 完了、005-C 作業中**。C4 の検査を実施。反映と CI の状態を確認して C5 接続と仮定の比較 から再開する。
+- 直近の GitHub 合格点は `be40c742d077009d5c4b852407b7e41623d0050f`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -142,3 +142,11 @@ C2 反映済み [`cc3a963a88a1ff1d7d0fc5cd946beac6925f070a`](https://github.com/
 局所構造5テスト合格。極小・極大・鞍点・特異系、交差項の中心差分と記号微分、指数の上限を検査した。
 
 対象は `implementations/terrain/fields.py`、`implementations/pipeline/variants.py`、`tests/test_terrain_fields.py`、`models/static-terrain.md` と本台帳。
+
+C3 反映済み [`be40c742d077009d5c4b852407b7e41623d0050f`](https://github.com/kiinoneko/MathCat/commit/be40c742d077009d5c4b852407b7e41623d0050f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49660701759)
+
+### C4
+
+制約5テスト合格。境界、等式と不等式の同時適用、最適点の移動、実行不能、非有界、未判定、実行上限を確認した。
+
+対象は `implementations/terrain/feasible.py`、`tests/test_terrain_feasible.py`、`models/static-terrain.md` と本台帳。
