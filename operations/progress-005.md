@@ -1,17 +1,17 @@
 # 第005号 進捗台帳
 
-2026-12-15（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
+2026-12-16（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
 
 ## 現在地
 
-- **005-A 完了**。次回「次」で [引継ぎ](handover-005.md)と最新の GitHub を照合し、005-B の入出力と成立条件の確認から再開する。
-- 005-A の規格・検査コードを含む GitHub 確定 SHA は `a3e90906377beab586083d3bfc574353582dc380`。作業ブランチに反映済み。
+- **005-A 完了、005-B 作業中**。B1 の検査を実施。反映と CI の状態を確認して B2 の明示変換 から再開する。
+- 直近の GitHub 合格点は `9c5525e458eb2257b797660a3151a918100e11fb`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
 |---|---|---|
 | 005-A | 複合数理モデル標準規格 | 完了 |
-| 005-B | 数理機能接続機構 | 未着手 |
+| 005-B | 数理機能接続機構 | 作業中 |
 | 005-C | 静的概念地形 | 未着手 |
 | 005-D | 動的概念地形 | 未着手 |
 | 005-E | 多次元属性分析 | 未着手 |
@@ -58,3 +58,13 @@
 登録規格の必須項目と記入例、誤った登録の拒否、既存成果の保持を確認した。[検証記録](../verification/catalog-005-A.json)を追加し、この台帳を更新。最新の台帳コミットは `git log -1 --format=%H origin/directive-005 -- operations/progress-005.md` で照合できる。
 
 005-A 内に処理不能の項目はない。005-B〜J は未着手。記入例は検査用で、モデルの実行・実証・正式登録は行っていない。外部連携の統合と PR は 005-J に残し、main は変更していない。
+
+## 005-B の記録
+
+2026-12-16。基点は `9c5525e458eb2257b797660a3151a918100e11fb`。第005-A号と第004号のハッシュ8件・169件を照合。既存106テスト、39件の登録と23手法、登録票と参照検査を確認した。main は c749166 のまま。
+
+### B1
+
+計算対応23手法ごとに1操作と搬送対象を指定した。接続テスト4件に合格。全23操作の入出力を既存サービスと照合し、次元、状態数、尺度、単位、確率の異常を拒否した。
+
+対象は `implementations/pipeline/__init__.py`、`implementations/pipeline/contracts.py`、`interfaces/pipeline.schema.json`、`interfaces/pipeline.md`、`tests/test_pipeline_contracts.py` と本台帳。
