@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。C5b の検査を実施。反映と CI の状態を確認して C6 JSON 出力と参照例 から再開する。
-- 直近の GitHub 合格点は `2ef3f29ef5785d9295d49623374a66ce43ae9dc0`。
+- **005-A・B 完了、005-C 作業中**。C6 の検査を実施。反映と CI の状態を確認して 参照モデル1・2 から再開する。
+- 直近の GitHub 合格点は `5a540fd5368f89f5044fde1c2f4096d69ee3140c`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -166,3 +166,11 @@ C5a 反映済み [`2ef3f29ef5785d9295d49623374a66ce43ae9dc0`](https://github.com
 感度と分析5件合格。重みの解析的感度、基準点・規格化・制約変更、代替二次式、入力順序、再現性、全欠損、失敗時の独立工程の保持を確認した。
 
 対象は `implementations/terrain/analysis.py`、`tests/test_terrain_analysis.py`、`models/static-terrain.md` と本台帳。
+
+C5b 反映済み [`5a540fd5368f89f5044fde1c2f4096d69ee3140c`](https://github.com/kiinoneko/MathCat/commit/5a540fd5368f89f5044fde1c2f4096d69ee3140c) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49661680258)
+
+### C6
+
+出力3件合格。格子の数値、欠損、比較、部分失敗、必須行列・重複キー・不正値・容量の検査を実施。JSONを正本とし、応用候補8分野を整理。CSVと描画は含めない。
+
+対象は `implementations/terrain/__main__.py`、`interfaces/terrain-result.schema.json`、`tests/test_terrain_output.py`、`models/static-terrain.md` と本台帳。
