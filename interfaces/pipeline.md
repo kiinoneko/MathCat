@@ -4,7 +4,7 @@
 
 ## 使用できる操作
 
-既存23手法の各1操作に限定する。`catalog()` の方法名が識別子で、`fixed` が固定引数、`inputs` と `outputs` が接続できる項目。手法に複数の機能がある場合も固定引数は変更できない。条件・限界と検証記録は同じカタログに含める。[個別の仕様](applied.md)と [第002号の仕様](extended.md)も参照する。
+標準では既存23手法の各1操作を使う。`catalog()` の方法名が識別子で、`fixed` が固定引数、`inputs` と `outputs` が接続できる項目。手法に複数の機能がある場合も固定引数は変更できない。条件・限界と検証記録は同じカタログに含める。[個別の仕様](applied.md)と [第002号の仕様](extended.md)も参照する。
 
 | 分野 | 接続できる手法と範囲 |
 |---|---|
@@ -13,6 +13,10 @@
 | 解析・変化 | calculus の補間、integral の正弦積分、differential の正弦の中心差分、initial_value の RK4、dynamics の離散反復 |
 | 目的関数 | quadratic_potential、optimization の二次式評価、constrained の等式制約付き最小化 |
 | 構造・戦略 | networks の連結性、centrality の密度、dijkstra の頂点別距離、game の純粋均衡 |
+
+### 第005-C号の追加操作
+
+任意項目 `profile` を使う場合は [地形仕様](../models/static-terrain.md) と [契約表](../implementations/pipeline/variants.py) の組に限定する。metrics / weighted_distances、calculus / quadratic_derivatives、differential / affine_exp の3組。規格化済みの無次元入力だけを受け付け、状態ラベルを転用しない。追加操作の形状、条件、精度は catalog の profiles で確認できる。基本手法の検証記録に加え、[第005-C号の検証](../verification/catalog-005-C.json)を参照する。既存の計画は変更不要。
 
 ## 工程と量
 

@@ -4,7 +4,7 @@ import json
 
 from ..exact import column, matrix, scalar
 from ..pipeline.contracts import CONTRACTS
-from ..pipeline.control import plan_limits
+from ..pipeline.control import argument_limits, plan_limits
 from ..pipeline.variants import select
 from ..registry import ROOT, validate_schema
 from ..service import METHODS
@@ -70,6 +70,10 @@ def build(scene):
     ref = prepared["reference"]["z"]
     steps, methods, mapping = {}, {}, {}
     field = scene["field"]
+    argument_limits(field)
+    if any(len(item["coefficients"]) != len(ref) for item in scene["constraints"]):
+        raise ValueError("constraint dimension")
+    argument_limits(scene["constraints"])
 
     def add(key, method, arguments, profile=None, link=False):
         spec = select(method, profile).contract if profile else CONTRACTS[method]

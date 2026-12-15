@@ -65,6 +65,8 @@ def prepare(space):
         status = []
         for a, x in zip(axes, values):
             low, high = a["bounds"]
+            if x not in (None, "unknown"):
+                finite(x)
             if x is None:
                 status.append("missing")
             elif x == "unknown" or a["basis"]["kind"] == "unknown":

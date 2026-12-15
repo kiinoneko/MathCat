@@ -1,4 +1,5 @@
 """Closed polyhedra in normalized coordinates. Certify small convex problems."""
+from fractions import Fraction
 from itertools import combinations
 from math import isfinite
 
@@ -92,6 +93,7 @@ def optimize(prepared, field, rows):
     sign = {"min": 1, "max": -1}[field["sense"]]
     result = {"status": "unresolved", "global_guaranteed": False, "point": None,
               "value": None, "convex_region": True, "multipliers": {}, "free_point": None}
+    outcome = None
     if field["kind"] == "affine_exp":
         if len(field["a"]) != len(r) or not any(column(field["a"])):
             raise ValueError("nonconstant exponent required")
@@ -103,7 +105,6 @@ def optimize(prepared, field, rows):
         info = result["stationary"] = stationary(q, c)
         convex = info["convex" if sign == 1 else "concave"]
         if convex and info["particular"] is not None:
-            from fractions import Fraction
             free = r + Matrix([Fraction(x) for x in info["particular"]])
             result["free_point"] = list(map(float, free))
         elif not rows:
@@ -126,5 +127,14 @@ def optimize(prepared, field, rows):
     proof, z, _ = _kkt(eye(len(r)), zeros(len(r), 1), rows)
     if proof in ("exhausted", "inconsistent"):
         return dict(result, status="infeasible")
-    return dict(result, reason="active_set_limit" if proof == "limit" else "no_global_certificate",
-                feasible_witness=strings(z) if z is not None else None)
+    if z is not None and outcome == "exhausted" and info["kernel"]:
+        # A feasible ray in ker(Q) with negative signed slope certifies unboundedness.
+        cone = [(name, eq, a, 0) for name, eq, a, _ in rows]
+        cone.extend((f"kernel:{i}", True, h[:, i], 0) for i in range(len(r)))
+        cone.append(("ray:slope", False, sign*g, -1))
+        direction, ray, _ = _kkt(eye(len(r)), zeros(len(r), 1), cone)
+        if direction == "certified":
+            return dict(result, status="unbounded", feasible_witness=strings(z), ray=strings(ray))
+        outcome = direction
+    reason = "active_set_limit" if "limit" in (proof, outcome) else "no_global_certificate"
+    return dict(result, reason=reason, feasible_witness=strings(z) if z is not None else None)

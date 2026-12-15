@@ -49,3 +49,28 @@ class PlanTests(unittest.TestCase):
         s["field"]["formula"] = "__import__('os')"
         with self.assertRaises(ValidationError):
             build(s)
+
+    def test_input_bounds_even_without_usable_points(self):
+        s = scene()
+        for p in s["space"]["points"]:
+            p["values"][0] = None
+        s["field"].update(kind="affine_exp", a=[1e35, 1], offset=0)
+        with self.assertRaises(ValueError):
+            build(s)
+        s["field"]["a"] = [1, 1]
+        s["space"]["axes"][1]["bounds"] = [0, 10]
+        s["space"]["points"][0]["values"][1] = 1e40
+        with self.assertRaises(ValueError):
+            build(s)
+
+    def test_sixteen_coordinates(self):
+        s = scene()
+        space = s["space"]
+        space["dimension"] = 16
+        space["axes"] = [dict(space["axes"][0], key=f"x{i}") for i in range(16)]
+        for point in [space["reference"], *space["points"]]:
+            point.update(axes=[a["key"] for a in space["axes"]], units=["m"]*16, values=list(range(16)))
+        space["reference"]["values"] = [0]*16
+        r = execute(build(s)[3])
+        self.assertEqual(r["status"], "ok")
+        self.assertEqual(r["steps"]["sample_0"]["outputs"]["potential"], "620")

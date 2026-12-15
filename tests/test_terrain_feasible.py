@@ -62,3 +62,15 @@ class ConstraintTests(unittest.TestCase):
         for rows in ([row("a", [1], 0)], [row("a", [1, 0], 1)]*2):
             with self.assertRaises(ValueError):
                 solve(space(), rows)
+
+    def test_unbounded_ray_with_constraints(self):
+        field = dict(kind="quadratic", q=[[2, 0], [0, 0]], c=[0, -2], offset=0, sense="min")
+        rows = [row("start", [0, -1], -1), row("fixed", [1, 0], 3, "eq")]
+        r = solve(space(), rows, field)
+        self.assertEqual(r["status"], "unbounded")
+        self.assertEqual(r["feasible_witness"], ["3", "1"])
+        self.assertEqual(r["ray"], ["0", "1/2"])
+        r = solve(space(), rows+[row("stop", [0, 1], 6)], field)
+        self.assertEqual(r["status"], "optimal")
+        self.assertEqual(r["point"]["z"], [3, 6])
+        self.assertEqual(r["value"], -3)

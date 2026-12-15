@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。R34 の検査を実施。反映と CI の状態を確認して 全体検査と境界条件の点検 から再開する。
-- 直近の GitHub 合格点は `071aadb9446e5f657ea8a1530aeb44e5048bd9d1`。
+- **005-A・B 完了、005-C 作業中**。CQA の検査を実施。反映と CI の状態を確認して 回帰検査・再実行・検証記録の確定 から再開する。
+- 直近の GitHub 合格点は `d63fb44958b6eb81ba97545b1738afa5707b022f`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -190,3 +190,11 @@ R12 反映済み [`071aadb9446e5f657ea8a1530aeb44e5048bd9d1`](https://github.com
 参照モデル4件合格。第3例で等式緩和の下界1/2、境界での最小値5/8、乗数と不適合点を検査。第4例で重み・規格化・基準点の変更、最近接先の逆転と不完全点の除外を確認した。
 
 対象は `models/terrain/constrained.json`、`models/terrain/attributes.json`、`models/terrain/README.md`、`tests/test_terrain_models.py` と本台帳。
+
+R34 反映済み [`d63fb44958b6eb81ba97545b1738afa5707b022f`](https://github.com/kiinoneko/MathCat/commit/d63fb44958b6eb81ba97545b1738afa5707b022f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49662841942)
+
+### CQA
+
+地形37テスト、知識39件と索引の検査に合格。全点欠損時の係数と領域外の異常入力を拒否し、16軸で値620を検算。制約を保つ無限方向と上限導入後の解を確認。旧モデルの検証対象文書へのリンク追加はハッシュ不一致で検出したため取り消し、案内をルートREADMEと接続規格に置いた。
+
+対象は `README.md`、`implementations/terrain/feasible.py`、`implementations/terrain/plan.py`、`implementations/terrain/space.py`、`interfaces/pipeline.md`、`interfaces/terrain-result.schema.json`、`models/static-terrain.md`、`tests/test_terrain_feasible.py`、`tests/test_terrain_plan.py` と本台帳。

@@ -136,6 +136,7 @@
         },
         "exact_value": {"type": "string"},
         "reason": {"type": "string"},
+        "ray": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
         "feasible_witness": {"anyOf": [{"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}}, {"type": "null"}]}
       },
       "if": {"properties": {"status": {"enum": ["optimal"]}}, "required": ["status"]},
