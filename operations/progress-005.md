@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。B2 の検査を実施。反映と CI の状態を確認して B3 の依存順と搬送 から再開する。
-- 直近の GitHub 合格点は `c8b5316d76b1992d97575a3e66d8a9dede00c330`。
+- **005-A 完了、005-B 作業中**。B3 の検査を実施。反映と CI の状態を確認して B4 の分岐・停止制御 から再開する。
+- 直近の GitHub 合格点は `95ddc5f1fcee42df01fb02864f53936b5d53f5c2`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -76,3 +76,11 @@ B1 反映済み [`c8b5316d76b1992d97575a3e66d8a9dede00c330`](https://github.com/
 有理数、浮動小数、列とベクトル、確率、長さ・時間を検査。対象9テストに合格。1/2 は厳密変換でき、1/3 では絶対許容誤差0の拒否と微小誤差の記録を確認した。
 
 対象は `implementations/pipeline/conversion.py`、`tests/test_pipeline_conversion.py`、`interfaces/pipeline.md` と本台帳。
+
+B2 反映済み [`95ddc5f1fcee42df01fb02864f53936b5d53f5c2`](https://github.com/kiinoneko/MathCat/commit/95ddc5f1fcee42df01fb02864f53936b5d53f5c2) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655046430)
+
+### B3
+
+対象14テスト合格。記載順を逆にしたベクトル和から距離計算へ、m から cm に明示換算して搬送した。未定義の出力、循環、未知の手法、暗黙変換、未確定の量を拒否。
+
+対象は `implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。
