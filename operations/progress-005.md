@@ -4,14 +4,14 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。接続試験 の検査を実施。反映と CI の状態を確認して 検証記録と完了判定 から再開する。
-- 直近の GitHub 合格点は `a6dc946f1b027adbec1fed6d25a5912822bc779f`。
+- **005-A・005-B 完了**。次回「次」では最新の GitHub と[引継ぎ](handover-005.md)を照合して 005-C（静的概念地形）から再開する。
+- 005-B の機能・接続試験の確定 SHA は `6d7090f8692ccaae509db709a3c2ca08720eaab3`。GitHub の directive-005 に反映済み。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
 |---|---|---|
 | 005-A | 複合数理モデル標準規格 | 完了 |
-| 005-B | 数理機能接続機構 | 作業中 |
+| 005-B | 数理機能接続機構 | 完了 |
 | 005-C | 静的概念地形 | 未着手 |
 | 005-D | 動的概念地形 | 未着手 |
 | 005-E | 多次元属性分析 | 未着手 |
@@ -108,3 +108,11 @@ B5 反映済み [`a6dc946f1b027adbec1fed6d25a5912822bc779f`](https://github.com/
 第005-A号の記入例と同一の登録票で初期0ビット、一段後1ビットを確認。既存106件と追加28件の全134テスト、登録39件、表示、索引、従来の CLI 例を照合した。23手法を一つの計画で検査し、中間失敗後の独立工程の継続も実行順で確認した。
 
 対象は `interfaces/examples/markov-entropy.pipeline.json`、`tests/test_pipeline_integration.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。
+
+接続試験 反映済み [`6d7090f8692ccaae509db709a3c2ca08720eaab3`](https://github.com/kiinoneko/MathCat/commit/6d7090f8692ccaae509db709a3c2ca08720eaab3) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49656619555)
+
+### 005-B　完了判定
+
+2026-12-16。[接続規格](../interfaces/pipeline.md)、[入出力例](../interfaces/examples/markov-entropy.pipeline.json)、[検証記録](../verification/catalog-005-B.json)、[実行記録](../verification/markov-entropy-005-B.json)を照合した。接続試験のコミットで作業差分がないことを確認し、保存した計画から実行記録を再生成した。出力はバイト単位で一致した。検証・実行記録を追加し、専用台帳と引継ぎ資料を更新した。
+
+本工程で作業不能の項目はない。23手法の接続範囲は各1操作と契約に示した出力に限る。005-C〜J、実データの校正（[課題020](issues.md)）、外部専門機関との実接続、PR、main への統合は未実施。

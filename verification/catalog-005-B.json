@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-16",
+  "branch": "directive-005",
+  "base_sha": "9c5525e458eb2257b797660a3151a918100e11fb",
+  "tested_sha": "6d7090f8692ccaae509db709a3c2ca08720eaab3",
+  "scope": "第005-B号の接続規格、実行制御、記録、例と回帰検査。ハッシュはこの検証記録と同じコミットの対象ファイル。記録自身は除く。",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "result": "pass",
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_pipeline*.py'",
+    "python -m unittest discover -s tests -p 'test_pipeline_integration.py' -v",
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "git diff --cached --check"
+  ],
+  "checks": [
+    "既存106件、追加28件の計134テスト合格。39件の知識登録、計算対応23手法、理論専用16件を維持。第004号の169ファイル、第005-A号の8ファイルを着手時に照合。更新対象は専用台帳と引継ぎ資料。",
+    "B1〜B5 と接続試験を別々にコミット。23手法各1操作の入力と公開出力を既存サービスで検査。全操作を1計画からも試行。",
+    "手計算で初期 (1,0) は 0 bit、一段後 (1/2,1/2) は 1 bit。既存 markov と information で同じ結果。各分布の型・列変換の最大絶対誤差は0。",
+    "次元・尺度・単位・状態順・不正確率・未知手法・依存循環・未定義参照・暗黙変換・非有限値・許容誤差超過を拒否。分岐、予算、部分失敗、独立工程の継続、固定乱数種の再現を確認。",
+    "実行記録の plan をキーと値を保った UTF-8 JSON として標準入力に渡し、作業差分のない同一コミットと環境で再実行。記録全体がバイト単位で一致。詳細な環境は実行記録に記載。"
+  ],
+  "execution_record": "verification/markov-entropy-005-B.json",
+  "limitations": [
+    "接続対象は手法ごとの選定操作だけ。自動の意味解釈、任意の単位換算、実時間・メモリの保証は対象外。",
+    "仮想例のプログラム検査。数学的仮定の自動認定、独立査読、実証、実際の外部機関連携は行っていない。"
+  ],
+  "ci": [
+    {
+      "stage": "B1",
+      "sha": "c8b5316d76b1992d97575a3e66d8a9dede00c330",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49654832303",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    {
+      "stage": "B2",
+      "sha": "95ddc5f1fcee42df01fb02864f53936b5d53f5c2",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49655046430",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    {
+      "stage": "B3",
+      "sha": "948eb0e85e414fe21f9f58197d60e9a4711b8b74",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49655322177",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    {
+      "stage": "B4",
+      "sha": "954aeaba814da8b66ff77c6fb671301d76579abe",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49655655582",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    {
+      "stage": "B5",
+      "sha": "a6dc946f1b027adbec1fed6d25a5912822bc779f",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49656121371",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    {
+      "stage": "接続試験",
+      "sha": "6d7090f8692ccaae509db709a3c2ca08720eaab3",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49656619555",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "sha256": {
+    "implementations/pipeline/__init__.py": "12de841f99b9c2fedcd007459bc76e0b67d424fb3282c1f923c7368e98b6df03",
+    "implementations/pipeline/__main__.py": "8c1be0d55d91674eadabb49fdef80dc03fe779b49d4154e64c53374bf6260903",
+    "implementations/pipeline/contracts.py": "0eba23583f3411da0642efe23dedc24bf95ad9e224a621c593fc9c491c0a8d73",
+    "implementations/pipeline/control.py": "7df8b8af3e4f148d29a83c24854c965178687ab1e342d900b755a9f4d3a6e158",
+    "implementations/pipeline/conversion.py": "30883ba0386b85b3d92a41a97e7bb9a85590b3816228500b8af8593dd29d79c3",
+    "implementations/pipeline/engine.py": "0044ed262fe307a771639bd27ca9af4e1d8926ebc901da2c6862171342136186",
+    "implementations/pipeline/history.py": "6894b8fd5937940730ed2880a59822d747ba0718e78764fe237d3b06a183fdae",
+    "interfaces/examples/markov-entropy.pipeline.json": "ae8f05ada284d7b1f29a337fdf8d4c64d1e742bbb34a103402fbf1e1376e0301",
+    "interfaces/pipeline-result.schema.json": "fa2deb914ea0fef64dedd18f114699a070f7d5563177061653a7e0694f4789a3",
+    "interfaces/pipeline.md": "c9043f0485e1b2adb55a06e2946229053ac7e286c54491e63a5e08767204acf2",
+    "interfaces/pipeline.schema.json": "fa003539b827ded7333541c59f4d31605a1428c9ff4a4fb7586a9129660579ab",
+    "operations/handover-005.md": "6eec9bdb9694d1804f265a1fd5f1e2d44b4cdb2cc8777982dc3c2a62a856d5f3",
+    "operations/progress-005.md": "72c40017dd127c95d0670a63baf263392255c3035c8c37594e55dd8aabbb3dd3",
+    "tests/test_pipeline_contracts.py": "ade9e206437832adcc8b8ab5d1251c94abf18229589a4495c372d725ff48d03c",
+    "tests/test_pipeline_conversion.py": "7fcb5f38dee98ee860a7ff99b9738228acf0794a3e26c8fa0d5a745b72c243eb",
+    "tests/test_pipeline_engine.py": "efee00b6c85cdbba51e3a51874ae186101753ddf18524079fe7bb2e3a37c5934",
+    "tests/test_pipeline_history.py": "7a9170da68e5b1e41c95afdb11196727349eb82a08c1b88409533c2938c08b5d",
+    "tests/test_pipeline_integration.py": "cb0ad48e7616379eaceec7f3c69a1c5612a0636df1bb3dd5380c0be814252969",
+    "verification/markov-entropy-005-B.json": "14b23ed81826405609fcdd533f3a9b047fa772f0dd39a3126cf5fa59dc5659fd"
+  }
+}
