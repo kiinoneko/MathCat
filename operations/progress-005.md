@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。B5 の検査を実施。反映と CI の状態を確認して 接続試験と回帰検査 から再開する。
-- 直近の GitHub 合格点は `954aeaba814da8b66ff77c6fb671301d76579abe`。
+- **005-A 完了、005-B 作業中**。接続試験 の検査を実施。反映と CI の状態を確認して 検証記録と完了判定 から再開する。
+- 直近の GitHub 合格点は `a6dc946f1b027adbec1fed6d25a5912822bc779f`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -100,3 +100,11 @@ B4 反映済み [`954aeaba814da8b66ff77c6fb671301d76579abe`](https://github.com/
 対象22テスト合格。固定種での再実行、計画の保存、検証記録・コミットとの照合、部分失敗の証跡、重複キーと非有限値等の拒否を確認。カタログに23手法を確認した。
 
 対象は `implementations/pipeline/history.py`、`implementations/pipeline/__main__.py`、`implementations/pipeline/engine.py`、`implementations/pipeline/contracts.py`、`tests/test_pipeline_history.py`、`interfaces/pipeline-result.schema.json`、`interfaces/pipeline.md` と本台帳。
+
+B5 反映済み [`a6dc946f1b027adbec1fed6d25a5912822bc779f`](https://github.com/kiinoneko/MathCat/commit/a6dc946f1b027adbec1fed6d25a5912822bc779f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49656121371)
+
+### 接続試験
+
+第005-A号の記入例と同一の登録票で初期0ビット、一段後1ビットを確認。既存106件と追加28件の全134テスト、登録39件、表示、索引、従来の CLI 例を照合した。23手法を一つの計画で検査し、中間失敗後の独立工程の継続も実行順で確認した。
+
+対象は `interfaces/examples/markov-entropy.pipeline.json`、`tests/test_pipeline_integration.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。

@@ -123,7 +123,8 @@ class ExecutionControlTests(unittest.TestCase):
         plan["steps"]["distance"]["inputs"]["y"]["value"] = [0]
         add_step(plan, "dependent", "sample", {"x": [1, 4]}, ["distance"])
         plan["steps"]["dependent"]["after"] = ["distance"]
-        add_step(plan, "separate", "sample", {"x": [1, 3]})
+        add_step(plan, "separate", "sample", {"x": [1, 3]}, ["sum"])
+        plan["steps"]["separate"]["after"] = ["sum"]
         result = execute(plan)
         self.assertEqual(result["status"], "partial")
         records = result["steps"]
@@ -132,7 +133,7 @@ class ExecutionControlTests(unittest.TestCase):
         self.assertIn("dimension", records["distance"]["reason"])
         self.assertEqual(records["dependent"]["status"], "blocked")
         self.assertEqual(records["separate"]["outputs"]["mean"], "2")
-        self.assertNotIn("dependent", result["attempted"])
+        self.assertEqual(result["attempted"], ["sum", "distance", "separate"])
 
     def test_bad_inputs_and_service_error(self):
         plan = fixture()

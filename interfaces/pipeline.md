@@ -64,3 +64,19 @@ Python では `from implementations.pipeline.engine import execute` として `e
 - `run_id` は依頼元の追跡用 ID。実行記録は入力を含むため、公開時は資料の取扱条件を確認する。再現には保存した `plan` を同一環境で再実行する。計画の SHA-256 はキー順を整えた空白なし UTF-8 JSON から計算する。
 - `environment` に実行時の Git HEAD、作業差分の有無、実装・規格・登録・検証記録の内容ハッシュ、Python と依存版を残す。Git 情報が取れない欄は null。作業差分がある場合は SHA だけで再現できない。数値ライブラリや機種が異なる場合のビット単位の一致は保証しない。
 - `mathematical_review` と `empirical_review` は `not_assessed`。正常終了は、個別の数理的仮定や実証的妥当性を自動的に認定しない。
+
+## 二状態の検算例
+
+[実行計画](examples/markov-entropy.pipeline.json)には [005-A の登録票](../models/examples/composite-model.json)をそのまま収録した。状態順は A、B。仮定した行列の行を順に (1/2, 1/2)、(0, 1) とする。初期分布は (1, 0)。行列の零乗は単位行列、一乗では初期分布を左から掛けると第1行になる。
+
+```sh
+python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json
+python -m unittest discover -s tests -p 'test_pipeline*.py'
+```
+
+| 工程 | markov の有理数出力 | information へ渡す表 | 結果 |
+|---|---|---|---|
+| advance_0 → entropy_0 | `["1","0"]` | `[[1.0],[0.0]]` | 0 ビット |
+| advance_1 → entropy_1 | `["1/2","1/2"]` | `[[0.5],[0.5]]` | 1 ビット |
+
+各行で `to_real` と `column` を明示する。絶対許容誤差0で両変換とも情報損失なし。各工程の `outputs.joint` が一列の同時確率表のエントロピーであり、第2変数が定数なので第1変数のエントロピーと等しい。浮動小数の `-0.0` はここでは0を表す。底2の定義に代入すると初期値は確率1の項だけで0、一段後は 1/2 ビットが二項で合計1。一般の推移での単調増加は仮定しない。
