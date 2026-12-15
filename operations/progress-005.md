@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。C4 の検査を実施。反映と CI の状態を確認して C5 接続と仮定の比較 から再開する。
-- 直近の GitHub 合格点は `be40c742d077009d5c4b852407b7e41623d0050f`。
+- **005-A・B 完了、005-C 作業中**。C5a の検査を実施。反映と CI の状態を確認して C5b 比較と感度分析 から再開する。
+- 直近の GitHub 合格点は `7d6e170e19fb59228501e9cc747e847044883b42`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -150,3 +150,11 @@ C3 反映済み [`be40c742d077009d5c4b852407b7e41623d0050f`](https://github.com/
 制約5テスト合格。境界、等式と不等式の同時適用、最適点の移動、実行不能、非有界、未判定、実行上限を確認した。
 
 対象は `implementations/terrain/feasible.py`、`tests/test_terrain_feasible.py`、`models/static-terrain.md` と本台帳。
+
+C4 反映済み [`7d6e170e19fb59228501e9cc747e847044883b42`](https://github.com/kiinoneko/MathCat/commit/7d6e170e19fb59228501e9cc747e847044883b42) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49661033175)
+
+### C5a
+
+計画3件と従来の連続実行28件に合格。指数関数プロファイルで既存の局所微分専用の次数検査が誤適用されたため、登録した操作名で制限を選択するよう修正。閉じた入力、上限、登録票、結果の搬送を確認した。
+
+対象は `implementations/terrain/plan.py`、`implementations/pipeline/engine.py`、`interfaces/terrain.schema.json`、`tests/test_terrain_plan.py`、`models/static-terrain.md` と本台帳。

@@ -114,7 +114,7 @@ def dispatch(plan, key, steps, records, log):
         data[name] = value
 
     log["seed"] = data.get("seed")
-    operation_limits(step.method, data)
+    operation_limits(entry.get("profile", step.method), data)
     log["normalization"] = normalization(step.method, data)
     if "steps" in data:
         sizes["t"] = data["steps"] + 1
