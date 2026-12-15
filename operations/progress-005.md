@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- 作業中は 005-A。既存成果と登録票の構造を確認済み。再開地点は参照整合性の検査と登録規格の文書化。
-- GitHub で確認した直近の SHA は `2f608e791c61229cc8ee1eff44d255de93a31412`。[A1 の自動検査](https://github.com/kiinoneko/MathCat/actions/runs/49501757881)に合格した。
+- 作業中は 005-A。登録票の形式と参照を確認済み。再開地点は登録規格の文書化と全体の回帰検査。
+- GitHub で確認した直近の SHA は `f50d1c81e918b02b7f9d32132a7f2ecf1c03cec2`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。下表には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -31,6 +31,14 @@
 
 追加は `operations/progress-005.md` と `operations/handover-005.md`。案内を `operations/README.md` に追記。未解決の [MC-ISSUE-020](issues.md) は概念地形の統合・校正と実データでの検証を含むため継続する。
 
+反映済み [2f608e7](https://github.com/kiinoneko/MathCat/commit/2f608e791c61229cc8ee1eff44d255de93a31412) · [自動検査合格](https://github.com/kiinoneko/MathCat/actions/runs/49501757881)
+
 ### A2　登録票の構造と記入例
 
 [JSON Schema](../governance/composite-model.schema.json)、[架空の二状態系の記入例](../models/examples/composite-model.json)、[検査コード](../tests/test_composite_model.py)を追加し、この台帳を更新した。Draft 2020-12 のメタスキーマ検査、記入例、根拠区分・証拠不足・未知値・余分なキー・概念地形の項目などを検査。対象テスト8件に合格。記入例は知識の登録件数に含めない。
+
+反映済み [f50d1c8](https://github.com/kiinoneko/MathCat/commit/f50d1c81e918b02b7f9d32132a7f2ecf1c03cec2) · [自動検査合格](https://github.com/kiinoneko/MathCat/actions/runs/49502197953)
+
+### A3　登録時の参照検査
+
+[静的検査](../implementations/composite_model.py)を追加。検査コードと台帳を更新。記入例を新規候補として検査し、対象テスト計15件に合格。知識と提供名の不一致、撤回・証跡欠損、量の重複と参照切れ、手法間の依存循環、非有限値や重複キーの拒否を確認した。計算手法は呼び出さない。

@@ -1,9 +1,14 @@
 """Contract tests for model descriptions. No analysis is run here."""
+import io
+import json
 import unittest
 from copy import deepcopy
+from graphlib import CycleError
+from unittest.mock import patch
 
 from jsonschema import Draft202012Validator, ValidationError
 
+from implementations.composite_model import main, validate_model
 from implementations.registry import ROOT, read
 
 
@@ -111,3 +116,71 @@ class ModelSchemaTests(unittest.TestCase):
         for key in fields:
             with self.subTest(key=key):
                 self.reject({**self.model, "terrain": {k: v for k, v in terrain.items() if k != key}})
+
+
+class ModelReferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.model = read(EXAMPLE)
+        self.advance = self.model["methods"]["advance"]
+        self.entropy = self.model["methods"]["entropy"]
+
+    def test_example_and_existing_id(self):
+        validate_model(self.model)
+        self.model["id"] = "MC-MOD-000001"
+        with self.assertRaisesRegex(ValueError, "already registered"):
+            validate_model(self.model, new=True)
+
+    def test_unknown_and_ambiguous_quantities(self):
+        self.advance["quantities"].append("typo")
+        with self.assertRaisesRegex(ValueError, "unknown quantities"):
+            validate_model(self.model)
+        self.model["parameters"]["p"] = self.model["parameters"]["initial"]
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            validate_model(self.model)
+
+    def test_missing_self_and_cyclic_references(self):
+        for key in ("missing", "advance"):
+            self.advance["depends_on"] = {key: "入力の根拠"}
+            with self.assertRaisesRegex(ValueError, "invalid dependency"):
+                validate_model(self.model)
+        self.advance["depends_on"] = {"entropy": "循環例"}
+        with self.assertRaises(CycleError):
+            validate_model(self.model)
+
+    def test_missing_or_self_citation(self):
+        for key in ("MC-KN-999999", self.model["id"]):
+            self.advance["knowledge_id"] = key
+            with self.assertRaisesRegex(ValueError, "unknown knowledge|cite itself"):
+                validate_model(self.model)
+
+    def test_unverified_and_missing_evidence(self):
+        record = read(ROOT / "knowledge/records/MC-KN-000031.json")
+        with patch("implementations.composite_model.read", return_value=record):
+            record["verification"]["status"] = "withdrawn"
+            with self.assertRaisesRegex(ValueError, "unverified"):
+                validate_model(self.model)
+            record["verification"]["status"] = "verified"
+            record["verification"]["record"] = "verification/records/MC-VER-999999.json"
+            with self.assertRaisesRegex(ValueError, "missing or unsafe path"):
+                validate_model(self.model)
+
+    def test_method_mismatch_and_theory_only(self):
+        for method in ("markov", "unsupported", None):
+            self.entropy["method"] = method
+            with self.assertRaisesRegex(ValueError, "method does not match"):
+                validate_model(self.model)
+        self.entropy["knowledge_id"] = "MC-KN-000008"
+        validate_model(self.model)
+        self.entropy["method"] = "information"
+        with self.assertRaisesRegex(ValueError, "method does not match"):
+            validate_model(self.model)
+
+    def test_cli_rejects_duplicate_keys_and_nonfinite_values(self):
+        raw = json.dumps(self.model)
+        cases = [raw.replace("{", '{"id": "MC-MOD-000002",', 1)]
+        for token in ("NaN", "Infinity", "-Infinity", "1e500"):
+            cases.append(raw.replace('"(1, 0)"', token))
+        for data in cases:
+            with self.subTest(data=data[:55]), patch("sys.argv", ["check"]), \
+                    patch("sys.stdin", io.StringIO(data)), patch("sys.stderr", io.StringIO()):
+                self.assertEqual(main(), 2)
