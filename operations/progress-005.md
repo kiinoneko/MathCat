@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A 完了、005-B 作業中**。B4 の検査を実施。反映と CI の状態を確認して B5 の証跡と再現性 から再開する。
-- 直近の GitHub 合格点は `948eb0e85e414fe21f9f58197d60e9a4711b8b74`。
+- **005-A 完了、005-B 作業中**。B5 の検査を実施。反映と CI の状態を確認して 接続試験と回帰検査 から再開する。
+- 直近の GitHub 合格点は `954aeaba814da8b66ff77c6fb671301d76579abe`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -92,3 +92,11 @@ B3 反映済み [`948eb0e85e414fe21f9f58197d60e9a4711b8b74`](https://github.com/
 対象19テスト合格。中間の次元不一致による停止、成功結果保持、独立枝の継続、分岐の両側、異常入力、予算超過を検査。
 
 対象は `implementations/pipeline/control.py`、`implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md`、`interfaces/pipeline.schema.json` と本台帳。
+
+B4 反映済み [`954aeaba814da8b66ff77c6fb671301d76579abe`](https://github.com/kiinoneko/MathCat/commit/954aeaba814da8b66ff77c6fb671301d76579abe) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655655582)
+
+### B5
+
+対象22テスト合格。固定種での再実行、計画の保存、検証記録・コミットとの照合、部分失敗の証跡、重複キーと非有限値等の拒否を確認。カタログに23手法を確認した。
+
+対象は `implementations/pipeline/history.py`、`implementations/pipeline/__main__.py`、`implementations/pipeline/engine.py`、`implementations/pipeline/contracts.py`、`tests/test_pipeline_history.py`、`interfaces/pipeline-result.schema.json`、`interfaces/pipeline.md` と本台帳。

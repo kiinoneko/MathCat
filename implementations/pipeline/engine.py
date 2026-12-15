@@ -6,9 +6,10 @@ from jsonschema import ValidationError
 from .. import service
 from ..composite_model import validate_model
 from ..registry import ROOT, validate_schema
-from .contracts import CONTRACTS, VERSION, check, ports
+from .contracts import CONTRACTS, check, ports
 from .control import MAX_STEPS, argument_limits, guard, operation_limits, plan_limits
 from .conversion import check_link, convert
+from .history import environment, new_record, normalization, report
 
 
 @dataclass
@@ -104,7 +105,9 @@ def dispatch(plan, key, steps, records, log):
             raise ValueError(f"{name}: numeric parameter differs from model")
         data[name] = value
 
+    log["seed"] = data.get("seed")
     operation_limits(step.method, data)
+    log["normalization"] = normalization(step.method, data)
     if "steps" in data:
         sizes["t"] = data["steps"] + 1
     context = {"purpose": model["purpose"], "assumptions": model["assumptions"],
@@ -126,12 +129,13 @@ def dispatch(plan, key, steps, records, log):
 
 def execute(plan):
     steps, order = compile_plan(plan)
+    runtime = environment()
     records = {}
     calls = []
     for key in order:
         definition = plan["steps"][key]
         step = steps[key]
-        log = {"inputs": {}, "outputs": {}, "transfers": [], "reason": None}
+        log = new_record(definition, step)
         records[key] = log
         blocked = sorted(k for k in step.parents if records[k]["status"] != "ok")
         if blocked:
@@ -159,5 +163,4 @@ def execute(plan):
     status = "ok"
     if "failed" in outcomes:
         status = "partial" if "ok" in outcomes else "failed"
-    return {"schema_version": VERSION, "status": status, "order": order,
-            "attempted": calls, "steps": records}
+    return report(plan, status, order, calls, records, runtime)
