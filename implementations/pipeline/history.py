@@ -56,11 +56,11 @@ def normalization(method, data):
 
 def new_record(entry, step):
     key = METHODS[step.method][0]
-    spec = CONTRACTS[step.method]
+    spec = step.variant.contract if step.variant else CONTRACTS[step.method]
     evidence = read(ROOT / f"knowledge/records/{key}.json")["verification"]["record"]
     return {"alias": entry["uses"], "method": step.method, "knowledge_id": key,
             "parents": sorted(step.parents), "inputs": {}, "outputs": {},
-            "transfers": [], "reason": None, "fixed": dict(spec.fixed),
+            "transfers": [], "reason": None, "fixed": ({"profile": entry["profile"]} if step.variant else dict(spec.fixed)),
             "precision": spec.precision, "conditions": spec.conditions,
             "ports": {"inputs": {k: v.describe() for k, v in step.inputs.items()},
                       "outputs": {k: v.describe() for k, v in step.outputs.items()}},

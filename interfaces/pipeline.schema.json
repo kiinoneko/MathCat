@@ -24,6 +24,7 @@
       "required": ["uses", "inputs"],
       "properties": {
         "uses": {"$ref": "#/$defs/name"},
+        "profile": {"$ref": "#/$defs/name"},
         "unit": {"enum": ["1", "m", "cm", "s", "ms"]},
         "states": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
                    "items": {"type": "string", "pattern": "\\S", "maxLength": 80}},

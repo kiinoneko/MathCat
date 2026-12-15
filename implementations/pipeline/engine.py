@@ -9,6 +9,7 @@ from ..registry import ROOT, validate_schema
 from .contracts import CONTRACTS, check, ports
 from .control import MAX_STEPS, argument_limits, guard, operation_limits, plan_limits
 from .conversion import check_link, convert
+from .variants import Variant, select
 from .history import environment, new_record, normalization, report
 
 
@@ -18,6 +19,7 @@ class Step:
     inputs: dict
     outputs: dict
     parents: set
+    variant: Variant | None = None
 
 
 def source_port(steps, ref):
@@ -41,7 +43,13 @@ def compile_plan(plan):
         if alias is None or alias["method"] not in CONTRACTS:
             raise ValueError(f"{key}: unknown or non-executable method")
         method = alias["method"]
-        inputs, outputs = ports(method, entry.get("unit", "1"), entry.get("states", []))
+        variant = select(method, entry["profile"]) if "profile" in entry else None
+        if variant:
+            if entry.get("unit", "1") != "1" or "states" in entry:
+                raise ValueError("only dimensionless coordinates in terrain profiles")
+            inputs, outputs = variant.contract.inputs, variant.contract.outputs
+        else:
+            inputs, outputs = ports(method, entry.get("unit", "1"), entry.get("states", []))
         if inputs.keys() != entry["inputs"].keys():
             raise ValueError(f"{key}: expected inputs {sorted(inputs)}")
         if any(quantities[q]["basis"]["kind"] == "unknown" for q in alias["quantities"]):
@@ -54,7 +62,7 @@ def compile_plan(plan):
                 meta = quantities[variable]
                 if (meta["unit"], meta["scale"]) != (inputs[name].unit, inputs[name].scale):
                     raise ValueError(f"{key}.{name}: incompatible model unit or scale")
-        steps[key] = Step(method, inputs, outputs, set(entry.get("after", [])))
+        steps[key] = Step(method, inputs, outputs, set(entry.get("after", [])), variant)
 
     graph = TopologicalSorter()
     for key in sorted(steps):
@@ -110,21 +118,28 @@ def dispatch(plan, key, steps, records, log):
     log["normalization"] = normalization(step.method, data)
     if "steps" in data:
         sizes["t"] = data["steps"] + 1
-    context = {"purpose": model["purpose"], "assumptions": model["assumptions"],
-               "data_basis": plan["data_basis"], "units": {k: v.unit for k, v in step.inputs.items()}}
-    response = service.handle({"schema_version": "0.1.0", "request_id": key,
-                               "method": step.method, "context": context,
-                               "data": {**data, **CONTRACTS[step.method].fixed}})
-    if response["status"] != "ok":
-        raise ValueError(f"{response['status']}: {response['errors'][0]['message']}")
-    if response["knowledge_ids"] != [alias["knowledge_id"]]:
-        raise ValueError("unexpected service identity")
+    if step.variant:
+        # validate_model already validated the associated knowledge and its evidence.
+        result = step.variant.compute(**data)
+        verification = [log["verification_record"]]
+    else:
+        context = {"purpose": model["purpose"], "assumptions": model["assumptions"],
+                   "data_basis": plan["data_basis"], "units": {k: v.unit for k, v in step.inputs.items()}}
+        response = service.handle({"schema_version": "0.1.0", "request_id": key,
+                                   "method": step.method, "context": context,
+                                   "data": {**data, **CONTRACTS[step.method].fixed}})
+        if response["status"] != "ok":
+            raise ValueError(f"{response['status']}: {response['errors'][0]['message']}")
+        if response["knowledge_ids"] != [alias["knowledge_id"]]:
+            raise ValueError("unexpected service identity")
+        result = response["result"]
+        verification = response["verification_refs"]
     outputs = {}
     for name, port in step.outputs.items():
-        value = response["result"][name]
+        value = result[name]
         check(port, value, sizes)
         outputs[name] = value
-    log.update(outputs=outputs, status="ok", verification=response["verification_refs"])
+    log.update(outputs=outputs, status="ok", verification=verification)
 
 
 def execute(plan):

@@ -218,6 +218,7 @@ def check(port, value, sizes):
 
 
 def catalog():
+    from .variants import descriptions
     result = {}
     for name, spec in CONTRACTS.items():
         key = METHODS[name][0]
@@ -230,7 +231,7 @@ def catalog():
             "outputs": {k: v.describe() for k, v in spec.outputs.items()},
         }
     return {
-        "schema_version": VERSION, "methods": result,
+        "schema_version": VERSION, "methods": result, "profiles": descriptions(),
         "unit_dimensions": UNITS,
         "configurable_units": {k: ["1", "m", "cm", "s", "ms"] for k in ("linear", "metrics", "sample")},
         "ordered_states": ["markov", "information"],

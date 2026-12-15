@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A・B 完了、005-C 作業中**。C1 の検査を実施。反映と CI の状態を確認して C2 距離・近接構造 から再開する。
-- 直近の GitHub 合格点は `aae32418aba7e81ee71e70aef495a76edd83c3f5`。
+- **005-A・B 完了、005-C 作業中**。C2 の検査を実施。反映と CI の状態を確認して C3 スカラー場と停留点 から再開する。
+- 直近の GitHub 合格点は `ac8bb0fee460103d580ed1f235a2e5c9ad68148d`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -126,3 +126,11 @@ B5 反映済み [`a6dc946f1b027adbec1fed6d25a5912822bc779f`](https://github.com/
 状態空間の5テスト合格。原座標への復元、次元・単位・尺度・重み・規格化の拒否、欠損・未知・領域外の区別を確認した。
 
 対象は `implementations/terrain/__init__.py`、`implementations/terrain/space.py`、`interfaces/terrain-space.schema.json`、`models/static-terrain.md`、`tests/test_terrain_space.py` と本台帳。
+
+C1 反映済み [`ac8bb0fee460103d580ed1f235a2e5c9ad68148d`](https://github.com/kiinoneko/MathCat/commit/ac8bb0fee460103d580ed1f235a2e5c9ad68148d) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49659623240)
+
+### C2
+
+距離4件と従来の接続28件に合格。既存手法との一致、距離公理、擬距離、欠損除外、近接、追加操作の拒否条件を確認した。
+
+対象は `models/static-terrain.md`、`implementations/terrain/distances.py`、`tests/test_terrain_distance.py`、`implementations/pipeline/variants.py`、`interfaces/pipeline.schema.json`、`implementations/pipeline/engine.py`、`implementations/pipeline/contracts.py`、`implementations/pipeline/history.py` と本台帳。
