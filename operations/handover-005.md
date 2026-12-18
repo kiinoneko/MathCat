@@ -122,6 +122,23 @@ python -m verification.replay_005_F
 - F は表示処理。知識39件、計算対応23件、接続26操作は維持した。外部の受渡しは入力 JSON に結果全体を入れ、出典を明示する。数値条件・根拠は元の分析に戻る。表示の成功から数学的正当性、現実への適合、因果関係を推定しない。
 - 課題026・027は [課題台帳](issues.md) を参照。動的表示は確定系1〜2軸又はマルコフ連鎖。重ね合わせには完全に一致する PCA 基準と固定の場が必要。制約と場を切り替える場合は F4 の段階表示を使う。
 
+## 第005-G号　ネットワーク複合分析
+
+2026-12-19。基点 e6676ac57ba2a09ee82be4244204fe069ba52f94。実装・検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。知識39件、計算対応23件、Bの接続26操作を維持。G は[専用の入力](../interfaces/network.schema.json)を受ける。[仕様・参照モデル・図](../models/network/README.md)、[出力](../interfaces/network-result.schema.json)、[保存値](../verification/network-005-G/)、[検証目録](../verification/catalog-005-G.json)を参照。
+
+```sh
+python -m pip install -r requirements-visual.txt
+python -m unittest discover -s tests -p 'test_network_*.py'
+python -m implementations.network < models/network/layers.json
+python -m implementations.network --view overlay < models/network/linked.json
+python -m verification.replay_005_G
+python -m unittest discover -s tests
+```
+
+G7の作業差分なしの状態で2入力の全結果を保存。再検査は同じPython、実装、依存と数値環境で行う。保存した属性・計画の環境を照合し、現在の結果とはGitのコミットと差分フラグだけを除いて比較する。Fの出力は元記録のハッシュを含むため、保存値から21点を各2回生成する。画像の環境差は一覧に出す。同じ描画環境では --strict-images でバイト一致まで確認できる。--write は新規ディレクトリに現在の結果を生成する。将来の変更後は各目録を登録したコミットで照合する。
+
+関係の有無・費用の欠損・対象集合の変化を区別し、実証や権限の推測に用いない。適用限界は[課題017、020、024〜030](issues.md)を参照。実データによる検証・独立査読は未実施。
+
 ## 再開地点
 
-第005-F号の指定範囲まで完了。G〜J は未着手。まず [進捗台帳](progress-005.md)、作業ブランチの先端、未反映の差分、Actions の2ジョブを照合する。次の未着手工程は第005-G号。新たな指令を待つ。PR 作成と main 統合は実施していない。
+第005-G号の指定範囲まで完了。H〜J は未着手。次の指令を待つ。再開時は[進捗台帳](progress-005.md)、先頭コミット、未反映差分、最終資料登録分を含むActionsの両ジョブを照合する。G号のPR作成・mainへの反映は行っていない。

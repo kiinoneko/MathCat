@@ -1,10 +1,11 @@
 # 第005号 進捗台帳
 
-2026-12-18（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
+2026-12-19（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
 
 ## 現在地
 
-- **005-A〜F の指定範囲を完了**。G の進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜G の指定範囲を完了**。H以降は未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
@@ -16,7 +17,7 @@
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
-| 005-G | ネットワーク型複合モデル | 進行中 |
+| 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
 | 005-H | 統計・不確実性モデル | 未着手 |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
@@ -440,3 +441,19 @@ F1〜F7 と補正の計8コミットで GitHub の SHA と Python 3.11・3.12 �
 ### G7　統合検証
 
 G1〜G6 のGitHub登録とCI両環境合格を確認。出力規格・CLI・参照モデル・再検査を追加。G専用33件合格。3頂点有向64通りと4頂点無向64通りで全単純路から費用・到達・媒介を照合し、16頂点240辺、孤立・同率・異常入力、CSVの各行とPNG隣接行列の全セル、複合結果の再実行を検査。次は確定点から目録と参照結果を保存する。
+
+### G号　確定検査と引継ぎ
+
+| 工程 | GitHub | Python CI |
+|---|---|---|
+| G1 | [a1a6c2ee23](https://github.com/kiinoneko/MathCat/commit/a1a6c2ee23c3f42613086b6f0f1598a3eb2e7cd6) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50381889738) |
+| G2 | [bb59e31fe2](https://github.com/kiinoneko/MathCat/commit/bb59e31fe2fefbf45094a22686082faea75a7426) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50382047664) |
+| G3 | [41a4ab1f49](https://github.com/kiinoneko/MathCat/commit/41a4ab1f499101a6bd3f3bc3c62cdec6d6b5b5a9) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50382205977) |
+| G4 | [946dd7471a](https://github.com/kiinoneko/MathCat/commit/946dd7471a95e15acee466a2190d2b0f8ab78045) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50382356061) |
+| G5 | [407bd5c1b2](https://github.com/kiinoneko/MathCat/commit/407bd5c1b273464849773a3335f0ee4075510447) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50382491773) |
+| G6 | [09c2bcaba9](https://github.com/kiinoneko/MathCat/commit/09c2bcaba91d1e738a1e8185cf533c9c0a9019ca) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50382732967) |
+| G7 | [707518e93d](https://github.com/kiinoneko/MathCat/commit/707518e93dfd8e47a6f4921cb2b6de20df9aedd5) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50383355964) |
+
+Python 3.12.16 で既存261件と追加33件の全294件、登録庫39件、表示・索引、Dijkstra応答例、複合モデル登録票とマルコフ連鎖からの情報量計算を確認。計算対応23件、接続26操作を維持。G7の差分なしの状態から2入力5断面、JSON・CSV・PNG合計21点を各2回生成しバイト一致。Eの2断面とBの2実行計画を含む記録を保存した。
+
+[目録](../verification/catalog-005-G.json)、[保存値](../verification/network-005-G/)、[参照図](../models/network/README.md)、[課題028〜030](issues.md)、[引継ぎ](handover-005.md)を登録。最終資料のコミットはこの台帳を含むため先頭と Actions で確認する。PR 作成・main への統合・H号以降の作業なし。新たな指令を待つ。
