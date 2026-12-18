@@ -104,6 +104,24 @@ python -m unittest discover -s tests
 - [出力](../interfaces/attributes-result.schema.json) の views は対象・時刻別の数値。時系列では baseline_frame と baseline_scores で初回座標にそろえる。local_scores は各断面固有。比較不能時に null をゼロ補完しない。投影の情報損失と各時点での群の再推定を区別する。数値の位置に密度や価値の意味を自動付与しない。
 - 保存時と同じ Python・依存パッケージ・実装で照合する。再実行スクリプトは元記録の SHA と未変更状態を先に検査し、比較時にコミット SHA と作業差分フラグだけを除く。過去版の目録はそれぞれの記録コミットと照合する。
 
+## 第005-F号　分布・概念地形の可視化
+
+基準は `061a88015ef8a715dfd0797c880fe6a962172c5e`。実装・補正・統合検査の確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。図版と目録を含む先端は [作業履歴](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。[参照図13例](../models/visuals/README.md)・[表示規則](../models/visualization.md)・[入出力](../interfaces/visualization.md)・[検証目録](../verification/catalog-005-F.json) が対応する。
+
+```sh
+python -m pip install -r requirements-visual.txt
+python -m unittest discover -s tests
+python -m implementations.registry
+python -m implementations.render --check
+python -m implementations.catalog --check
+python -m verification.replay_005_F
+```
+
+- 再検査は保存した C・D・E の12例と制約付きの派生例を読み、同じ環境で13例 × 5形式を各2回生成する。全対象ファイルのハッシュ、数値 JSON・CSV を目録と照合する。画像や HTML の環境差は一覧に出す。同じ描画環境では `--strict-images` を付けて全形式のバイト一致も検査する。将来の改訂後はこの目録を登録したコミットで照合する。
+- ファイル生成には `python -m verification.replay_005_F --write /tmp/mathcat-005-f` のように新規ディレクトリを指定する。参照図は全 PNG と複合例の5形式を保存。F5 の入力は `verification/visual-005-F/overlay-source.json`。E3 の再実行依頼に例示用の不等式を1件追加して E を再実行した結果で、既存12例を上書きしていない。
+- F は表示処理。知識39件、計算対応23件、接続26操作は維持した。外部の受渡しは入力 JSON に結果全体を入れ、出典を明示する。数値条件・根拠は元の分析に戻る。表示の成功から数学的正当性、現実への適合、因果関係を推定しない。
+- 課題026・027は [課題台帳](issues.md) を参照。動的表示は確定系1〜2軸又はマルコフ連鎖。重ね合わせには完全に一致する PCA 基準と固定の場が必要。制約と場を切り替える場合は F4 の段階表示を使う。
+
 ## 再開地点
 
-第005-E号の指定範囲まで。次回は [台帳](progress-005.md)・GitHub の先端・Actions・未コミット差分を先に確認する。検証記録を含む先端が合格済みなら、新たな指令で第005-F号から再開する。F〜J は未着手。第005-E号では PR の作成、main への統合を行っていない。
+第005-F号の指定範囲まで完了。G〜J は未着手。まず [進捗台帳](progress-005.md)、作業ブランチの先端、未反映の差分、Actions の2ジョブを照合する。次の未着手工程は第005-G号。新たな指令を待つ。PR 作成と main 統合は実施していない。

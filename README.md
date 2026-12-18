@@ -34,7 +34,7 @@
 | 複数属性の関係・群・変動を調べる | [入出力と分析条件](models/attribute-analysis.md)・[3例と手計算](models/attributes/README.md) |
 | 概念的地形を作る | [地形モデル仕様](models/terrain-framework.md)・[静的地形の4例と検算](models/terrain/README.md)・[応用例](applications/abstract-state-example.md) |
 | 状態の時間変化・境界通過・確率遷移を調べる | [動的地形の仕様](models/dynamic-terrain.md)・[5例と解析解](models/dynamic/README.md) |
-| 数値と図を外部で利用する | [可視化の入出力と再現手順](interfaces/visualization.md) |
+| 数値と図を外部で利用する | [参照図13例](models/visuals/README.md)・[可視化の入出力と再現手順](interfaces/visualization.md)・[検証目録](verification/catalog-005-F.json) |
 | 指令と進捗 | [要件対応](operations/directive-001.md)・[進捗](operations/progress.md)・[設立報告](operations/establishment-report-001.md) |
 | 未解決事項 | [課題台帳](operations/issues.md) |
 

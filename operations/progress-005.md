@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F7a の検査済み差分と先頭のCIを照合し、F7 の最終回帰・参照図・目録・引継ぎ から再開する。
-- 直前の GitHub 確認点は `85851ba77f46890b68b5f747b8b157ff54e51cbf`。
+- **005-A〜F の指定範囲を完了**。G 以降は未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -15,7 +15,7 @@
 | 005-C | 静的概念地形 | 完了 |
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
-| 005-F | 分布・概念地形可視化 | 作業中 |
+| 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
 | 005-G | ネットワーク型複合モデル | 未着手 |
 | 005-H | 統計・不確実性モデル | 未着手 |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
@@ -398,3 +398,13 @@ F7 反映確認 [`85851ba77f46890b68b5f747b8b157ff54e51cbf`](https://github.com/
 F7 反映後の全回帰260件合格。E2 では2対象ずつの同一得点が重なって群の差が隠れるため、横位置を保持し、行内で縦に並べた。8点の配置を検査し F 累計29件合格。保存時の SVG 行末空白も除去。
 
 変更は `implementations/visualization/attributes.py`、`implementations/visualization/export.py`、`tests/test_visual_attributes.py`、`models/visualization.md` と本台帳。
+
+F7a 反映確認 [`012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`](https://github.com/kiinoneko/MathCat/commit/012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50303524650)
+
+### F7　最終検査と引継ぎ
+
+F1〜F7 と補正の計8コミットで GitHub の SHA と Python 3.11・3.12 の合格を照合。補正後の Python 3.12.16 で既存232件と追加29件の計261件、登録、表示・索引、経路探索の応答例が合格。知識39件・計算対応23件・接続26操作を維持した。
+
+未変更の実装確定点から13例×5形式を各2回生成し、65組がバイト一致。[参照図](../models/visuals/README.md)に13枚の PNG と複合例の JSON・CSV・SVG・HTML を保存。全形式は [再生成手順](../verification/replay_005_F.py) で取り出せる。入力と対象ファイルのハッシュ、実行時間、未検証範囲は [検証目録](../verification/catalog-005-F.json) に記録した。
+
+本台帳、README、[課題台帳](issues.md) の026・027、[引継ぎ](handover-005.md) を更新。先端の資料登録分は GitHub の履歴と Actions で照合する。次の指令を待つ。G 以降の作業、PR、main への反映なし。
