@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-18",
+  "branch": "directive-005",
+  "base_sha": "804124f29b9971639fe72566fc383b3f6f019eea",
+  "tested_sha": "58fcce5a6dd6e01b0cfa5f0db28979af62c3c840",
+  "scope": "第005-D号の動的地形、5試験例と回帰。保存結果は tested_sha で採取。sha256 は基準から記録コミットまでの差分（本目録を除く）。",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 171,
+    "added": 26,
+    "total": 197
+  },
+  "python": "3.12.14",
+  "actions_python": [
+    "3.11",
+    "3.12"
+  ],
+  "push_runs": {
+    "D1": {
+      "sha": "9c3161eb28fb64c5680217a12186aa94f5144f3e",
+      "id": 50279029530,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D2": {
+      "sha": "ad41ffe80a7614fd7b69e1239c2b46adad2a57fe",
+      "id": 50279248632,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D3": {
+      "sha": "a664a3496c86706d05d91a202acc62652f00b7a8",
+      "id": 50279414963,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D4": {
+      "sha": "402ed8eb71977b8f6a14a36a6d71cdd7660e419c",
+      "id": 50279541115,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D5": {
+      "sha": "833086188ee61821b005e6d43b4ff12895761db1",
+      "id": 50279696778,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D6": {
+      "sha": "10bdb6aee9d7e28be492cf526e08833ba1a083b5",
+      "id": 50279918293,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "D7": {
+      "sha": "58fcce5a6dd6e01b0cfa5f0db28979af62c3c840",
+      "id": 50280137348,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "git diff --check 804124f HEAD",
+    "git diff --cached --check",
+    "python -m implementations.evolution < models/dynamic/stable.json",
+    "python -m implementations.evolution < models/dynamic/map.json",
+    "python -m implementations.evolution < models/dynamic/saddle.json",
+    "python -m implementations.evolution < models/dynamic/chain.json",
+    "python -m implementations.evolution < models/dynamic/switch.json",
+    "python -m verification.replay_005_D"
+  ],
+  "checks": [
+    "新しい標準入力は既存の静的規格を併用。時刻の縮退、単位・次元、非有限値、不正行列、任意のキー、異常な順序、数値オーバーフローを拒否。",
+    "EulerとRK4で既存の初期値関数を使用。刻み半減、初期値・加法項の感度、境界スペクトル、固定点なし・無数、欠陥行列を照合。",
+    "有限連鎖で有理数の行列べきと逐次積を比較。定常分布の一意性と周期性を区別。seed再現と吸収状態を確認。",
+    "追加の規模検査は16状態巡回の50段後が状態c、最大seed、4軸4区間で16操作、半刻み100更新で101標本。既存上限に変更なし。",
+    "5例の出力を各2回生成しcmpで一致。6本の区間計画をexecuteで再実行し完全一致。記録コミットの再検査用モジュールでは環境のcommit_shaとdirtyだけを除外。"
+  ],
+  "reference_checks": {
+    "stable": "全標本の解析解との距離 < 0.001、終端約0.000175652。固定点(1,2)へ漸近収束。",
+    "map": "反復の一般項と全点一致。第2成分は周期2で境界固有値。",
+    "saddle": "不安定方向の解析解との距離 < 0.00056、終端約0.000552711。",
+    "chain": "8段後の分布(43691,21845)/65536、全時点で分数の一般項と一致。seed 42。",
+    "switch": "旧制約での到達時刻0.375秒、0.5秒の場の変化+5、全標本の解析解との距離 < 0.022、終端約0.0158752。"
+  },
+  "limitations": [
+    "models/dynamic-terrain.md",
+    "operations/issues.md MC-ISSUE-019,020,023"
+  ],
+  "sha256": {
+    "README.md": "2ddc45097db8643e16ce7759c554bd0683e2cff858ecdce225baaaabbef1bf16",
+    "implementations/evolution/__init__.py": "d1ab7dd88c2dbc1bc7b5e1e823b53f0e0cec84924f8d47e2a7fd1c34b1b434da",
+    "implementations/evolution/__main__.py": "e93229ad26213dc765973c052da76d3fb5fa256eecdfd1759e1cdc106d3320ea",
+    "implementations/evolution/bridge.py": "fdd8fe43ec277747ae82e9cca332f9135085e52c7bc190504fa1d44586317932",
+    "implementations/evolution/contract.py": "7390255f4a5b825e09e290b3cfd6264f6a69dfb73ce454321a38b5e673526773",
+    "implementations/evolution/discrete.py": "66c5abbec922f96a6a97523a0995554a658ed4af1d3be7d4089822caadf0f9c8",
+    "implementations/evolution/flow.py": "55e6afedc0c9ba200e8e166bdf1a81e5aa4f96e4284dac9169031f5ed77161b7",
+    "implementations/evolution/output.py": "9d683e59cbc387050c8e71569ac9762a70e33f5f52c90110e9441cf9915f7185",
+    "implementations/evolution/stability.py": "a7622a59fe64583ca3852e93af286ef40c0a02fea053e5113cfbc63f0786e7a9",
+    "implementations/evolution/trajectory.py": "7c2be98d4f5457003d5d72ffd0d9c6c67ff81ceb35bf01f734433ac2a279eb3f",
+    "interfaces/evolution-result.schema.json": "a241a99e68b29e79cdd4a6782374e1db79c842c43dbbce9baf5e6c8d6762ab33",
+    "interfaces/evolution.schema.json": "ad3b5febb9483c6cba68cac20a89427d46ecd745b41ef95718dbfce937b66d81",
+    "interfaces/pipeline.md": "04654daa73978b81ce1a5579cfe985012f27ed331aa6ce1c6d41a1179a6f8335",
+    "models/dynamic-terrain.md": "b0f1e7234d1a64e7c946cf050cb4045c234845c7677985fbdbdd51363e6d0c63",
+    "models/dynamic/README.md": "a21d609094a75af9a9448e6f840b71e22fe9b49a2ca2a727b3e76f8ace994ded",
+    "models/dynamic/chain.json": "2b037d3c030ddb933d03c9327067b5119f147b2b6b1bb0d2f6a95538ab65f788",
+    "models/dynamic/map.json": "e8bfc3ea04bdc8ae2dd47c8099955f0bdcfda104bc086a2a56d085c788006847",
+    "models/dynamic/saddle.json": "829942b82ab63e893d7547c9517af753be24b1392f0ee80f387a85366e9968e9",
+    "models/dynamic/stable.json": "ca1925b8dd0eeb95e6ebc88ca524b491736c5289b38af5e7418fe003f36ef5fb",
+    "models/dynamic/switch.json": "59b64507d7b3f2fea9a7f4d504dbc50db6ef371fe78fe995311e51c9ca149aca",
+    "operations/handover-005.md": "461acbed545f4417193b6e8f042e79e67a37fa395ceaa4f3aa20ee8686076f13",
+    "operations/issues.md": "467625b3d2f9645ad09950df95e021689136b2acd888adce16776988c89fbcb8",
+    "operations/progress-005.md": "9019734e5d8baafb7fb514f216d1df919ee69e2a96c63c20d2c7bb3487ba59f0",
+    "tests/test_evolution_contract.py": "6391d90386377fe693da733d64cbbd03a5941606376a3afea3d56d97dc2bd06a",
+    "tests/test_evolution_discrete.py": "2f3897fc4d501fd9df628bae6b9f0058458526311adb146a5e112fca45a3176e",
+    "tests/test_evolution_flow.py": "0735735c298e1818abefbeae9ccadcec6af6e439f839b734e5930b74801c57f8",
+    "tests/test_evolution_models.py": "7cd174cfc09bdcf913ad3fe0f39d0f84fc6bd440f76b6e083f55707c1edb7acf",
+    "tests/test_evolution_output.py": "0a92ddc4c9cd149f761fa9a80ae892a7a4c33e515a51c8f935074a9d641c350f",
+    "tests/test_evolution_stability.py": "af417862dff09bc954b6629d301c0dec2ef653527d05282df6520da58aaefeb1",
+    "tests/test_evolution_trajectory.py": "644dba009c16f3c96e37e6eb827eb471219611becdf98c5ca527731e5f601b3d",
+    "verification/evolution-005-D/chain.json": "ca22c37340fc05c3ed30a92b8b10a8d49dcea939886e18a8afdea47f939f4698",
+    "verification/evolution-005-D/map.json": "2d03156cf0799c375b6c12d40fc3ed111beac970a0c704b12c095fd95793584b",
+    "verification/evolution-005-D/saddle.json": "65e69d4302fa2cb7a28d48a232d663acb16b40f40d5310c6d10caa112c2a0655",
+    "verification/evolution-005-D/stable.json": "b5bc7a337ff4b6347b334b5e0ecdf8d45505b719e5c45ec7ef0a52d747f09065",
+    "verification/evolution-005-D/switch.json": "abae257e99b37115737a9071d73f43147e4ad00643bea49d574e24276e431c25",
+    "verification/replay_005_D.py": "46d54908935a6a09312af1e59f7247da8140df583fc7fd15ffd319c9412abdce"
+  }
+}

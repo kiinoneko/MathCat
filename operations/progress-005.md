@@ -1,10 +1,10 @@
 # 第005号 進捗台帳
 
-2026-12-16（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
+2026-12-18（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
 
 ## 現在地
 
-- **005-A・B・C 完了**。次回指令では GitHub の状態と未記録差分を先に照合し、005-D（動的概念地形）から再開する。
+- **005-A〜D の対象範囲を完了**。Dの検査済み実装は `58fcce5a6dd6e01b0cfa5f0db28979af62c3c840`。次の指令まで005-E以降には進まない。
 - 第005-C号の実装・参照例の確定点は `e56ccd77c882f40022e94a64f5478631fab1b921`。検証記録を加えた先頭の反映・CI は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) と照合する。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
@@ -13,7 +13,7 @@
 | 005-A | 複合数理モデル標準規格 | 完了 |
 | 005-B | 数理機能接続機構 | 完了 |
 | 005-C | 静的概念地形 | 完了 |
-| 005-D | 動的概念地形 | 未着手 |
+| 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
 | 005-E | 多次元属性分析 | 未着手 |
 | 005-F | 分布図及び密度地形 | 未着手 |
 | 005-G | ネットワーク型複合モデル | 未着手 |
@@ -215,36 +215,44 @@ CQA 反映済み [`e56ccd77c882f40022e94a64f5478631fab1b921`](https://github.com
 
 ### D2　連続時間・勾配流
 
-D1 [9c3161eb28fb](https://github.com/kiinoneko/MathCat/commit/9c3161eb28fb64c5680217a12186aa94f5144f3e) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279029530)
+D1 [9c3161eb28fb](https://github.com/kiinoneko/MathCat/commit/9c3161eb28fb64c5680217a12186aa94f5144f3e) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279029530)
 
 test_evolution_flow.py の3件合格。解析解、刻み半減、初期値変更、停止点と回転場を照合。第005-B号の RK4 と既存 Euler を使用。次は離散写像と有限連鎖。
 
 ### D3　離散写像と有限マルコフ連鎖
 
-D2 [ad41ffe80a76](https://github.com/kiinoneko/MathCat/commit/ad41ffe80a7614fd7b69e1239c2b46adad2a57fe) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279248632)
+D2 [ad41ffe80a76](https://github.com/kiinoneko/MathCat/commit/ad41ffe80a7614fd7b69e1239c2b46adad2a57fe) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279248632)
 
 D1 CI合格。test_evolution_discrete.py の5件合格。軸別写像、確率質量、seed再現、吸収・複数閉類・周期2、異常行列を確認。次は時変断面と制約の診断。
 
 ### D4　時間依存地形・変動制約
 
-D3 [a664a3496c86](https://github.com/kiinoneko/MathCat/commit/a664a3496c86706d05d91a202acc62652f00b7a8) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279414963)
+D3 [a664a3496c86](https://github.com/kiinoneko/MathCat/commit/a664a3496c86706d05d91a202acc62652f00b7a8) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279414963)
 
 test_evolution_trajectory.py の3件合格。場と移動の寄与、切替前後の制約違反、境界通過、変更順を確認。次は固定断面での平衡・安定性。
 
 ### D5　平衡点・局所安定性・感度
 
-D4 [402ed8eb7197](https://github.com/kiinoneko/MathCat/commit/402ed8eb71977b8f6a14a36a6d71cdd7660e419c) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279541115)
+D4 [402ed8eb7197](https://github.com/kiinoneko/MathCat/commit/402ed8eb71977b8f6a14a36a6d71cdd7660e419c) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279541115)
 
 D2 CI合格。test_evolution_stability.py の4件合格。鞍型、境界、欠陥行列、固定点なし・無数、刻み過大、加法項・初期値の感度を検算。次は標準JSON出力。
 
 ### D6　機械可読の時系列・実行証跡
 
-D5 [833086188ee6](https://github.com/kiinoneko/MathCat/commit/833086188ee61821b005e6d43b4ff12895761db1) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279696778)
+D5 [833086188ee6](https://github.com/kiinoneko/MathCat/commit/833086188ee61821b005e6d43b4ff12895761db1) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279696778)
 
 D3 CI合格。test_evolution_output.py の3件合格。3形式の往復、入力・計画ハッシュ、重複キー、非有限数、サイズ超過と数値オーバーフローを検査。次は参照5例と回帰検査。
 
 ### D7　参照5例と統合検算
 
-D6 [10bdb6aee9d7](https://github.com/kiinoneko/MathCat/commit/10bdb6aee9d7e28be492cf526e08833ba1a083b5) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279918293)
+D6 [10bdb6aee9d7](https://github.com/kiinoneko/MathCat/commit/10bdb6aee9d7e28be492cf526e08833ba1a083b5) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279918293)
 
 D4・D5 CI合格。test_evolution_models.py の5件合格。安定、周期写像、鞍点、確率過程、場・制約切替の全標本を検算。[入力と式](../models/dynamic/README.md)を追加した。次は全件回帰・出力保存と再実行。
+
+### D号の確定検査
+
+D7 [58fcce5a6dd6](https://github.com/kiinoneko/MathCat/commit/58fcce5a6dd6e01b0cfa5f0db28979af62c3c840) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50280137348)
+
+D1〜D7 は全て GitHub に反映し Python 3.11・3.12 の両ジョブ合格。手元は Python 3.12.14 で既存171件＋追加26件＝197件合格。知識登録・生成文書・索引・既存サービス例・登録票・接続例も確認。作業差分のない D7 で[5出力](../verification/evolution-005-D/)を各2回生成しバイト一致、6計画を再実行し証跡の全項目が一致した。16状態周期、4軸4区間、50更新と半刻み100更新を追加検査した。既存上限の緩和はない。
+
+[検証目録](../verification/catalog-005-D.json)・[引継ぎ](handover-005.md)・[課題](issues.md)を更新した。検証対象は架空入力の計算と数学的検算。一般の非線形系、時間非一様な連鎖、切替系全体の安定性、制約下の到達可能性、実証は未解決。第005-E号以降、PR、mainへの統合は実施していない。

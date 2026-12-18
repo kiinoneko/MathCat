@@ -71,6 +71,21 @@ python -m unittest discover -s tests
 
 固定した仮定での計算から実証や因果を認定しない。最大24工程、入力各軸16要素、地形は基準点と最大15標本。格子の座標を明示する。制約外と未知・欠損を分ける。最適性は status、global_guaranteed とその根拠を参照する。大規模探索や一般の非凸問題などの限界は [MC-ISSUE-015、018、020、022](issues.md) へ引き継ぐ。
 
+## 第005-D号　動的概念地形
+
+2026-12-18。入力・実装・参照例の確定点は `58fcce5a6dd6e01b0cfa5f0db28979af62c3c840`。既存の知識39件、計算対応23件、接続26操作、依存関係と規模上限を変更していない。[仕様](../models/dynamic-terrain.md)・[架空5例](../models/dynamic/README.md)・[検証記録](../verification/catalog-005-D.json)・[保存出力](../verification/evolution-005-D/)。
+
+```sh
+python -m unittest discover -s tests -p 'test_evolution*.py'
+python -m implementations.evolution < models/dynamic/switch.json
+python -m verification.replay_005_D
+python -m unittest discover -s tests
+```
+
+保存結果は上記の作業差分なしのコミットで採取。再検査用モジュールはこの後の記録コミットに含む。保存時と同じ実行環境で使い、Gitの先端と作業差分フラグだけを比較から除く。実装ダイジェスト、Python、OS、依存パッケージ、浮動小数値が異なる場合は差を個別に調べる。後から照合する場合は catalog のハッシュを記録時点のファイルと比較する。
+
+出力では時刻順の samples、区間ごとの segments、有限連鎖の probability、座標・単位の coordinates を参照。境界の符号変化と切替による違反を分け、切替系全体の安定や実行可能性を断定しない。観測と仮定、固定係数での分布と単一標本路も区別する。残件は [MC-ISSUE-019、020、023](issues.md) を参照。
+
 ## 再開地点
 
-次の指令では GitHub の先頭と[台帳](progress-005.md)、Actions、手元の未コミット差分を照合して 005-D（動的概念地形）に進む。005-D〜J は未着手。静的な制約適合は時間発展に伴う到達可能性を意味しない。可視化は第005-F号、実接続は後続の指令に委ねる。PR の作成と main への反映は行っていない。
+第005-D号の限定範囲まで。次の指令を受けた時点で GitHub の先端と [台帳](progress-005.md)、Actions、手元の未コミット差分を照合する。記録コミットのCIが失敗していれば上記の確定点から差分を検査する。005-E〜J は未着手。可視化・実接続、PR の作成、main への反映は行っていない。
