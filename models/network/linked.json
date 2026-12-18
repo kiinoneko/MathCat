@@ -1,0 +1,198 @@
+{
+  "schema_version": "0.1.0",
+  "time_unit": "step",
+  "strength_unit": "score",
+  "cost_unit": "tick",
+  "basis": "simulated",
+  "frames": [
+    {
+      "layer": "links",
+      "time": 0,
+      "directed": false,
+      "coverage": "complete",
+      "source": "G6 synthetic / t=0",
+      "nodes": [
+        {
+          "id": "a",
+          "source": "G6 / vertex a"
+        },
+        {
+          "id": "b",
+          "source": "G6 / vertex b"
+        },
+        {
+          "id": "c",
+          "source": "G6 / vertex c"
+        },
+        {
+          "id": "d",
+          "source": "G6 / vertex d"
+        },
+        {
+          "id": "e",
+          "source": "G6 / vertex e"
+        }
+      ],
+      "edges": [
+        {
+          "u": "a",
+          "v": "b",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / a-b"
+        },
+        {
+          "u": "b",
+          "v": "c",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / b-c"
+        },
+        {
+          "u": "c",
+          "v": "d",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / c-d"
+        },
+        {
+          "u": "d",
+          "v": "e",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / d-e"
+        }
+      ]
+    },
+    {
+      "layer": "links",
+      "time": 2,
+      "directed": false,
+      "coverage": "complete",
+      "source": "G6 synthetic / t=2",
+      "nodes": [
+        {
+          "id": "a",
+          "source": "G6 / vertex a"
+        },
+        {
+          "id": "b",
+          "source": "G6 / vertex b"
+        },
+        {
+          "id": "c",
+          "source": "G6 / vertex c"
+        },
+        {
+          "id": "d",
+          "source": "G6 / vertex d"
+        },
+        {
+          "id": "e",
+          "source": "G6 / vertex e"
+        }
+      ],
+      "edges": [
+        {
+          "u": "a",
+          "v": "b",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / a-b"
+        },
+        {
+          "u": "a",
+          "v": "c",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / a-c"
+        },
+        {
+          "u": "a",
+          "v": "d",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / a-d"
+        },
+        {
+          "u": "a",
+          "v": "e",
+          "status": "present",
+          "cost": 1,
+          "strength": null,
+          "source": "G6 / a-e"
+        }
+      ]
+    }
+  ],
+  "bridge": {
+    "layer": "links",
+    "times": [
+      0,
+      2
+    ],
+    "weights": {
+      "out_degree": 1,
+      "betweenness": 1
+    },
+    "reason": "架空の道と星で次数と媒介の標準化後の寄与を等しくし、第一主成分への縮約と2群を検算する。",
+    "components": 1,
+    "k": 2,
+    "seed": 17,
+    "connection": {
+      "landscape": {
+        "id": "MC-MOD-005701",
+        "purpose": "第一主成分の偏差の二乗を検算する。",
+        "reference": [
+          0
+        ],
+        "reference_reason": "初回の標本中心。",
+        "weights": [
+          1
+        ],
+        "distance_reason": "得点の絶対差を使う。",
+        "field": {
+          "kind": "diagonal",
+          "role": "potential",
+          "sense": "min",
+          "reason": "検算のため距離の二乗の半分を置く。"
+        },
+        "constraints": []
+      },
+      "evolution": {
+        "schema_version": "0.1.0",
+        "id": "MC-MOD-005702",
+        "run_id": "network_law",
+        "purpose": "固定した主成分座標において状態維持仮説と断面差を比較する。",
+        "mode": "discrete",
+        "initial": "a",
+        "time": {
+          "unit": "step",
+          "start": 0,
+          "step": 1,
+          "steps": 2
+        },
+        "law_basis": {
+          "kind": "assumed",
+          "reason": "比較の基準として得点が変化しないと仮定する。"
+        },
+        "rule": {
+          "kind": "diagonal_map",
+          "rates": [
+            1
+          ],
+          "offsets": [
+            0
+          ]
+        }
+      }
+    }
+  }
+}

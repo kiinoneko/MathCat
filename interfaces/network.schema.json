@@ -9,6 +9,23 @@
     "time_unit": {"$ref": "#/$defs/text"},
     "cost_unit": {"$ref": "#/$defs/text"},
     "strength_unit": {"$ref": "#/$defs/text"},
+    "bridge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["layer","times","weights","reason","components","k","seed"],
+      "properties": {
+        "layer": {"$ref": "#/$defs/key"},
+        "times": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+                  "items": {"type": "integer"}},
+        "weights": {"type": "object", "minProperties": 1,
+                    "propertyNames": {"enum": ["in_degree","out_degree","closeness","betweenness","eigenvector"]},
+                    "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "reason": {"$ref": "#/$defs/text"},
+        "components": {"type": "integer", "minimum": 1, "maximum": 16},
+        "k": {"type": "integer", "minimum": 2, "maximum": 16},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "connection": {"type": "object"}
+      }
+    },
     "frames": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/frame"}}
   },
   "$defs": {
