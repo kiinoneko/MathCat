@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F1 の検査済み差分と先頭のCIを照合し、F2 属性分布 から再開する。
-- 直前の GitHub 確認点は `061a88015ef8a715dfd0797c880fe6a962172c5e`。
+- **005-A〜E 完了、005-F 作業中**。F2 の検査済み差分と先頭のCIを照合し、F3 静的地形 から再開する。
+- 直前の GitHub 確認点は `01cabd07522598c6cf773956f791f9ae4dd6badc`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -342,3 +342,11 @@ E7 の作業差分なしの状態で[3件の出力](../verification/attributes-0
 既存の検証用依存を保持。専用の依存指定と入力検査を追加。新規4件合格、C・D・E の実例12件を入力として受理。
 
 変更は `.github/workflows/verify.yml`、`requirements-visual.txt`、`interfaces/visualization.schema.json`、`implementations/visualization/__init__.py`、`implementations/visualization/contract.py`、`models/visualization.md`、`tests/test_visual_contract.py` と本台帳。
+
+F1 反映確認 [`01cabd07522598c6cf773956f791f9ae4dd6badc`](https://github.com/kiinoneko/MathCat/commit/01cabd07522598c6cf773956f791f9ae4dd6badc) （CI は確定時に照合）
+
+### F2　属性分布・密度推定と共通基準の PCA 表示
+
+F 累計8件合格。属性3例、二軸の元座標、定数列、欠損と未知、度数・密度、共通射影と損失率を確認。
+
+変更は `implementations/visualization/style.py`、`implementations/visualization/plots.py`、`implementations/visualization/attributes.py`、`tests/test_visual_attributes.py`、`models/visualization.md` と本台帳。
