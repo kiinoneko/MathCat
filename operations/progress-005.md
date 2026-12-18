@@ -1,0 +1,258 @@
+# 第005号 進捗台帳
+
+2026-12-18（日本時間） · [作業ブランチ directive-005](https://github.com/kiinoneko/MathCat/tree/directive-005) · [引継ぎ](handover-005.md)
+
+## 現在地
+
+- **005-A〜D の対象範囲を完了**。Dの検査済み実装は `58fcce5a6dd6e01b0cfa5f0db28979af62c3c840`。次の指令まで005-E以降には進まない。
+- 第005-C号の実装・参照例の確定点は `e56ccd77c882f40022e94a64f5478631fab1b921`。検証記録を加えた先頭の反映・CI は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) と照合する。
+- 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
+
+| 工程 | 内容 | 状態 |
+|---|---|---|
+| 005-A | 複合数理モデル標準規格 | 完了 |
+| 005-B | 数理機能接続機構 | 完了 |
+| 005-C | 静的概念地形 | 完了 |
+| 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
+| 005-E | 多次元属性分析 | 未着手 |
+| 005-F | 分布図及び密度地形 | 未着手 |
+| 005-G | ネットワーク型複合モデル | 未着手 |
+| 005-H | 統計・不確実性モデル | 未着手 |
+| 005-I | 複数目的・制約付きモデル | 未着手 |
+| 005-J | 統合検査・外部連携・報告・PR | 未着手 |
+
+## 005-A の記録
+
+### A1　基点と継承範囲
+
+[第004号を統合した main](https://github.com/kiinoneko/MathCat/commit/c7491662a7114485cbc28b7087eecf9e675c480e) は指定基準と一致。既存の第005号ブランチ、未コミットの変更、退避された変更は見つからなかった。既存のローカル作業履歴を保持した。Git の取得には環境の認証局証明書を指定した。
+
+作業規程・基本規程・基本仕様、全体の進捗・課題、第004号報告、概念地形仕様、外部連携仕様と応用数学の依頼仕様を確認。Python 3.12.16 で既存91テスト、登録庫39件、表示と索引の再生成照合、Dijkstra 法の出力比較、マルコフ連鎖の3段分布の照合に合格。計算対応23件・理論専用16件、MSC2020 大分類63件、探索目的8種を確認した。
+
+追加は `operations/progress-005.md` と `operations/handover-005.md`。案内を `operations/README.md` に追記。未解決の [MC-ISSUE-020](issues.md) は概念地形の統合・校正と実データでの検証を含むため継続する。
+
+反映済み [2f608e7](https://github.com/kiinoneko/MathCat/commit/2f608e791c61229cc8ee1eff44d255de93a31412) · [自動検査合格](https://github.com/kiinoneko/MathCat/actions/runs/49501757881)
+
+### A2　登録票の構造と記入例
+
+[JSON Schema](../governance/composite-model.schema.json)、[架空の二状態系の記入例](../models/examples/composite-model.json)、[検査コード](../tests/test_composite_model.py)を追加し、この台帳を更新した。Draft 2020-12 のメタスキーマ検査、記入例、根拠区分・証拠不足・未知値・余分なキー・概念地形の項目などを検査。対象テスト8件に合格。記入例は知識の登録件数に含めない。
+
+反映済み [f50d1c8](https://github.com/kiinoneko/MathCat/commit/f50d1c81e918b02b7f9d32132a7f2ecf1c03cec2) · [自動検査合格](https://github.com/kiinoneko/MathCat/actions/runs/49502197953)
+
+### A3　登録時の参照検査
+
+[静的検査](../implementations/composite_model.py)を追加。検査コードと台帳を更新。記入例を新規候補として検査し、対象テスト計15件に合格。知識と提供名の不一致、撤回・証跡欠損、量の重複と参照切れ、手法間の依存循環、非有限値や重複キーの拒否を確認した。計算手法は呼び出さない。
+
+反映済み [a4ff3a7](https://github.com/kiinoneko/MathCat/commit/a4ff3a7771d00574f43c16890b4327d06f42b336) · [自動検査合格](https://github.com/kiinoneko/MathCat/actions/runs/49502443368)
+
+### A4　登録規格と利用手順
+
+[登録規格](../governance/composite-model.md)を追加し、運用案内、専用台帳、引継ぎを更新。必須15項目、知識登録との関係、形式検査と内容審査の分担を記載。第004号の検証対象は変更しない。
+
+既存91件と追加15件の計106テスト、39件の登録検査、表示・索引の再生成照合、既存CLIの2例、記入例の検査に合格。必須15項目の対応表、内部リンク、10工程の掲載を確認。[第004号スナップショット](../verification/catalog-004.json)の169ファイルは SHA-256 がすべて一致。
+
+反映済み [a3e9090](https://github.com/kiinoneko/MathCat/commit/a3e90906377beab586083d3bfc574353582dc380) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49502847838)
+
+### A5　完了判定
+
+登録規格の必須項目と記入例、誤った登録の拒否、既存成果の保持を確認した。[検証記録](../verification/catalog-005-A.json)を追加し、この台帳を更新。最新の台帳コミットは `git log -1 --format=%H origin/directive-005 -- operations/progress-005.md` で照合できる。
+
+005-A 内に処理不能の項目はない。005-B〜J は未着手。記入例は検査用で、モデルの実行・実証・正式登録は行っていない。外部連携の統合と PR は 005-J に残し、main は変更していない。
+
+## 005-B の記録
+
+2026-12-16。基点は `9c5525e458eb2257b797660a3151a918100e11fb`。第005-A号と第004号のハッシュ8件・169件を照合。既存106テスト、39件の登録と23手法、登録票と参照検査を確認した。main は c749166 のまま。
+
+### B1
+
+計算対応23手法ごとに1操作と搬送対象を指定した。接続テスト4件に合格。全23操作の入出力を既存サービスと照合し、次元、状態数、尺度、単位、確率の異常を拒否した。
+
+対象は `implementations/pipeline/__init__.py`、`implementations/pipeline/contracts.py`、`interfaces/pipeline.schema.json`、`interfaces/pipeline.md`、`tests/test_pipeline_contracts.py` と本台帳。
+
+B1 反映済み [`c8b5316d76b1992d97575a3e66d8a9dede00c330`](https://github.com/kiinoneko/MathCat/commit/c8b5316d76b1992d97575a3e66d8a9dede00c330) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49654832303)
+
+### B2
+
+有理数、浮動小数、列とベクトル、確率、長さ・時間を検査。対象9テストに合格。1/2 は厳密変換でき、1/3 では絶対許容誤差0の拒否と微小誤差の記録を確認した。
+
+対象は `implementations/pipeline/conversion.py`、`tests/test_pipeline_conversion.py`、`interfaces/pipeline.md` と本台帳。
+
+B2 反映済み [`95ddc5f1fcee42df01fb02864f53936b5d53f5c2`](https://github.com/kiinoneko/MathCat/commit/95ddc5f1fcee42df01fb02864f53936b5d53f5c2) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655046430)
+
+### B3
+
+対象14テスト合格。記載順を逆にしたベクトル和から距離計算へ、m から cm に明示換算して搬送した。未定義の出力、循環、未知の手法、暗黙変換、未確定の量を拒否。
+
+対象は `implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。
+
+B3 反映済み [`948eb0e85e414fe21f9f58197d60e9a4711b8b74`](https://github.com/kiinoneko/MathCat/commit/948eb0e85e414fe21f9f58197d60e9a4711b8b74) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655322177)
+
+### B4
+
+対象19テスト合格。中間の次元不一致による停止、成功結果保持、独立枝の継続、分岐の両側、異常入力、予算超過を検査。
+
+対象は `implementations/pipeline/control.py`、`implementations/pipeline/engine.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md`、`interfaces/pipeline.schema.json` と本台帳。
+
+B4 反映済み [`954aeaba814da8b66ff77c6fb671301d76579abe`](https://github.com/kiinoneko/MathCat/commit/954aeaba814da8b66ff77c6fb671301d76579abe) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49655655582)
+
+### B5
+
+対象22テスト合格。固定種での再実行、計画の保存、検証記録・コミットとの照合、部分失敗の証跡、重複キーと非有限値等の拒否を確認。カタログに23手法を確認した。
+
+対象は `implementations/pipeline/history.py`、`implementations/pipeline/__main__.py`、`implementations/pipeline/engine.py`、`implementations/pipeline/contracts.py`、`tests/test_pipeline_history.py`、`interfaces/pipeline-result.schema.json`、`interfaces/pipeline.md` と本台帳。
+
+B5 反映済み [`a6dc946f1b027adbec1fed6d25a5912822bc779f`](https://github.com/kiinoneko/MathCat/commit/a6dc946f1b027adbec1fed6d25a5912822bc779f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49656121371)
+
+### 接続試験
+
+第005-A号の記入例と同一の登録票で初期0ビット、一段後1ビットを確認。既存106件と追加28件の全134テスト、登録39件、表示、索引、従来の CLI 例を照合した。23手法を一つの計画で検査し、中間失敗後の独立工程の継続も実行順で確認した。
+
+対象は `interfaces/examples/markov-entropy.pipeline.json`、`tests/test_pipeline_integration.py`、`tests/test_pipeline_engine.py`、`interfaces/pipeline.md` と本台帳。
+
+接続試験 反映済み [`6d7090f8692ccaae509db709a3c2ca08720eaab3`](https://github.com/kiinoneko/MathCat/commit/6d7090f8692ccaae509db709a3c2ca08720eaab3) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49656619555)
+
+### 005-B　完了判定
+
+2026-12-16。[接続規格](../interfaces/pipeline.md)、[入出力例](../interfaces/examples/markov-entropy.pipeline.json)、[検証記録](../verification/catalog-005-B.json)、[実行記録](../verification/markov-entropy-005-B.json)を照合した。接続試験のコミットで作業差分がないことを確認し、保存した計画から実行記録を再生成した。出力はバイト単位で一致した。検証・実行記録を追加し、専用台帳と引継ぎ資料を更新した。
+
+本工程で作業不能の項目はない。23手法の接続範囲は各1操作と契約に示した出力に限る。005-C〜J、実データの校正（[課題020](issues.md)）、外部専門機関との実接続、PR、main への統合は未実施。
+
+## 005-C の記録
+
+2026-12-16。基点は `aae32418aba7e81ee71e70aef495a76edd83c3f5`。第005-B号と第004号のハッシュ19件・169件を照合。既存134テスト、39件の登録、23手法、複合モデルの登録票と参照を確認した。main は c749166。
+
+### C1
+
+状態空間の5テスト合格。原座標への復元、次元・単位・尺度・重み・規格化の拒否、欠損・未知・領域外の区別を確認した。
+
+対象は `implementations/terrain/__init__.py`、`implementations/terrain/space.py`、`interfaces/terrain-space.schema.json`、`models/static-terrain.md`、`tests/test_terrain_space.py` と本台帳。
+
+C1 反映済み [`ac8bb0fee460103d580ed1f235a2e5c9ad68148d`](https://github.com/kiinoneko/MathCat/commit/ac8bb0fee460103d580ed1f235a2e5c9ad68148d) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49659623240)
+
+### C2
+
+距離4件と従来の接続28件に合格。既存手法との一致、距離公理、擬距離、欠損除外、近接、追加操作の拒否条件を確認した。
+
+対象は `models/static-terrain.md`、`implementations/terrain/distances.py`、`tests/test_terrain_distance.py`、`implementations/pipeline/variants.py`、`interfaces/pipeline.schema.json`、`implementations/pipeline/engine.py`、`implementations/pipeline/contracts.py`、`implementations/pipeline/history.py` と本台帳。
+
+C2 反映済み [`cc3a963a88a1ff1d7d0fc5cd946beac6925f070a`](https://github.com/kiinoneko/MathCat/commit/cc3a963a88a1ff1d7d0fc5cd946beac6925f070a) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49660060967)
+
+### C3
+
+局所構造5テスト合格。極小・極大・鞍点・特異系、交差項の中心差分と記号微分、指数の上限を検査した。
+
+対象は `implementations/terrain/fields.py`、`implementations/pipeline/variants.py`、`tests/test_terrain_fields.py`、`models/static-terrain.md` と本台帳。
+
+C3 反映済み [`be40c742d077009d5c4b852407b7e41623d0050f`](https://github.com/kiinoneko/MathCat/commit/be40c742d077009d5c4b852407b7e41623d0050f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49660701759)
+
+### C4
+
+制約5テスト合格。境界、等式と不等式の同時適用、最適点の移動、実行不能、非有界、未判定、実行上限を確認した。
+
+対象は `implementations/terrain/feasible.py`、`tests/test_terrain_feasible.py`、`models/static-terrain.md` と本台帳。
+
+C4 反映済み [`7d6e170e19fb59228501e9cc747e847044883b42`](https://github.com/kiinoneko/MathCat/commit/7d6e170e19fb59228501e9cc747e847044883b42) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49661033175)
+
+### C5a
+
+計画3件と従来の連続実行28件に合格。指数関数プロファイルで既存の局所微分専用の次数検査が誤適用されたため、登録した操作名で制限を選択するよう修正。閉じた入力、上限、登録票、結果の搬送を確認した。
+
+対象は `implementations/terrain/plan.py`、`implementations/pipeline/engine.py`、`interfaces/terrain.schema.json`、`tests/test_terrain_plan.py`、`models/static-terrain.md` と本台帳。
+
+C5a 反映済み [`2ef3f29ef5785d9295d49623374a66ce43ae9dc0`](https://github.com/kiinoneko/MathCat/commit/2ef3f29ef5785d9295d49623374a66ce43ae9dc0) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49661412154)
+
+### C5b
+
+感度と分析5件合格。重みの解析的感度、基準点・規格化・制約変更、代替二次式、入力順序、再現性、全欠損、失敗時の独立工程の保持を確認した。
+
+対象は `implementations/terrain/analysis.py`、`tests/test_terrain_analysis.py`、`models/static-terrain.md` と本台帳。
+
+C5b 反映済み [`5a540fd5368f89f5044fde1c2f4096d69ee3140c`](https://github.com/kiinoneko/MathCat/commit/5a540fd5368f89f5044fde1c2f4096d69ee3140c) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49661680258)
+
+### C6
+
+出力3件合格。格子の数値、欠損、比較、部分失敗、必須行列・重複キー・不正値・容量の検査を実施。JSONを正本とし、応用候補8分野を整理。CSVと描画は含めない。
+
+対象は `implementations/terrain/__main__.py`、`interfaces/terrain-result.schema.json`、`tests/test_terrain_output.py`、`models/static-terrain.md` と本台帳。
+
+C6 反映済み [`663a68419a1119c23624022edb2bc634c6f1c78e`](https://github.com/kiinoneko/MathCat/commit/663a68419a1119c23624022edb2bc634c6f1c78e) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49662074115)
+
+### R12
+
+参照モデル1・2の2件合格。既存対角例の関数値22、勾配、ヘッセ行列、格子9点、最小点の一意性と交差項のみの不定値例の両方向・鞍点・非有界性を照合した。
+
+対象は `models/terrain/convex.json`、`models/terrain/saddle.json`、`models/terrain/README.md`、`tests/test_terrain_models.py` と本台帳。
+
+R12 反映済み [`071aadb9446e5f657ea8a1530aeb44e5048bd9d1`](https://github.com/kiinoneko/MathCat/commit/071aadb9446e5f657ea8a1530aeb44e5048bd9d1) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49662457274)
+
+### R34
+
+参照モデル4件合格。第3例で等式緩和の下界1/2、境界での最小値5/8、乗数と不適合点を検査。第4例で重み・規格化・基準点の変更、最近接先の逆転と不完全点の除外を確認した。
+
+対象は `models/terrain/constrained.json`、`models/terrain/attributes.json`、`models/terrain/README.md`、`tests/test_terrain_models.py` と本台帳。
+
+R34 反映済み [`d63fb44958b6eb81ba97545b1738afa5707b022f`](https://github.com/kiinoneko/MathCat/commit/d63fb44958b6eb81ba97545b1738afa5707b022f) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49662841942)
+
+### CQA
+
+地形37テスト、知識39件と索引の検査に合格。全点欠損時の係数と領域外の異常入力を拒否し、16軸で値620を検算。制約を保つ無限方向と上限導入後の解を確認。旧モデルの検証対象文書へのリンク追加はハッシュ不一致で検出したため取り消し、案内をルートREADMEと接続規格に置いた。
+
+対象は `README.md`、`implementations/terrain/feasible.py`、`implementations/terrain/plan.py`、`implementations/terrain/space.py`、`interfaces/pipeline.md`、`interfaces/terrain-result.schema.json`、`models/static-terrain.md`、`tests/test_terrain_feasible.py`、`tests/test_terrain_plan.py` と本台帳。
+
+CQA 反映済み [`e56ccd77c882f40022e94a64f5478631fab1b921`](https://github.com/kiinoneko/MathCat/commit/e56ccd77c882f40022e94a64f5478631fab1b921) · [Python 3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/49663243745)
+
+### 確定検査と保存物
+
+既存134件と追加37件、合計171件が手元の Python 3.12 で合格。知識39件、計算対応23件、従来の23操作と追加3操作を照合。第005-A号の登録票、第005-B号の二状態系、既存の出力・索引検査も合格。4出力を再実行してバイト単位で一致し、5計画を証跡から再実行して一致を確認した。今回は数学的な検算とプログラムの検査を行い、実証は行っていない。
+
+[第005-C号の検証記録](../verification/catalog-005-C.json)と [4出力](../verification/terrain-005-C/)を追加し、本台帳・[引継ぎ](handover-005.md)・[課題台帳](issues.md)を更新した。C1〜C6・参照モデルの対象範囲を完了。条件付きで大域性を証明できない場合の扱い、一般非線形・非凸問題と実データ校正の残件は MC-ISSUE-015、018、020、022 を参照。第005-D号以降、PR、main への統合は未実施。
+
+## 第005-D号　動的概念地形
+
+### D1　復旧確認・時間契約
+
+起点 804124f29b9971639fe72566fc383b3f6f019eea の [CI合格](https://github.com/kiinoneko/MathCat/actions/runs/49663715402) と手元171件合格を確認。リモートと一致し復旧対象の差分なし。知識39件・計算対応23件・23標準操作と3追加操作・静的4例を継承。[時間契約](../models/dynamic-terrain.md)と入力検査を追加し test_evolution_contract.py の3件合格。次は連続時間計算。各段階の反映結果は次の記録に追記する。
+
+### D2　連続時間・勾配流
+
+D1 [9c3161eb28fb](https://github.com/kiinoneko/MathCat/commit/9c3161eb28fb64c5680217a12186aa94f5144f3e) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279029530)
+
+test_evolution_flow.py の3件合格。解析解、刻み半減、初期値変更、停止点と回転場を照合。第005-B号の RK4 と既存 Euler を使用。次は離散写像と有限連鎖。
+
+### D3　離散写像と有限マルコフ連鎖
+
+D2 [ad41ffe80a76](https://github.com/kiinoneko/MathCat/commit/ad41ffe80a7614fd7b69e1239c2b46adad2a57fe) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279248632)
+
+D1 CI合格。test_evolution_discrete.py の5件合格。軸別写像、確率質量、seed再現、吸収・複数閉類・周期2、異常行列を確認。次は時変断面と制約の診断。
+
+### D4　時間依存地形・変動制約
+
+D3 [a664a3496c86](https://github.com/kiinoneko/MathCat/commit/a664a3496c86706d05d91a202acc62652f00b7a8) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279414963)
+
+test_evolution_trajectory.py の3件合格。場と移動の寄与、切替前後の制約違反、境界通過、変更順を確認。次は固定断面での平衡・安定性。
+
+### D5　平衡点・局所安定性・感度
+
+D4 [402ed8eb7197](https://github.com/kiinoneko/MathCat/commit/402ed8eb71977b8f6a14a36a6d71cdd7660e419c) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279541115)
+
+D2 CI合格。test_evolution_stability.py の4件合格。鞍型、境界、欠陥行列、固定点なし・無数、刻み過大、加法項・初期値の感度を検算。次は標準JSON出力。
+
+### D6　機械可読の時系列・実行証跡
+
+D5 [833086188ee6](https://github.com/kiinoneko/MathCat/commit/833086188ee61821b005e6d43b4ff12895761db1) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279696778)
+
+D3 CI合格。test_evolution_output.py の3件合格。3形式の往復、入力・計画ハッシュ、重複キー、非有限数、サイズ超過と数値オーバーフローを検査。次は参照5例と回帰検査。
+
+### D7　参照5例と統合検算
+
+D6 [10bdb6aee9d7](https://github.com/kiinoneko/MathCat/commit/10bdb6aee9d7e28be492cf526e08833ba1a083b5) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50279918293)
+
+D4・D5 CI合格。test_evolution_models.py の5件合格。安定、周期写像、鞍点、確率過程、場・制約切替の全標本を検算。[入力と式](../models/dynamic/README.md)を追加した。次は全件回帰・出力保存と再実行。
+
+### D号の確定検査
+
+D7 [58fcce5a6dd6](https://github.com/kiinoneko/MathCat/commit/58fcce5a6dd6e01b0cfa5f0db28979af62c3c840) [CI 合格](https://github.com/kiinoneko/MathCat/actions/runs/50280137348)
+
+D1〜D7 は全て GitHub に反映し Python 3.11・3.12 の両ジョブ合格。手元は Python 3.12.14 で既存171件＋追加26件＝197件合格。知識登録・生成文書・索引・既存サービス例・登録票・接続例も確認。作業差分のない D7 で[5出力](../verification/evolution-005-D/)を各2回生成しバイト一致、6計画を再実行し証跡の全項目が一致した。16状態周期、4軸4区間、50更新と半刻み100更新を追加検査した。既存上限の緩和はない。
+
+[検証目録](../verification/catalog-005-D.json)・[引継ぎ](handover-005.md)・[課題](issues.md)を更新した。検証対象は架空入力の計算と数学的検算。一般の非線形系、時間非一様な連鎖、切替系全体の安定性、制約下の到達可能性、実証は未解決。第005-E号以降、PR、mainへの統合は実施していない。

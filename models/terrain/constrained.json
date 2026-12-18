@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-005303",
+  "run_id": "static-3",
+  "name": "架空例3　制約付き地形",
+  "purpose": "配分条件と上限が二次目的の最小点をどう変えるかを求める。",
+  "data_basis": "simulated",
+  "assumptions": ["架空の特性値を同じ時点で比較する。", "基準点と評価条件は検算用の仮定である。"],
+  "limitations": ["閉じた線形制約の仮定に限る。", "現実の因果や実測値への適合性は検証していない。"],
+  "space": {
+    "target_set": {
+      "definition": "指定した属性の組で表す仮想状態",
+      "unit_of_analysis": "一つの状態",
+      "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+    },
+    "dimension": 2,
+    "axes": [
+      {
+        "key": "u",
+        "meaning": "第1属性",
+        "kind": "abstract",
+        "unit": "1",
+        "scale": "interval",
+        "basis": {
+          "kind": "assumed",
+          "reason": "解析解と照合するための架空の連続座標。"
+        },
+        "bounds": [null, null],
+        "normalization": {
+          "mode": "affine",
+          "origin": 0,
+          "span": 1,
+          "reason": "初めから無次元のため恒等変換。"
+        },
+        "weight": 1,
+        "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+      },
+      {
+        "key": "v",
+        "meaning": "第2属性",
+        "kind": "abstract",
+        "unit": "1",
+        "scale": "interval",
+        "basis": {
+          "kind": "assumed",
+          "reason": "解析解と照合するための架空の連続座標。"
+        },
+        "bounds": [null, null],
+        "normalization": {
+          "mode": "affine",
+          "origin": 0,
+          "span": 1,
+          "reason": "初めから無次元のため恒等変換。"
+        },
+        "weight": 1,
+        "weight_reason": "中立な比較用に全軸を等しく置く仮定。"
+      }
+    ],
+    "reference": {
+      "axes": ["u", "v"],
+      "units": ["1", "1"],
+      "values": [0, 0]
+    },
+    "reference_reason": "手計算との照合のため座標原点とする。",
+    "points": [
+      {
+        "id": "free",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [0, 0]
+      },
+      {
+        "id": "equal",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [0.5, 0.5]
+      },
+      {
+        "id": "boundary",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [0.25, 0.75]
+      },
+      {
+        "id": "other",
+        "role": "evaluation",
+        "axes": ["u", "v"],
+        "units": ["1", "1"],
+        "values": [0, 1]
+      }
+    ]
+  },
+  "p": 2,
+  "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+  "field": {
+    "role": "objective",
+    "sense": "min",
+    "kind": "quadratic",
+    "q": [
+      [2, 0],
+      [0, 2]
+    ],
+    "c": [0, 0],
+    "offset": 0,
+    "reason": "等配分と境界での値を独立に照合できる平方和と仮定する。"
+  },
+  "constraints": [
+    {
+      "name": "sum",
+      "relation": "eq",
+      "coefficients": [1, 1],
+      "rhs": 1,
+      "reason": "合計を1とする架空の配分。"
+    },
+    {
+      "name": "cap",
+      "relation": "le",
+      "coefficients": [1, 0],
+      "rhs": 0.25,
+      "reason": "第一変数だけに上限を設けたときの検算用。"
+    }
+  ]
+}

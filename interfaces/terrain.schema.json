@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 静的地形 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "run_id", "name", "purpose", "data_basis", "assumptions", "limitations", "space", "p", "distance_reason", "field", "constraints"],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^MC-MOD-[0-9]{6}$",
+      "maxLength": 13
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 96
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 256
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 256
+    },
+    "data_basis": {
+      "enum": ["simulated", "observed", "estimated", "mixed", "unknown"]
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 256
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 256
+      },
+      "uniqueItems": true
+    },
+    "space": {
+      "type": "object",
+      "description": "別契約 terrain-space.schema.json と prepare による検査が必須。"
+    },
+    "p": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "distance_reason": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 256
+    },
+    "field": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "role", "sense", "reason"],
+          "properties": {
+            "kind": {
+              "const": "diagonal"
+            },
+            "role": {
+              "enum": ["potential", "objective"]
+            },
+            "sense": {
+              "enum": ["min", "max"]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 256
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "role", "sense", "reason", "q", "c", "offset"],
+          "properties": {
+            "kind": {
+              "const": "quadratic"
+            },
+            "role": {
+              "enum": ["potential", "objective"]
+            },
+            "sense": {
+              "enum": ["min", "max"]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 256
+            },
+            "q": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "c": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "number"
+              }
+            },
+            "offset": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "role", "sense", "reason", "a", "offset"],
+          "properties": {
+            "kind": {
+              "const": "affine_exp"
+            },
+            "role": {
+              "enum": ["potential", "objective"]
+            },
+            "sense": {
+              "enum": ["min", "max"]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 256
+            },
+            "a": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "number"
+              }
+            },
+            "offset": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "relation", "coefficients", "rhs", "reason"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 48
+          },
+          "relation": {
+            "enum": ["eq", "le"]
+          },
+          "coefficients": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "number"
+            }
+          },
+          "rhs": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 256
+          }
+        }
+      }
+    }
+  }
+}

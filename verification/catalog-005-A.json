@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "scope": "第005-A号の複合モデル標準登録規格と文書の検査。知識の検証記録とは別のスナップショット。",
+  "base_sha": "c7491662a7114485cbc28b7087eecf9e675c480e",
+  "specification_sha": "a3e90906377beab586083d3bfc574353582dc380",
+  "branch": "directive-005",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "environment": "Python 3.12.16、jsonschema 4.26.0、既存 requirements-dev.txt の依存版",
+  "commands": [
+    "python -m unittest discover -s tests -p test_composite_model.py -v",
+    "python -m implementations.composite_model --new < models/examples/composite-model.json",
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "python -m implementations.service < interfaces/examples/markov.request.json",
+    "git diff --cached --check"
+  ],
+  "result": "pass",
+  "checks": [
+    "既存91件と追加15件の計106テストに合格。Draft 2020-12 メタスキーマと例、必須項目、根拠種別、依存関係、失効した参照、未知値、非有限値、重複キーを検査。",
+    "知識39件のうち計算対応23件、理論専用16件。MSC2020の63大分類と目的別索引8種を確認。第004号の169ファイルを verification/catalog-004.json の SHA-256 と照合。",
+    "旧Dijkstra例の出力が一致。既存マルコフ例は3段後の分布が 1/8 と 7/8。複合モデルの記入例は別の一段問題で、記述と参照を検査。",
+    "規格の15項目、専用台帳の工程順、更新文書内の相対リンクと SHA-256 を確認。記録自身を除く第005-A号の追加・変更8ファイルを固定。"
+  ],
+  "ci": [
+    {
+      "sha": "2f608e791c61229cc8ee1eff44d255de93a31412",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49501757881",
+      "conclusion": "success"
+    },
+    {
+      "sha": "f50d1c81e918b02b7f9d32132a7f2ecf1c03cec2",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49502197953",
+      "conclusion": "success"
+    },
+    {
+      "sha": "a4ff3a7771d00574f43c16890b4327d06f42b336",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49502443368",
+      "conclusion": "success"
+    },
+    {
+      "sha": "a3e90906377beab586083d3bfc574353582dc380",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49502847838",
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "検証対象は登録規格・静的な整合・既存機能の回帰。実データ、数式・根拠の意味、手法間の自動変換や連続実行、独立査読は対象外。",
+    "specification_sha は規格確定時点。専用台帳のハッシュは本記録と同じコミットの版を対象とする。"
+  ],
+  "sha256": {
+    "governance/composite-model.md": "3f2b58c78e88bca16658c4bdb23e59d03e17b4d412b4af1c66924af39c397e04",
+    "governance/composite-model.schema.json": "3caa5e39218d548754a57bde43f71940f0a2e0ed90537fd9bc29f157e545982a",
+    "implementations/composite_model.py": "c013d0c6a7d1d74cd26a69d1db1e3d76ee34fd7c2064c3e98b0dc3200bf06130",
+    "models/examples/composite-model.json": "5a620dadcd064f9c222a64f1a3623d1c0a8932170a3e3c299185a6dcb50af418",
+    "operations/README.md": "730f1ad671c5e8cc41307041ad33353c41ad572b0cafc076fdca65a8deaa3e2c",
+    "operations/handover-005.md": "2edfc86bae78e81e79876507a355e0b46afec3019d34f05f348255064967d86c",
+    "operations/progress-005.md": "cb6f498b7ab68b4121d26e72ff4840e73ebf3fbbad98e2cf521dd617bc950b58",
+    "tests/test_composite_model.py": "1d37e3dd640d1d42f7923af1285c60e5a8c97123deee41647bcaa0090e5ee1ad"
+  }
+}

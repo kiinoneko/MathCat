@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-16",
+  "branch": "directive-005",
+  "base_sha": "aae32418aba7e81ee71e70aef495a76edd83c3f5",
+  "tested_sha": "e56ccd77c882f40022e94a64f5478631fab1b921",
+  "scope": "第005-C号の静的概念地形、既存実行計画との接続、JSON入出力、架空の参照例、回帰検査。sha256 はこの目録を除き基点からこのコミットまでに変更・追加した全ファイル。過去の目録は当時の記録として維持。",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 134,
+    "added": 37,
+    "total": 171
+  },
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_terrain*.py'",
+    "python -m unittest discover -s tests -p 'test_pipeline*.py'",
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "git diff --check aae32418aba7e81ee71e70aef495a76edd83c3f5 HEAD",
+    "python -m implementations.terrain < models/terrain/convex.json",
+    "python -m implementations.terrain < models/terrain/saddle.json",
+    "python -m implementations.terrain < models/terrain/constrained.json",
+    "python -m implementations.terrain --compare < models/terrain/attributes.json",
+    "git diff --cached --check"
+  ],
+  "checks": [
+    "既存の知識39件、計算機能23件、理論専用16件、既存23操作を維持。プロファイルは metrics / weighted_distances、calculus / quadratic_derivatives、differential / affine_exp を検査した。第005-B号のマルコフ連鎖と情報量は (1,0) で0ビット、一段後 (1/2,1/2) で1ビット。",
+    "軸の順序・次元・単位・尺度・定義域・規格化の検査、欠損・未知・領域外の除外、負の重みと非有限入力の拒否。16軸の試験値620と入力上限を確認。試験点をすべて欠いても係数の数値範囲を検査する。",
+    "p=1,2,3 と正・零重み。非負性、対称性、対角零、三角不等式、点の分離、擬距離と類似度を区別。浮動小数表の三角不等式は絶対・相対とも 1e-12。成立条件は models/static-terrain.md に記載。",
+    "勾配・ヘッセ行列の多項式展開、中心差分（刻み0.001、許容誤差は順に1e-9と1e-7）、アフィン指数の記号微分を検算。正定値・負定値・不定値・特異・平坦・不整合を区別。",
+    "等式・不等式・軸境界、主制約と乗数、実行不能、制約のない非有界例と制約下の非有界方向、上限と未判定の区別。目的は入力で指定する。",
+    "4種類の出力を作業差分のない tested_sha から各2回生成し cmp で一致。5本の pipeline.plan は既存の execute で再実行し、各実行証跡の全項目が一致した。実行成功・モデル内の検算・現実の実証を区別。"
+  ],
+  "reference_checks": {
+    "convex": "値22、勾配(4,-12)、H=diag(2,4)、全9格子と一意な大域最小点(1,2)を照合。",
+    "saddle": "原点で勾配0、Hの交差項2、(1,±1)で±2、鞍点で下に非有界。",
+    "constrained": "無制約原点、等式のみ(1/2,1/2)、上限付き(1/4,3/4)。最小値は順に0、1/2、5/8。",
+    "attributes": "3属性の規格化・重み・基準点の仮定を変更。B の最近接先 A→C、A の値の差29/32、欠損・未知点の除外を照合。"
+  },
+  "limitations": [
+    "対象は仮定に基づく静的な数学モデル。第三者査読と実データによる検証は未実施。実行記録の環境・ソースの識別値は別のコミットや環境で変化する。",
+    "一計画24工程・入力軸16要素、評価点と格子点計15点、活性集合は各探索256候補。座標の規格化と表示は丸めを含み、二次式と制約の有理数検査は与えた数値に対するもの。",
+    "一般式の解釈や一般非凸問題の大域性、静的制約からの動的到達性、現実の因果を保証しない。検査範囲外は未判定または拒否。詳細は operations/issues.md を参照。"
+  ],
+  "ci": {
+    "C1": {
+      "sha": "ac8bb0fee460103d580ed1f235a2e5c9ad68148d",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49659623240",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "C2": {
+      "sha": "cc3a963a88a1ff1d7d0fc5cd946beac6925f070a",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49660060967",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "C3": {
+      "sha": "be40c742d077009d5c4b852407b7e41623d0050f",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49660701759",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "C4": {
+      "sha": "7d6e170e19fb59228501e9cc747e847044883b42",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49661033175",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "C5a": {
+      "sha": "2ef3f29ef5785d9295d49623374a66ce43ae9dc0",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49661412154",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "C5b": {
+      "sha": "5a540fd5368f89f5044fde1c2f4096d69ee3140c",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49661680258",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "C6": {
+      "sha": "663a68419a1119c23624022edb2bc634c6f1c78e",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49662074115",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "R12": {
+      "sha": "071aadb9446e5f657ea8a1530aeb44e5048bd9d1",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49662457274",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "R34": {
+      "sha": "d63fb44958b6eb81ba97545b1738afa5707b022f",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49662841942",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "CQA": {
+      "sha": "e56ccd77c882f40022e94a64f5478631fab1b921",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/49663243745",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    }
+  },
+  "execution_records": {
+    "static-1": {
+      "file": "verification/terrain-005-C/convex.json",
+      "steps": 15,
+      "model_id": "MC-MOD-005301",
+      "plan_sha256": "f19b939f10cff61ffb9defad221055fcca471cc2fc380ca565b32568d4d92676",
+      "scene_sha256": "156b4ee12bee0493e747b2df2574a0d59d75abcf1e968613cd1c036fdf002b16",
+      "optimum": "optimal"
+    },
+    "static-2": {
+      "file": "verification/terrain-005-C/saddle.json",
+      "steps": 7,
+      "model_id": "MC-MOD-005302",
+      "plan_sha256": "fb88b2b6841607ba9b001899c4a7b547f059bff7cc3082971c81f240f43bbf01",
+      "scene_sha256": "e61f0dc6aa64af90d431bdebe898703a5477ae4e590885c40b2ce29254dca887",
+      "optimum": "unbounded"
+    },
+    "static-3": {
+      "file": "verification/terrain-005-C/constrained.json",
+      "steps": 9,
+      "model_id": "MC-MOD-005303",
+      "plan_sha256": "57b40c6c16d3d323890acaf0739eccae3053d90ae5023ac370f7b788cdc1f4c2",
+      "scene_sha256": "da2877331553932d98017a5c14e8662c79fbc7ac35c1c53f54f4116d54917039",
+      "optimum": "optimal"
+    },
+    "static-4-base": {
+      "file": "verification/terrain-005-C/attributes.json",
+      "steps": 8,
+      "model_id": "MC-MOD-005304",
+      "plan_sha256": "323d23d5236da6746b1ab77cf44448efa8211357013d8467972b666faa9c33d9",
+      "scene_sha256": "632595d82892e44d269a5c6b42845e56443d51c0d4979780c35a309d8780e06a",
+      "optimum": "optimal"
+    },
+    "static-4-alternative": {
+      "file": "verification/terrain-005-C/attributes.json",
+      "steps": 8,
+      "model_id": "MC-MOD-005304",
+      "plan_sha256": "28e26d865b61baa48962362a4d33824f8103c52aa27120f03e71fd8c739b0c6d",
+      "scene_sha256": "41c04ca7995cad45dc2ab656e6302e3e9b460fe23870136f7afb9e7f71ca13e4",
+      "optimum": "optimal"
+    }
+  },
+  "environment": {
+    "commit_sha": "e56ccd77c882f40022e94a64f5478631fab1b921",
+    "dirty": false,
+    "source_sha256": "6eb60cc459fd38a48fce8cd4a49ebb6d05d89fa2f7107d03725cafd387bc0162",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    }
+  },
+  "sha256": {
+    "README.md": "9bbf5275f2c8f9334bc186f0579205ad5941ea6469d64f2a3a8f2cf956f97d92",
+    "implementations/pipeline/contracts.py": "bbf8983269321a6ad4179aec28b0deb057738fefb9e2322a65def0b6c2910f39",
+    "implementations/pipeline/engine.py": "648fabf8be1bf5588bd07592a7191952c9a29abe92107d5c7af2b3f6cca0515c",
+    "implementations/pipeline/history.py": "f521f388648ee81b29ada4d6eaffc14c25e78ddbcab7e0ca3613106ef3272328",
+    "implementations/pipeline/variants.py": "6995c50095d9903339568425aa3263617c4d4dc43b2e1a7a031d1357ea7c9064",
+    "implementations/terrain/__init__.py": "6a64be1f54b93f1335b32694070a56d4bb36ebd7a18d7fdf5b97b5f06138d690",
+    "implementations/terrain/__main__.py": "cf3752b1ff1037eddbbfa6bf8b0c9624de16b40297ae237d726cdaa1c796998b",
+    "implementations/terrain/analysis.py": "2ebb00b798304f5eb57a8e2019fe843f8dd79b0d6f735af0b5edfdee3a7848ef",
+    "implementations/terrain/distances.py": "7d18b69fa82130bddfd25a95282bd6081c11cc26dd0f828485337d77e4f814da",
+    "implementations/terrain/feasible.py": "34727663773e8404b720954fe96b7c791b1b5e829ca248210e16df611224dccb",
+    "implementations/terrain/fields.py": "2ff7cc2a95e3898dddb674c214cb81899d13f34ccba6198e91f5ae5da9bb03d4",
+    "implementations/terrain/plan.py": "021c8a527d28159001637a74b18c923907be466ea9c08acc2ad563aba1562acb",
+    "implementations/terrain/space.py": "903fa16e70c226f6f07b3dfd1aaf58fc15fe9a345f5261e6ea1f35dd6185d3df",
+    "interfaces/pipeline.md": "d68747bfc16c1808096b9f3382ea12d9f1cbc1e864bb091b9304c0425e03aca5",
+    "interfaces/pipeline.schema.json": "f4b4ab2bdc955aea71be5bf195ea414a735139ed80b29cc1614079c70bef5128",
+    "interfaces/terrain-result.schema.json": "bd40c938596377e5e2f26a6b7003447103496500e9d11e5feafad5c2d01ea153",
+    "interfaces/terrain-space.schema.json": "e986267d0a6373e6337b0c5b3548bc069049f6a1f75a128e04eb1401eec0f87b",
+    "interfaces/terrain.schema.json": "a56a04d207b744965c8317aed5ee81bf3c1e688869f21f9f8acd0b2d1da1b352",
+    "models/static-terrain.md": "ad3c984d7ab1bbed1b0b2d9bee6641d5bcf123c6c2a46ac074cdd505c573d554",
+    "models/terrain/README.md": "be7a84293f6ca37feed92d82b4c8294810ef28c802e295d2216890c84e18701c",
+    "models/terrain/attributes.json": "4ee206b8f25bf86b83083a2f4df768a17e36e01d36b16ab84209bfb65dee7031",
+    "models/terrain/constrained.json": "f423a61fd6bc871070d1bc7ff35303304ab3b4f5edbded629703fb30750163ca",
+    "models/terrain/convex.json": "9ff6ab0ad61c58427f32e1cd7fcf5e32572a409754659b4a4dedd978635f4d09",
+    "models/terrain/saddle.json": "c07ccdf29d8980807ad036165caebb850a095aa0e01afe1f816be39aaf991490",
+    "operations/handover-005.md": "bb771ed4990c65b6b29e21fa8d99d3e65fef94fff68f99e7c2440ed538218d6f",
+    "operations/issues.md": "1bbcbbe20d099d512ac39d3a8cf558d25376132d8901416e2a2b861765dae128",
+    "operations/progress-005.md": "302f2d95e1017e8fa9b0e734a75e19dc188cbcb9a1cdc4218316543ecf4c808c",
+    "tests/test_terrain_analysis.py": "486b1646c7329631267fc6fc5b3f3ad80372179c91d73cef6fd50b0bff64477c",
+    "tests/test_terrain_distance.py": "596b7e6f7583a74bd2c6a7e4012e3f1c049e8f6b2a2e63497da2f66d3f80c909",
+    "tests/test_terrain_feasible.py": "f9b0e0d9c4497852947c5f691e5455d3f4338d55302031faa40993e331699c75",
+    "tests/test_terrain_fields.py": "f9ac9dea5d06727aee0d9eb494dc1f1f69ba6f5f8f8fa2925f836ffecd156cf3",
+    "tests/test_terrain_models.py": "506bea7b7431d14a185ee5f119548b7294cf5117fea43882f5e4ec0002632b15",
+    "tests/test_terrain_output.py": "2de8d4f129ad874156cf8b7801014f0ad637293aea783d593c056f9a11532e94",
+    "tests/test_terrain_plan.py": "fa80e3db1b2da397c8956430a8a2a87a677481cc881c18bcefc4e2020fc47755",
+    "tests/test_terrain_space.py": "cff961fcef4ce1abe607259d16fedda6a982258fa3479a49bdb0daf1a8d58b9e",
+    "verification/terrain-005-C/attributes.json": "450168a31fb8cffc7da411bc4fe4c0cb4b562418f076f13e18f443aca5171ba4",
+    "verification/terrain-005-C/constrained.json": "82ebfd39621e836d534c62dace502c008a3ceacfd649c133a9594bdf6e68c073",
+    "verification/terrain-005-C/convex.json": "0826788a75e171ecb29eecbfe7524472e075cb890a7571fb1ea183eee0fc9c7a",
+    "verification/terrain-005-C/saddle.json": "c60458010b27a80f858018801c99e4efd0f49c25e86c71a88bddf3f5215db9db"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 動的地形 0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version","id","run_id","purpose","initial_basis","law_basis","time","mode","initial","rule"],
+  "properties": {
+    "schema_version":{"const":"0.1.0"},
+    "id":{"type":"string","pattern":"^MC-MOD-[0-9]{6}$","maxLength":13},
+    "run_id":{"$ref":"#/$defs/text"},
+    "purpose":{"$ref":"#/$defs/text"},
+    "initial_basis":{"$ref":"#/$defs/basis"},
+    "law_basis":{"$ref":"#/$defs/basis"},
+    "time":{
+      "type":"object","additionalProperties":false,"required":["start","step","steps","unit"],
+      "properties":{
+        "start":{"type":"number"},"step":{"type":"number","exclusiveMinimum":0},
+        "steps":{"type":"integer","minimum":1,"maximum":50},
+        "unit":{"enum":["s","ms","day","step"]}
+      }
+    },
+    "mode":{"enum":["continuous","discrete","markov"]},
+    "scheme":{"enum":["euler","rk4"]},
+    "initial":{"$ref":"#/$defs/text"},
+    "terrain":{"type":"object","description":"terrain.schema.json と terrain-space.schema.json を併用する。"},
+    "rule":{"oneOf":[{"$ref":"#/$defs/flow"},{"$ref":"#/$defs/map"},{"$ref":"#/$defs/chain"}]},
+    "changes":{
+      "type":"array","minItems":1,"maxItems":3,
+      "items":{
+        "type":"object","additionalProperties":false,"required":["at","reason"],"minProperties":3,
+        "properties":{
+          "at":{"type":"integer","minimum":1},"reason":{"$ref":"#/$defs/text"},
+          "field":{"type":"object"},"constraints":{"type":"array","items":{"type":"object"}},
+          "rule":{"oneOf":[{"$ref":"#/$defs/flow"},{"$ref":"#/$defs/map"}]}
+        }
+      }
+    }
+  },
+  "allOf":[
+    {"if":{"properties":{"mode":{"const":"continuous"}}},
+     "then":{"required":["terrain","scheme"],"properties":{"rule":{"$ref":"#/$defs/flow"}}},
+     "else":{"properties":{"scheme":false,"time":{"properties":{"unit":{"const":"step"},"step":{"const":1}}}}}},
+    {"if":{"properties":{"mode":{"const":"discrete"}}},
+     "then":{"required":["terrain"],"properties":{"rule":{"$ref":"#/$defs/map"}}}},
+    {"if":{"properties":{"mode":{"const":"markov"}}},
+     "then":{"properties":{"rule":{"$ref":"#/$defs/chain"},"terrain":false,"changes":false}}}
+  ],
+  "$defs":{
+    "text":{"type":"string","pattern":"\\S","maxLength":96},
+    "basis":{"type":"object","additionalProperties":false,"required":["kind","reason"],
+      "properties":{"kind":{"enum":["assumed","observed","estimated","simulated"]},"reason":{"$ref":"#/$defs/text"}}},
+    "vector":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"number"}},
+    "matrix":{"type":"array","minItems":1,"maxItems":16,"items":{"$ref":"#/$defs/vector"}},
+    "flow":{"type":"object","additionalProperties":false,"required":["kind","per"],
+      "properties":{"kind":{"enum":["gradient","affine"]},"per":{"enum":["s","ms","day"]},
+        "mobility":{"type":"number","exclusiveMinimum":0},"a":{"$ref":"#/$defs/matrix"},"b":{"$ref":"#/$defs/vector"}},
+      "if":{"properties":{"kind":{"const":"gradient"}}},
+      "then":{"required":["mobility"],"properties":{"a":false,"b":false}},
+      "else":{"required":["a","b"],"properties":{"mobility":false}}},
+    "map":{"type":"object","additionalProperties":false,"required":["kind","rates","offsets"],
+      "properties":{"kind":{"const":"diagonal_map"},"rates":{"$ref":"#/$defs/vector"},"offsets":{"$ref":"#/$defs/vector"}}},
+    "chain":{"type":"object","additionalProperties":false,"required":["kind","states","transition","seed"],
+      "properties":{"kind":{"const":"chain"},"transition":{"$ref":"#/$defs/matrix"},
+        "states":{"type":"array","minItems":1,"maxItems":16,"uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+        "seed":{"type":"integer","minimum":0,"maximum":18446744073709551615}}}
+  }
+}

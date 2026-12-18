@@ -1,0 +1,209 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-005405",
+  "run_id": "dynamic-5",
+  "purpose": "外力による移動、境界通過、場と制約の切替を分離する。",
+  "initial_basis": {
+    "kind": "simulated",
+    "reason": "解析的に検算できる架空の開始状態。"
+  },
+  "law_basis": {
+    "kind": "assumed",
+    "reason": "手計算による照合を目的に固定した架空の係数。"
+  },
+  "mode": "continuous",
+  "time": {
+    "start": 0,
+    "step": 0.25,
+    "steps": 4,
+    "unit": "s"
+  },
+  "initial": "probe",
+  "terrain": {
+    "schema_version": "0.1.0",
+    "id": "MC-MOD-005415",
+    "run_id": "section-5",
+    "name": "架空の動的地形5の初期断面",
+    "purpose": "外力による移動、境界通過、場と制約の切替を分離する。",
+    "data_basis": "simulated",
+    "assumptions": [
+      "架空の特性値を同じ時点で比較する。",
+      "基準点と評価条件は検算用の仮定である。"
+    ],
+    "limitations": [
+      "架空の初期断面であり現実の因果や観測への適合は未検証。"
+    ],
+    "space": {
+      "target_set": {
+        "definition": "指定した属性の組で表す仮想状態",
+        "unit_of_analysis": "一つの状態",
+        "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+      },
+      "dimension": 2,
+      "axes": [
+        {
+          "key": "u",
+          "meaning": "第1属性",
+          "kind": "abstract",
+          "unit": "1",
+          "scale": "interval",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [
+            null,
+            null
+          ],
+          "normalization": {
+            "mode": "affine",
+            "origin": 0,
+            "span": 1,
+            "reason": "初めから無次元のため恒等変換。"
+          },
+          "weight": 2,
+          "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+        },
+        {
+          "key": "v",
+          "meaning": "第2属性",
+          "kind": "abstract",
+          "unit": "1",
+          "scale": "interval",
+          "basis": {
+            "kind": "assumed",
+            "reason": "解析解と照合するための架空の連続座標。"
+          },
+          "bounds": [
+            null,
+            null
+          ],
+          "normalization": {
+            "mode": "affine",
+            "origin": 0,
+            "span": 1,
+            "reason": "初めから無次元のため恒等変換。"
+          },
+          "weight": 4,
+          "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+        }
+      ],
+      "reference": {
+        "axes": [
+          "u",
+          "v"
+        ],
+        "units": [
+          "1",
+          "1"
+        ],
+        "values": [
+          1,
+          2
+        ]
+      },
+      "reference_reason": "既存の対角モデルと同じ基準点を使う。",
+      "points": [
+        {
+          "id": "probe",
+          "role": "evaluation",
+          "axes": [
+            "u",
+            "v"
+          ],
+          "units": [
+            "1",
+            "1"
+          ],
+          "values": [
+            3,
+            -1
+          ]
+        }
+      ]
+    },
+    "p": 2,
+    "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+    "field": {
+      "role": "potential",
+      "sense": "min",
+      "kind": "diagonal",
+      "reason": "正の対角係数から既知の大域最小値を検算する。"
+    },
+    "constraints": [
+      {
+        "name": "cap",
+        "relation": "le",
+        "coefficients": [
+          1,
+          0
+        ],
+        "rhs": 3.375,
+        "reason": "試験上限"
+      }
+    ]
+  },
+  "scheme": "rk4",
+  "rule": {
+    "kind": "affine",
+    "per": "s",
+    "a": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "b": [
+      1,
+      0
+    ]
+  },
+  "changes": [
+    {
+      "at": 2,
+      "field": {
+        "kind": "quadratic",
+        "role": "potential",
+        "sense": "min",
+        "reason": "断面を変更",
+        "q": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "c": [
+          -2,
+          0
+        ],
+        "offset": 10
+      },
+      "constraints": [
+        {
+          "name": "cap",
+          "relation": "le",
+          "coefficients": [
+            1,
+            0
+          ],
+          "rhs": 4,
+          "reason": "試験上限"
+        }
+      ],
+      "reason": "上限を緩和",
+      "rule": {
+        "kind": "gradient",
+        "mobility": 1,
+        "per": "s"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 実行記録 0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "status", "run_id", "model_id", "plan_sha256", "plan", "environment",
+               "order", "attempted", "steps", "mathematical_review", "empirical_review"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "status": {"enum": ["ok", "partial", "failed"]},
+    "run_id": {"type": "string", "minLength": 1},
+    "model_id": {"type": "string", "pattern": "^MC-MOD-[0-9]{6}$"},
+    "plan_sha256": {"$ref": "#/$defs/hash"},
+    "plan": {"type": "object"},
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commit_sha", "dirty", "source_sha256", "python", "system", "machine", "packages"],
+      "properties": {
+        "commit_sha": {"type": ["string", "null"], "pattern": "^[a-f0-9]{40}$"},
+        "dirty": {"type": ["boolean", "null"]},
+        "source_sha256": {"$ref": "#/$defs/hash"},
+        "python": {"type": "string"}, "system": {"type": "string"}, "machine": {"type": "string"},
+        "packages": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "order": {"$ref": "#/$defs/ids"},
+    "attempted": {"$ref": "#/$defs/ids"},
+    "steps": {"type": "object", "minProperties": 1, "maxProperties": 24,
+              "additionalProperties": {"$ref": "#/$defs/record"}},
+    "mathematical_review": {"const": "not_assessed"},
+    "empirical_review": {"const": "not_assessed"}
+  },
+  "$defs": {
+    "ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alias", "method", "knowledge_id", "parents", "status", "inputs", "outputs", "fixed",
+                   "ports", "transfers", "precision", "conditions", "verification_record",
+                   "verification_sha256", "seed", "normalization", "reason"],
+      "properties": {
+        "alias": {"type": "string"}, "method": {"type": "string"}, "knowledge_id": {"type": "string"},
+        "parents": {"$ref": "#/$defs/ids"}, "status": {"enum": ["ok", "failed", "skipped", "blocked"]},
+        "inputs": {"type": "object"}, "outputs": {"type": "object"}, "fixed": {"type": "object"},
+        "ports": {"type": "object", "required": ["inputs", "outputs"]},
+        "transfers": {"type": "array", "items": {"type": "object", "required": ["from", "input", "operations"]}},
+        "precision": {"type": "string"}, "conditions": {"type": "string"},
+        "verification_record": {"type": "string"}, "verification_sha256": {"$ref": "#/$defs/hash"},
+        "verification": {"type": "array", "items": {"type": "string"}},
+        "normalization": {"type": ["object", "null"]}, "seed": {"type": ["integer", "null"]},
+        "reason": {"type": ["string", "null"]}, "error_type": {"type": "string"},
+        "condition": {"type": "object", "required": ["passed", "actual"]},
+        "blocked_by": {"$ref": "#/$defs/ids"}
+      },
+      "if": {"properties": {"status": {"const": "ok"}}},
+      "then": {"required": ["verification"], "properties": {"reason": {"type": "null"}, "outputs": {"minProperties": 1}}},
+      "else": {"properties": {"reason": {"type": "string"}, "outputs": {"maxProperties": 0}}}
+    }
+  }
+}

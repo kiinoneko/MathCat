@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 静的状態空間 0.1.0",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 256
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_set",
+    "dimension",
+    "axes",
+    "reference",
+    "reference_reason",
+    "points"
+  ],
+  "properties": {
+    "target_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definition",
+        "unit_of_analysis",
+        "inclusion_rule"
+      ],
+      "properties": {
+        "definition": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 256
+        },
+        "unit_of_analysis": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 256
+        },
+        "inclusion_rule": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 256
+        }
+      }
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "meaning",
+          "kind",
+          "unit",
+          "scale",
+          "basis",
+          "bounds",
+          "normalization",
+          "weight",
+          "weight_reason"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 48,
+            "not": {
+              "pattern": "[^a-z0-9_]"
+            }
+          },
+          "meaning": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 256
+          },
+          "kind": {
+            "enum": [
+              "physical",
+              "abstract"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 256
+          },
+          "scale": {
+            "enum": [
+              "interval",
+              "ratio"
+            ]
+          },
+          "basis": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "defined",
+                  "assumed",
+                  "observed",
+                  "estimated",
+                  "unknown"
+                ]
+              }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "defined",
+                      "assumed",
+                      "unknown"
+                    ]
+                  },
+                  "reason": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "observed"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "locator": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "procedure": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "source",
+                  "locator",
+                  "procedure"
+                ]
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "estimated"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "locator": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "estimator": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "uncertainty": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "source",
+                  "locator",
+                  "estimator",
+                  "uncertainty"
+                ]
+              }
+            ],
+            "unevaluatedProperties": false
+          },
+          "bounds": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "normalization": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "origin",
+                  "span",
+                  "reason"
+                ],
+                "properties": {
+                  "mode": {
+                    "const": "affine"
+                  },
+                  "origin": {
+                    "type": "number"
+                  },
+                  "span": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 256
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "reason"
+                ],
+                "properties": {
+                  "mode": {
+                    "const": "minmax"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 256
+                  }
+                }
+              }
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "weight_reason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 256
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axes",
+        "units",
+        "values"
+      ],
+      "properties": {
+        "axes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 48,
+            "not": {
+              "pattern": "[^a-z0-9_]"
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 256
+          }
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "const": "unknown"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reference_reason": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 256
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "axes",
+          "units",
+          "values"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "maxLength": 48,
+            "not": {
+              "pattern": "[^a-z0-9_]"
+            }
+          },
+          "role": {
+            "enum": [
+              "evaluation",
+              "grid"
+            ]
+          },
+          "axes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "maxLength": 48,
+              "not": {
+                "pattern": "[^a-z0-9_]"
+              }
+            }
+          },
+          "units": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 256
+            }
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "const": "unknown"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 静的地形と比較結果 v0.1.0",
+  "description": "scene と pipeline は各入力契約・連続実行結果契約でも検査する。",
+  "oneOf": [{"$ref": "#/$defs/analysis"}, {"$ref": "#/$defs/comparison"}],
+  "$defs": {
+    "vector": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "number"}},
+    "matrix": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/vector"}},
+    "membership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feasible", "violations", "tight", "slack"],
+      "properties": {
+        "feasible": {"type": "boolean"},
+        "violations": {"type": "array", "items": {"type": "string"}},
+        "tight": {"type": "array", "items": {"type": "string"}},
+        "slack": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["raw", "z", "axis_status", "usable", "role"],
+      "properties": {
+        "raw": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {"anyOf": [{"type": "number"}, {"type": "null"}, {"const": "unknown"}]}
+        },
+        "z": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"anyOf": [{"type": "number"}, {"type": "null"}]}},
+        "axis_status": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {"enum": ["missing", "unknown", "outside_domain", "present"]}
+        },
+        "usable": {"type": "boolean"},
+        "role": {"enum": ["grid", "evaluation"]},
+        "value": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+        "gradient": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "hessian": {"anyOf": [{"$ref": "#/$defs/matrix"}, {"type": "null"}]},
+        "constraint_check": {"anyOf": [{"$ref": "#/$defs/membership"}, {"type": "null"}]},
+        "step": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "weight_sensitivity": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]}
+      },
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis_order", "units", "normalization", "reference", "weights", "points"],
+      "properties": {
+        "axis_order": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "units": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "normalization": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["origin", "span", "unit"],
+            "properties": {
+              "origin": {"type": "number"},
+              "span": {"type": "number", "exclusiveMinimum": 0},
+              "unit": {"type": "string"}
+            }
+          }
+        },
+        "reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw", "z", "axis_status", "usable"],
+          "properties": {
+            "raw": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {"anyOf": [{"type": "number"}, {"type": "null"}, {"const": "unknown"}]}
+            },
+            "z": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {"anyOf": [{"type": "number"}, {"type": "null"}]}
+            },
+            "axis_status": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {"enum": ["missing", "unknown", "outside_domain", "present"]}
+            },
+            "usable": {"type": "boolean"}
+          }
+        },
+        "weights": {"$ref": "#/$defs/vector"},
+        "points": {"type": "object", "additionalProperties": {"$ref": "#/$defs/point"}}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ids", "distances", "similarities", "metric", "kind", "sample_separates", "exact_triangle_on_rounded_table", "to_reference", "nearest"],
+      "properties": {
+        "ids": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "distances": {"$ref": "#/$defs/matrix"},
+        "similarities": {"$ref": "#/$defs/matrix"},
+        "metric": {"type": "boolean"},
+        "kind": {"enum": ["metric", "pseudometric"]},
+        "sample_separates": {"type": "boolean"},
+        "exact_triangle_on_rounded_table": {"type": "boolean"},
+        "to_reference": {"type": "object", "additionalProperties": {"type": "number"}},
+        "nearest": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "optimum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "global_guaranteed", "point", "value", "convex_region", "multipliers", "free_point", "stationary"],
+      "properties": {
+        "status": {"enum": ["optimal", "infeasible", "unbounded", "infimum_not_attained", "unresolved"]},
+        "global_guaranteed": {"type": "boolean"},
+        "point": {"anyOf": [{"$ref": "#/$defs/solution"}, {"type": "null"}]},
+        "value": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+        "convex_region": {"type": "boolean"},
+        "multipliers": {"type": "object", "additionalProperties": {"type": "string"}},
+        "free_point": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "stationary": {
+          "properties": {
+            "classification": {"enum": ["minimum", "maximum", "saddle", "none", "constant"]},
+            "convex": {"type": "boolean"},
+            "concave": {"type": "boolean"}
+          },
+          "required": ["classification", "convex", "concave"],
+          "type": "object"
+        },
+        "exact_value": {"type": "string"},
+        "reason": {"type": "string"},
+        "ray": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "feasible_witness": {"anyOf": [{"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}}, {"type": "null"}]}
+      },
+      "if": {"properties": {"status": {"enum": ["optimal"]}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "global_guaranteed": {"enum": [true]},
+          "point": {"$ref": "#/$defs/solution"},
+          "value": {"type": "number"},
+          "exact_value": {"type": "string"}
+        },
+        "required": ["global_guaranteed", "point", "value", "exact_value"]
+      },
+      "else": {
+        "properties": {"global_guaranteed": {"enum": [false]}, "point": {"type": "null"}, "value": {"type": "null"}},
+        "required": ["global_guaranteed", "point", "value"]
+      }
+    },
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["z", "raw", "exact_z", "feasible", "violations", "tight", "slack"],
+      "properties": {
+        "z": {"$ref": "#/$defs/vector"},
+        "raw": {"$ref": "#/$defs/vector"},
+        "exact_z": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "feasible": {"type": "boolean"},
+        "violations": {"type": "array", "items": {"type": "string"}},
+        "tight": {"type": "array", "items": {"type": "string"}},
+        "slack": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "scene_sha256", "scene", "pipeline", "execution", "empirical_status", "mathematical_status", "field_unit", "derivative_coordinates", "space", "geometry", "optimum"],
+      "properties": {
+        "schema_version": {"const": "0.1.0"},
+        "scene_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "scene": {"type": "object"},
+        "pipeline": {
+          "properties": {"plan": {"type": "object"}, "environment": {"type": "object"}, "steps": {"type": "object"}},
+          "required": ["plan", "environment", "steps"],
+          "type": "object"
+        },
+        "execution": {"enum": ["ok", "partial", "failed"]},
+        "empirical_status": {"enum": ["not_tested"]},
+        "mathematical_status": {"enum": ["checks_performed", "not_checked"]},
+        "field_unit": {"enum": ["1"]},
+        "derivative_coordinates": {"enum": ["z"]},
+        "space": {"$ref": "#/$defs/space"},
+        "geometry": {"anyOf": [{"$ref": "#/$defs/geometry"}, {"type": "null"}]},
+        "optimum": {"anyOf": [{"$ref": "#/$defs/optimum"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"execution": {"enum": ["ok"]}}, "required": ["execution"]},
+      "then": {
+        "properties": {
+          "mathematical_status": {"enum": ["checks_performed"]},
+          "geometry": {"$ref": "#/$defs/geometry"},
+          "optimum": {"$ref": "#/$defs/optimum"},
+          "space": {
+            "properties": {
+              "points": {
+                "type": "object",
+                "additionalProperties": {
+                  "if": {"properties": {"usable": {"const": true}}, "required": ["usable"]},
+                  "then": {
+                    "properties": {
+                      "value": {"type": "number"},
+                      "gradient": {"$ref": "#/$defs/vector"},
+                      "hessian": {"$ref": "#/$defs/matrix"},
+                      "constraint_check": {"$ref": "#/$defs/membership"},
+                      "step": {"type": "string"}
+                    },
+                    "required": ["value", "gradient", "hessian", "constraint_check", "step"]
+                  },
+                  "else": {
+                    "properties": {
+                      "value": {"type": "null"},
+                      "gradient": {"type": "null"},
+                      "hessian": {"type": "null"},
+                      "constraint_check": {"type": "null"},
+                      "step": {"type": "null"}
+                    },
+                    "required": ["value", "gradient", "hessian", "constraint_check", "step"]
+                  }
+                }
+              }
+            },
+            "required": ["points"]
+          }
+        },
+        "required": ["mathematical_status", "geometry", "optimum", "space"]
+      },
+      "else": {
+        "properties": {
+          "mathematical_status": {"enum": ["not_checked"]},
+          "geometry": {"type": "null"},
+          "optimum": {"type": "null"}
+        },
+        "required": ["mathematical_status", "geometry", "optimum"]
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "baseline", "alternative", "changes", "ids", "distance_delta", "points", "representative_shift_raw", "interpretation"],
+      "properties": {
+        "schema_version": {"const": "0.1.0"},
+        "baseline": {"$ref": "#/$defs/analysis"},
+        "alternative": {"$ref": "#/$defs/analysis"},
+        "changes": {"type": "object", "additionalProperties": {"type": "array", "minItems": 2, "maxItems": 2}},
+        "ids": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "distance_delta": {"$ref": "#/$defs/matrix"},
+        "points": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [{"type": "object", "additionalProperties": false, "required": ["comparable", "value_delta", "radial_delta", "neighbors", "feasible"], "properties": {"comparable": {"enum": [true]}, "value_delta": {"type": "number"}, "radial_delta": {"type": "number"}, "neighbors": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "array", "items": {"type": "string"}}}, "feasible": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "boolean"}}}}, {"type": "object", "additionalProperties": false, "required": ["comparable", "statuses"], "properties": {"comparable": {"enum": [false]}, "statuses": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}}}}}]
+          }
+        },
+        "representative_shift_raw": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "interpretation": {"type": "string"}
+      }
+    }
+  }
+}
