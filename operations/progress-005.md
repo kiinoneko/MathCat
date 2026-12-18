@@ -4,7 +4,7 @@
 
 ## 現在地
 
-- **005-A〜G の指定範囲を完了**。H以降は未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜G の指定範囲を完了**。Hの進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
 - G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
@@ -18,7 +18,7 @@
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
 | 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
-| 005-H | 統計・不確実性モデル | 未着手 |
+| 005-H | 統計・不確実性評価 | 進行中 |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
 
@@ -457,3 +457,12 @@ G1〜G6 のGitHub登録とCI両環境合格を確認。出力規格・CLI・参�
 Python 3.12.16 で既存261件と追加33件の全294件、登録庫39件、表示・索引、Dijkstra応答例、複合モデル登録票とマルコフ連鎖からの情報量計算を確認。計算対応23件、接続26操作を維持。G7の差分なしの状態から2入力5断面、JSON・CSV・PNG合計21点を各2回生成しバイト一致。Eの2断面とBの2実行計画を含む記録を保存した。
 
 [目録](../verification/catalog-005-G.json)、[保存値](../verification/network-005-G/)、[参照図](../models/network/README.md)、[課題028〜030](issues.md)、[引継ぎ](handover-005.md)を登録。最終資料のコミットはこの台帳を含むため先頭と Actions で確認する。PR 作成・main への統合・H号以降の作業なし。新たな指令を待つ。
+
+## 005-H の記録（2026-12-19 日本時間）
+
+基点 fe140de39de74139ebbfec527a473f7227eb51dc、main 7eb3662。差分・退避なし。G号の目録40ファイルと両CIの合格を確認。各段階の SHA とCIは確定記録にまとめる。
+
+### H1　統計・不確実性の入力規格
+
+[入力契約](../interfaces/uncertainty.schema.json)と[仕様](../models/uncertainty/README.md)を追加。観測・推定・架空、標本偏り、未知の誤差、欠損処理、原典、重複と規模を検査。
+H1の専用5件合格。

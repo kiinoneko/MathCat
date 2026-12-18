@@ -1,0 +1,46 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"MathCat uncertainty v0.1.0",
+  "type":"object", "additionalProperties":false,
+  "required":["schema_version","purpose"],
+  "anyOf":[{"required":["sample"]}],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "purpose":{"$ref":"#/$defs/text"},
+    "sample":{"$ref":"#/$defs/sample"}
+  },
+  "$defs":{
+    "text":{"type":"string","maxLength":256,"pattern":"\\S"},
+    "number":{"type":"number","minimum":-1000000000,"maximum":1000000000},
+    "row":{
+      "type":"object","additionalProperties":false,"required":["id","value","source"],
+      "properties":{
+        "id":{"type":"string","maxLength":48,"pattern":"^[a-z][a-z0-9_]*$","not":{"pattern":"[^a-z0-9_]"}},
+        "value":{"anyOf":[{"$ref":"#/$defs/number"},{"type":"null"}]},
+        "source":{"$ref":"#/$defs/text"}
+      }
+    },
+    "sample":{
+      "type":"object","additionalProperties":false,
+      "required":["population","unit","conditions","source","basis","design","bias","missing","measurement","reason","model","rows"],
+      "properties":{
+        "population":{"$ref":"#/$defs/text"},
+        "unit":{"$ref":"#/$defs/text"},
+        "conditions":{"$ref":"#/$defs/text"},
+        "source":{"$ref":"#/$defs/text"},
+        "basis":{"enum":["observed","simulated","estimated"]},
+        "design":{"enum":["iid","dependent","unknown"]},
+        "bias":{"enum":["assumed_absent","suspected","unknown"]},
+        "missing":{"enum":["reject","mcar","unknown"]},
+        "measurement":{
+          "type":"object","additionalProperties":false,"required":["sd","reason"],
+          "properties":{"sd":{"type":["number","null"],"minimum":0,"maximum":1000000000},
+                        "reason":{"$ref":"#/$defs/text"}}
+        },
+        "reason":{"$ref":"#/$defs/text"},
+        "model":{"enum":["descriptive","normal","bernoulli"]},
+        "rows":{"type":"array","minItems":1,"maxItems":512,"items":{"$ref":"#/$defs/row"}}
+      }
+    }
+  }
+}
