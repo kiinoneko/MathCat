@@ -1,11 +1,11 @@
 """Compile numeric layers once. The figure uses no external IO."""
 import json
 
-from . import attributes
+from . import terrain, attributes
 from .contract import prepare
 from .style import style
 
-PLOTS = {"attributes": attributes}
+PLOTS = {"terrain": terrain, "attributes": attributes}
 
 
 def compile_plot(request):

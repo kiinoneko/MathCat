@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F2 の検査済み差分と先頭のCIを照合し、F3 静的地形 から再開する。
-- 直前の GitHub 確認点は `01cabd07522598c6cf773956f791f9ae4dd6badc`。
+- **005-A〜E 完了、005-F 作業中**。F3 の検査済み差分と先頭のCIを照合し、F4 動的地形 から再開する。
+- 直前の GitHub 確認点は `267c5cbee435f3f96b8cff28f815317173dd67b5`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -343,10 +343,18 @@ E7 の作業差分なしの状態で[3件の出力](../verification/attributes-0
 
 変更は `.github/workflows/verify.yml`、`requirements-visual.txt`、`interfaces/visualization.schema.json`、`implementations/visualization/__init__.py`、`implementations/visualization/contract.py`、`models/visualization.md`、`tests/test_visual_contract.py` と本台帳。
 
-F1 反映確認 [`01cabd07522598c6cf773956f791f9ae4dd6badc`](https://github.com/kiinoneko/MathCat/commit/01cabd07522598c6cf773956f791f9ae4dd6badc) （CI は確定時に照合）
+F1 反映確認 [`01cabd07522598c6cf773956f791f9ae4dd6badc`](https://github.com/kiinoneko/MathCat/commit/01cabd07522598c6cf773956f791f9ae4dd6badc) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50300178702)
 
 ### F2　属性分布・密度推定と共通基準の PCA 表示
 
 F 累計8件合格。属性3例、二軸の元座標、定数列、欠損と未知、度数・密度、共通射影と損失率を確認。
 
 変更は `implementations/visualization/style.py`、`implementations/visualization/plots.py`、`implementations/visualization/attributes.py`、`tests/test_visual_attributes.py`、`models/visualization.md` と本台帳。
+
+F2 反映確認 [`267c5cbee435f3f96b8cff28f815317173dd67b5`](https://github.com/kiinoneko/MathCat/commit/267c5cbee435f3f96b8cff28f815317173dd67b5) （CI は確定時に照合）
+
+### F3　静的地形の断面・勾配・立体図と制約境界
+
+F 累計12件合格。静的4例の既知の極値・鞍点、二次形式、等高線、等式の端点、異なる断面を照合。
+
+変更は `implementations/visualization/geometry.py`、`implementations/visualization/plots.py`、`implementations/visualization/terrain.py`、`tests/test_visual_terrain.py`、`models/visualization.md` と本台帳。
