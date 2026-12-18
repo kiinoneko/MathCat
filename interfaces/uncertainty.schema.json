@@ -3,10 +3,11 @@
   "title":"MathCat uncertainty v0.1.0",
   "type":"object", "additionalProperties":false,
   "required":["schema_version","purpose"],
-  "anyOf":[{"required":["sample"]}],
+  "anyOf":[{"required":["simulation"]},{"required":["sample"]}],
   "properties":{
     "schema_version":{"const":"0.1.0"},
     "purpose":{"$ref":"#/$defs/text"},
+    "simulation":{"$ref":"#/$defs/simulation"},
     "sample":{"$ref":"#/$defs/sample"}
   },
   "$defs":{
@@ -30,6 +31,32 @@
         }
       }
     },
+    "prior":{
+      "type":"object","additionalProperties":false,"required":["alpha","beta","reason"],
+      "properties":{
+        "alpha":{"type":"number","minimum":0.5,"maximum":10000},
+        "beta":{"type":"number","minimum":0.5,"maximum":10000},
+        "reason":{"$ref":"#/$defs/text"}
+      }
+    },
+    "bootstrap":{
+      "type":"object","additionalProperties":false,"required":["seed","draws"],
+      "properties":{"seed":{"type":"integer","minimum":0,"maximum":4294967295},
+                    "draws":{"type":"integer","minimum":500,"maximum":20000}}
+    },
+    "simulation":{
+      "type":"object","additionalProperties":false,
+      "required":["seed","draws","law","parameters","unit","cutoff","epsilon","source"],
+      "properties":{
+        "seed":{"type":"integer","minimum":0,"maximum":4294967295},
+        "draws":{"type":"integer","minimum":100,"maximum":100000},
+        "law":{"enum":["binomial","normal","poisson","exponential"]},
+        "parameters":{"type":"object","maxProperties":2,
+          "propertyNames":{"enum":["mean","sd","n","p","rate"]},"additionalProperties":{"$ref":"#/$defs/number"}},
+        "unit":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/text"},
+        "cutoff":{"$ref":"#/$defs/number"},"epsilon":{"type":"number","minimum":0.000001,"maximum":1}
+      }
+    },
     "sample":{
       "type":"object","additionalProperties":false,
       "required":["population","unit","conditions","source","basis","design","bias","missing","measurement","reason","model","rows"],
@@ -51,6 +78,8 @@
         "model":{"enum":["descriptive","normal","bernoulli"]},
         "confidence":{"type":"number","minimum":0.5,"maximum":0.9999},
         "tests":{"$ref":"#/$defs/tests"},
+        "prior":{"$ref":"#/$defs/prior"},
+        "bootstrap":{"$ref":"#/$defs/bootstrap"},
         "rows":{"type":"array","minItems":1,"maxItems":512,"items":{"$ref":"#/$defs/row"}}
       }
     }
