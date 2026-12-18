@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F5 の検査済み差分と先頭のCIを照合し、F6 出力と外部接続 から再開する。
-- 直前の GitHub 確認点は `dfc389e9d5046fabd10134f80b32b138c03e453a`。
+- **005-A〜E 完了、005-F 作業中**。F6 の検査済み差分と先頭のCIを照合し、F7 参照図と統合検査 から再開する。
+- 直前の GitHub 確認点は `8a2709129d7295566e81c31dc8a2d009b8a2dd61`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -367,10 +367,18 @@ F 累計16件合格。動的5例で軌跡、確率と標本、位相切替前後
 
 変更は `implementations/visualization/plots.py`、`implementations/visualization/evolution.py`、`tests/test_visual_evolution.py`、`models/visualization.md` と本台帳。
 
-F4 反映確認 [`dfc389e9d5046fabd10134f80b32b138c03e453a`](https://github.com/kiinoneko/MathCat/commit/dfc389e9d5046fabd10134f80b32b138c03e453a) （CI は確定時に照合）
+F4 反映確認 [`dfc389e9d5046fabd10134f80b32b138c03e453a`](https://github.com/kiinoneko/MathCat/commit/dfc389e9d5046fabd10134f80b32b138c03e453a) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50301504556)
 
 ### F5　属性・制約・状態遷移を共通の主成分座標で合成
 
 F 累計19件合格。既存時系列と制約を追加した架空例、終点、得点の高さ及び単位・尺度・基底・時刻・残差不一致の拒否を検査。
 
 変更は `implementations/visualization/plots.py`、`implementations/visualization/overlay.py`、`tests/test_visual_overlay.py`、`models/visualization.md` と本台帳。
+
+F5 反映確認 [`8a2709129d7295566e81c31dc8a2d009b8a2dd61`](https://github.com/kiinoneko/MathCat/commit/8a2709129d7295566e81c31dc8a2d009b8a2dd61) （CI は確定時に照合）
+
+### F6　数値データの契約と JSON・CSV・SVG・PNG・HTML 出力
+
+F 累計23件合格。5形式を CLI で生成。CSV全ノード、画像構造、重複キー拒否、出典のエスケープ、単一例の5形式の再実行一致を確認。
+
+変更は `implementations/visualization/plots.py`、`implementations/visualization/export.py`、`implementations/visualization/__main__.py`、`README.md`、`interfaces/visualization.md`、`interfaces/visualization.schema.json`、`interfaces/visualization-result.schema.json`、`tests/test_visual_export.py`、`models/visualization.md` と本台帳。
