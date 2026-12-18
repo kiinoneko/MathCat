@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-18",
+  "branch": "directive-005",
+  "base_sha": "f71f0a21a6893dff9a62cafbab3dc1d2b4b33287",
+  "resumed_at": "e085913571bdd4097b17d08e194846d0a6aae052",
+  "tested_sha": "95794f5de6eede48200e325967f847e7c56f21f1",
+  "scope": "第005-E号の多次元属性分析・地形接続・統合検算・回帰。保存結果は tested_sha の作業差分なしの状態で採取。sha256 は基点からこの記録コミットまでの追加・変更ファイル（本目録を除く）。",
+  "reviewer": "Codex AI による自己点検",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 197,
+    "added": 35,
+    "total": 232,
+    "by_module": {
+      "matrix": 5,
+      "relations": 4,
+      "reduction": 4,
+      "groups": 5,
+      "analysis": 5,
+      "bridge": 4,
+      "output": 4,
+      "integration": 4
+    }
+  },
+  "ci": {
+    "E1": {
+      "sha": "1b416f25dcf7b81a200b698d3197f4145cc567ec",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50283291590",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "E2": {
+      "sha": "1b86e126b904d1fcff77636b2c6b8a86b6fd297d",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50283458929",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "E3": {
+      "sha": "a207f3ea669fb0d95333f7a240f693b323c281a7",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50283700634",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "E4": {
+      "sha": "9268139b02c77cb229f7c33ffaf42284d9e194ab",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50283930517",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "E5": {
+      "sha": "e085913571bdd4097b17d08e194846d0a6aae052",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50284190314",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "E6a": {
+      "sha": "e96d83d04d92e1f0696d4b4b47cd118dc5e357a9",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50294765703",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "E6b": {
+      "sha": "1f56896ff9893c4f208b3a3522a275e56877e145",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50295161391",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "E7": {
+      "sha": "95794f5de6eede48200e325967f847e7c56f21f1",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50295569216",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    }
+  },
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_attributes*.py'",
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json | diff - interfaces/examples/dijkstra.response.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "python -m implementations.terrain < models/terrain/convex.json",
+    "python -m implementations.evolution < models/dynamic/switch.json",
+    "git diff --check f71f0a21a6893dff9a62cafbab3dc1d2b4b33287 HEAD",
+    "python -m implementations.attributes < models/attributes/quality.json",
+    "python -m implementations.attributes < models/attributes/weights.json",
+    "python -m implementations.attributes < models/attributes/timeline.json",
+    "python -m verification.replay_005_E",
+    "git diff --cached --check"
+  ],
+  "checks": [
+    "E5の先端とGitHub、作業ツリーを照合した。E1〜E5の既存成果を維持し、手元にあった地形接続と4検査を再利用。E6は地形接続、JSONの二段階に分けた。",
+    "旧知識39件、計算対応23件・理論専用16件、接続23操作と追加3操作、生成文書・索引を照合。第005-A号の登録票、B号の0→1ビット、C号の値22、D号の切替5標本を確認。",
+    "全入力から出力を各2回生成し cmp でバイト一致。計5断面について NumPy の cov、corrcoef、eigvalsh と SciPy の pdist を使い、標本共分散・非定数列相関・重み付き主成分固有値・距離行列を絶対・相対各1e-12で照合。",
+    "3例すべてで入力の復元とハッシュを照合。静的8工程、動的2工程の2計画を再実行し、同じ環境の証跡全項目が一致した。16対象×16属性の低階数例、上限超過、異常入力、非収束も検査した。"
+  ],
+  "references": {
+    "quality": "定数列と二種のラベル、欠損と未知の2行を含む。数量の完全行6件、相関−1、共分散−247、階数1。p6は外れ値候補のまま保持。",
+    "weights": "4点で9対1と1対9の重みを比較。各例で1主成分の寄与率90%、損失率10%。群平均法とk-meansで全6対のうち4対の同群判定が変化。",
+    "timeline": "2断面の初回主軸を固定し得点変化+2を確認。第005-C・D号に接続して p1 の初期ポテンシャル2、二段後の得点0、残差0を検算。"
+  },
+  "limitations": [
+    "仮想条件の計算・数学的検算に限る。相関から因果を、群分けから本質的属性を、仮定した遷移から実証済み予測を認定しない。",
+    "名義・順序尺度はラベルとして保持する。数量の完全行に限る選択の偏り、極端値、属性重み、群数と初期化、固有値の重複、浮動小数の影響がある。",
+    "各断面16対象・16属性、静的地形15対象、動的地形4軸。時系列の地形照合は共通対象と同一座標の2時点、明示した決定論的な法則に限る。MC-ISSUE-024・025 を参照。"
+  ],
+  "environment": {
+    "commit_sha": "95794f5de6eede48200e325967f847e7c56f21f1",
+    "dirty": false,
+    "source_sha256": "e2dd9386086f5d2b28f4e3aca2cfbdfe09b2c933c3bb29454f034b93509242c5",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    }
+  },
+  "execution_records": {
+    "quality": {
+      "file": "verification/attributes-005-E/quality.json",
+      "input": "models/attributes/quality.json",
+      "job_sha256": "13510ce880c3890cadf667e3090bc78e1f854e29bb67216d1d1d7b477ed7b1ba",
+      "snapshots": [
+        "quality"
+      ]
+    },
+    "timeline": {
+      "file": "verification/attributes-005-E/timeline.json",
+      "input": "models/attributes/timeline.json",
+      "job_sha256": "497b3f69b902b9f1a6fed3523bbae2388420465c695c95eab18a3e5123cdeb8e",
+      "snapshots": [
+        "shift0",
+        "shift1"
+      ],
+      "plans": {
+        "shift0_pc": "7e6db28142f56cb812cadd07ecd1bd27f3627ebbb523577bdab2c9e12e9a0184",
+        "shift_map": "c5ab3369a657a0bfbe2a82f74b3778698df37e2cce8fc0ba950bb61a73c23764"
+      }
+    },
+    "weights": {
+      "file": "verification/attributes-005-E/weights.json",
+      "input": "models/attributes/weights.json",
+      "job_sha256": "b17e4590cf63364262789b2956636d60b5eca73d3b22f9c6b3ef9ae6a1b007b2",
+      "snapshots": [
+        "first",
+        "second"
+      ]
+    }
+  },
+  "sha256": {
+    "README.md": "15226430f035d82d4cdc0fb7e3164e1bdc84edbc256239518d84e8b901160d05",
+    "implementations/attributes/__init__.py": "f8868e8be32c00b835efe6bbb3daaeb020f4875ca9d77f84f90e520ede825347",
+    "implementations/attributes/__main__.py": "04019d74876bb8ed61d222780f9dddb38d0b5bb9e6937dc682d5d79ca570d58e",
+    "implementations/attributes/analysis.py": "e2757d44c17ee11d5d9b76303a436b3ee38eca55d211c13b3d6a51ea35a8c66b",
+    "implementations/attributes/bridge.py": "bdc4d66c0ee635bb0af1cda1b474a9b283b8307b260db7b3e2a43557a087255e",
+    "implementations/attributes/groups.py": "04d9ed690fb08c24a1d2273beb9f5f38ef16589245c7ae0c9eeff528bca33ba9",
+    "implementations/attributes/matrix.py": "c665cfb1bfb5530fcc15eb8e2a2df4535215a83c3998771b768c5903ea686007",
+    "implementations/attributes/output.py": "4d626d32399de6e5be11343c69d0950d5079b03a27f01eb0e2477666285e9583",
+    "implementations/attributes/reduction.py": "98e0316b10d9525e46a4702e5474ea150846cbe9357b043b1195797b9a557855",
+    "implementations/attributes/relations.py": "69a54f96bc1665ecbe46fe3f7f53b061d343e1713ba0aae38cb48670bec3dfd9",
+    "interfaces/attributes-job.schema.json": "2bfdf8ed27ea089074bf8367052cceebdc24a5b2d65c8e125a85fb63e072585f",
+    "interfaces/attributes-result.schema.json": "477cb6d2a53fa2d287424060ab994169e02ba5aa4766acfe83ed67df077e6e83",
+    "interfaces/attributes.schema.json": "c75a3f638cc77cc15192ee6a3b436ae991557272aca74fff453c268588b36f23",
+    "models/attribute-analysis.md": "71e3f1d7f9ad9a6630fc820feaab5ecb3d88f36758eb3dce1879d8a59e49bb1a",
+    "models/attributes/README.md": "4d7b265ee2c06bd9b91490c7f8d1e96555bcf5ed8b642839848d2b0c9a164a3c",
+    "models/attributes/quality.json": "6444698ed69dc89c2be7a628cc5a10161f5fa4777343c0813da6db5edaff64c8",
+    "models/attributes/timeline.json": "7a579207adacd282a927b49d35fa71421da42bca588383c0d051dc44ef03a0b8",
+    "models/attributes/weights.json": "9d5e8517ff9a5558d0dff8de094a1b2f9c693d7f5b4c9d7cc94bfe43fdcd9550",
+    "operations/handover-005.md": "ae522d90b5ee59c58758452a95bbc6b825bd8966e29d76c938dc456f4b4d879c",
+    "operations/issues.md": "744816828d5c2d43bc3283ac184790000eac3a496c01ac03bd27cfb4058cd541",
+    "operations/progress-005.md": "be6d598ef0b8fc161a4747a7b6f3bd0cb640109244f454ce1942b3f215522411",
+    "tests/test_attributes_analysis.py": "9e539b898553e0cf7e592953acf6efcbe06ad34cdbde6e790826b9c3ab84e89c",
+    "tests/test_attributes_bridge.py": "8d0c8d654cc6d7932f9d006cccc578c8802a21f25785fb34a782f9ba445de198",
+    "tests/test_attributes_groups.py": "2d2814af4332ea794e02049aa55cff6faba732234bc6d307da547b9515c9a7ac",
+    "tests/test_attributes_integration.py": "7151eb1cea97e733a4a6f03ac12c28a62bb232ebdc50d98a10e873575348c68b",
+    "tests/test_attributes_matrix.py": "4389989643195f8ebac2d90cc7d3e24d241e1eaf24d8d1185d1720713ac3ffb4",
+    "tests/test_attributes_output.py": "151a01d3708fbfe538d23761c7865812ad7922c5c89098da889d38a49e0ba553",
+    "tests/test_attributes_reduction.py": "21fec2da9a5ee713e15953dcbc0c0d955fdd7a59f7f26a89b8f02f7d964a220d",
+    "tests/test_attributes_relations.py": "e8aa62f977155eb55c65f9001e876882c4b9bf948f128d49254dc5ff056f09ec",
+    "verification/attributes-005-E/quality.json": "e1dc9679a7f5b37cf213ae08eab6a98731b72efacb0ab7d0834f696517285253",
+    "verification/attributes-005-E/timeline.json": "8fcdd95c76ecd82d1bb7c7159be6b011e217a8d4603d7fe1999149ea8f32291a",
+    "verification/attributes-005-E/weights.json": "f61164953c4b5f49af84a3e65393c9351b30272495f2bf9bd69115c2c0182605",
+    "verification/replay_005_E.py": "f78c5c848883b048c54e84b3602f34060f844fb121eed32a04738199494a48fa"
+  }
+}

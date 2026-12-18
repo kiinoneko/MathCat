@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E7 の検査済み差分と先頭のCIを照合し、全件回帰・検証目録・引継ぎ から再開する。
-- 直前の GitHub 確認点は `1f56896ff9893c4f208b3a3522a275e56877e145`。
+- **005-A〜E の指定範囲を完了**。次回は先頭の GitHub 反映・検査を照合し、新たな指令で 005-F から再開する。
+- 第005-E号の実装と統合検算の確定点は `95794f5de6eede48200e325967f847e7c56f21f1`。検証目録・引継ぎを加えた先頭の検査は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) で照合する。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -14,7 +14,7 @@
 | 005-B | 数理機能接続機構 | 完了 |
 | 005-C | 静的概念地形 | 完了 |
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
-| 005-E | 多次元属性分析 | 作業中 |
+| 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
 | 005-F | 分布図及び密度地形 | 未着手 |
 | 005-G | ネットワーク型複合モデル | 未着手 |
 | 005-H | 統計・不確実性モデル | 未着手 |
@@ -322,3 +322,13 @@ E6b 反映確認 [`1f56896ff9893c4f208b3a3522a275e56877e145`](https://github.com
 統合検算4件を含む属性分析35件合格。完全負相関、定数、欠損・未知、外れ値、低階数、重み変更と群の分離、投影・二段階遷移・接続計画の再実行、16対象16属性を照合。
 
 変更は `README.md`、`models/attribute-analysis.md`、`models/attributes/README.md`、`models/attributes/quality.json`、`models/attributes/weights.json`、`models/attributes/timeline.json`、`tests/test_attributes_integration.py` と本台帳。
+
+E7 反映確認 [`95794f5de6eede48200e325967f847e7c56f21f1`](https://github.com/kiinoneko/MathCat/commit/95794f5de6eede48200e325967f847e7c56f21f1) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50295569216)
+
+### 第005-E号の確定検査
+
+E1〜E7（E6は接続と出力に分割）の8コミットをGitHubで照合。Python 3.11・3.12の両ジョブがすべて合格した。Python 3.12.16で既存197件と追加35件、計232件合格。39登録・計算対応23件・接続26操作、生成文書と索引、サービス例、第005-A〜D号の例を確認した。
+
+E7 の作業差分なしの状態で[3件の出力](../verification/attributes-005-E/)を各2回生成しバイト一致。5断面の共分散・相関・距離・主成分固有値を照合し、地形の2計画の実行記録も再現した。仮定に基づく数値検算で、実証・独立査読は未実施。
+
+[検証目録](../verification/catalog-005-E.json)、[再検査スクリプト](../verification/replay_005_E.py)、保存出力、[引継ぎ](handover-005.md)、[課題台帳](issues.md)、本台帳を更新した。混合尺度の距離・欠測の推定・群の妥当性・大規模化などは MC-ISSUE-024・025 に記録。F号以降と main への統合は実施していない。

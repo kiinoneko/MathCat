@@ -86,6 +86,24 @@ python -m unittest discover -s tests
 
 出力では時刻順の samples、区間ごとの segments、有限連鎖の probability、座標・単位の coordinates を参照。境界の符号変化と切替による違反を分け、切替系全体の安定や実行可能性を断定しない。観測と仮定、固定係数での分布と単一標本路も区別する。残件は [MC-ISSUE-019、020、023](issues.md) を参照。
 
+## 第005-E号　多次元属性分析
+
+2026-12-18。E5 の確認点 `e085913571bdd4097b17d08e194846d0a6aae052` から復旧し、手元の地形接続を再利用した。E7 の検査済み実装は `95794f5de6eede48200e325967f847e7c56f21f1`。数値と実行記録はこのコミットで採取。第005号開始時の知識39件、計算対応23件、接続可能26操作を維持した。実データの実証は未実施。
+
+[仕様と数式](../models/attribute-analysis.md) ・ [入力例・手計算](../models/attributes/README.md) ・ [結果](../verification/attributes-005-E/) ・ [検証目録](../verification/catalog-005-E.json)
+
+```sh
+python -m implementations.attributes < models/attributes/quality.json
+python -m implementations.attributes < models/attributes/weights.json
+python -m implementations.attributes < models/attributes/timeline.json
+python -m verification.replay_005_E
+python -m unittest discover -s tests
+```
+
+- 依頼は [ジョブ](../interfaces/attributes-job.schema.json) の baseline に [断面](../interfaces/attributes.schema.json) を置く。比較は alternative、地形は connection を明示。尺度に応じた取扱い、重み、欠損、出典を確認する。各断面16対象・16属性、静的地形15対象、動的地形4軸の上限がある。課題024・025は [課題台帳](issues.md) で継続する。
+- [出力](../interfaces/attributes-result.schema.json) の views は対象・時刻別の数値。時系列では baseline_frame と baseline_scores で初回座標にそろえる。local_scores は各断面固有。比較不能時に null をゼロ補完しない。投影の情報損失と各時点での群の再推定を区別する。数値の位置に密度や価値の意味を自動付与しない。
+- 保存時と同じ Python・依存パッケージ・実装で照合する。再実行スクリプトは元記録の SHA と未変更状態を先に検査し、比較時にコミット SHA と作業差分フラグだけを除く。過去版の目録はそれぞれの記録コミットと照合する。
+
 ## 再開地点
 
-第005-D号の限定範囲まで。次の指令を受けた時点で GitHub の先端と [台帳](progress-005.md)、Actions、手元の未コミット差分を照合する。記録コミットのCIが失敗していれば上記の確定点から差分を検査する。005-E〜J は未着手。可視化・実接続、PR の作成、main への反映は行っていない。
+第005-E号の指定範囲まで。次回は [台帳](progress-005.md)・GitHub の先端・Actions・未コミット差分を先に確認する。検証記録を含む先端が合格済みなら、新たな指令で第005-F号から再開する。F〜J は未着手。第005-E号では PR の作成、main への統合を行っていない。
