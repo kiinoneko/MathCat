@@ -1,0 +1,286 @@
+{
+  "schema_version": "0.1.0",
+  "time_unit": "step",
+  "strength_unit": "score",
+  "cost_unit": "tick",
+  "basis": "simulated",
+  "frames": [
+    {
+      "layer": "links",
+      "time": 0,
+      "directed": false,
+      "coverage": "complete",
+      "source": "G7 synthetic / links 0",
+      "nodes": [
+        {
+          "id": "a",
+          "source": "G7 / vertex a"
+        },
+        {
+          "id": "b",
+          "source": "G7 / vertex b"
+        },
+        {
+          "id": "c",
+          "source": "G7 / vertex c"
+        },
+        {
+          "id": "d",
+          "source": "G7 / vertex d"
+        },
+        {
+          "id": "e",
+          "source": "G7 / vertex e"
+        },
+        {
+          "id": "f",
+          "source": "G7 / vertex f"
+        },
+        {
+          "id": "g",
+          "source": "G7 / vertex g"
+        }
+      ],
+      "edges": [
+        {
+          "u": "a",
+          "v": "b",
+          "status": "present",
+          "cost": 1,
+          "strength": 10,
+          "source": "G7 / a-b"
+        },
+        {
+          "u": "a",
+          "v": "c",
+          "status": "present",
+          "cost": 2,
+          "strength": 9,
+          "source": "G7 / a-c"
+        },
+        {
+          "u": "b",
+          "v": "c",
+          "status": "present",
+          "cost": 3,
+          "strength": 8,
+          "source": "G7 / b-c"
+        },
+        {
+          "u": "c",
+          "v": "d",
+          "status": "present",
+          "cost": 4,
+          "strength": 7,
+          "source": "G7 / c-d"
+        },
+        {
+          "u": "d",
+          "v": "e",
+          "status": "present",
+          "cost": 5,
+          "strength": 6,
+          "source": "G7 / d-e"
+        },
+        {
+          "u": "d",
+          "v": "f",
+          "status": "present",
+          "cost": 6,
+          "strength": 5,
+          "source": "G7 / d-f"
+        },
+        {
+          "u": "e",
+          "v": "f",
+          "status": "present",
+          "cost": 7,
+          "strength": 4,
+          "source": "G7 / e-f"
+        }
+      ]
+    },
+    {
+      "layer": "links",
+      "time": 1,
+      "directed": false,
+      "coverage": "partial",
+      "source": "G7 synthetic / links 1",
+      "nodes": [
+        {
+          "id": "a",
+          "source": "G7 / vertex a"
+        },
+        {
+          "id": "b",
+          "source": "G7 / vertex b"
+        },
+        {
+          "id": "c",
+          "source": "G7 / vertex c"
+        },
+        {
+          "id": "d",
+          "source": "G7 / vertex d"
+        },
+        {
+          "id": "e",
+          "source": "G7 / vertex e"
+        },
+        {
+          "id": "f",
+          "source": "G7 / vertex f"
+        },
+        {
+          "id": "h",
+          "source": "G7 / vertex h"
+        }
+      ],
+      "edges": [
+        {
+          "u": "a",
+          "v": "b",
+          "status": "present",
+          "cost": 1,
+          "strength": 10,
+          "source": "G7 / a-b"
+        },
+        {
+          "u": "a",
+          "v": "c",
+          "status": "present",
+          "cost": 2,
+          "strength": 9,
+          "source": "G7 / a-c"
+        },
+        {
+          "u": "b",
+          "v": "c",
+          "status": "present",
+          "cost": 3,
+          "strength": 8,
+          "source": "G7 / b-c"
+        },
+        {
+          "u": "d",
+          "v": "e",
+          "status": "present",
+          "cost": 4,
+          "strength": 7,
+          "source": "G7 / d-e"
+        },
+        {
+          "u": "d",
+          "v": "f",
+          "status": "present",
+          "cost": 5,
+          "strength": 6,
+          "source": "G7 / d-f"
+        },
+        {
+          "u": "e",
+          "v": "f",
+          "status": "present",
+          "cost": 6,
+          "strength": 5,
+          "source": "G7 / e-f"
+        },
+        {
+          "u": "f",
+          "v": "h",
+          "status": "present",
+          "cost": 7,
+          "strength": 4,
+          "source": "G7 / f-h"
+        }
+      ]
+    },
+    {
+      "layer": "overlap",
+      "time": 0,
+      "directed": false,
+      "coverage": "complete",
+      "source": "G7 synthetic / overlap 0",
+      "nodes": [
+        {
+          "id": "a",
+          "source": "G7 / vertex a"
+        },
+        {
+          "id": "b",
+          "source": "G7 / vertex b"
+        },
+        {
+          "id": "c",
+          "source": "G7 / vertex c"
+        },
+        {
+          "id": "d",
+          "source": "G7 / vertex d"
+        },
+        {
+          "id": "e",
+          "source": "G7 / vertex e"
+        },
+        {
+          "id": "f",
+          "source": "G7 / vertex f"
+        },
+        {
+          "id": "g",
+          "source": "G7 / vertex g"
+        }
+      ],
+      "edges": [
+        {
+          "u": "a",
+          "v": "b",
+          "status": "present",
+          "cost": 1,
+          "strength": 10,
+          "source": "G7 / a-b"
+        },
+        {
+          "u": "a",
+          "v": "c",
+          "status": "present",
+          "cost": 2,
+          "strength": 9,
+          "source": "G7 / a-c"
+        },
+        {
+          "u": "b",
+          "v": "c",
+          "status": "present",
+          "cost": 3,
+          "strength": 8,
+          "source": "G7 / b-c"
+        },
+        {
+          "u": "d",
+          "v": "e",
+          "status": "present",
+          "cost": 4,
+          "strength": 7,
+          "source": "G7 / d-e"
+        },
+        {
+          "u": "d",
+          "v": "f",
+          "status": "present",
+          "cost": 5,
+          "strength": 6,
+          "source": "G7 / d-f"
+        },
+        {
+          "u": "e",
+          "v": "f",
+          "status": "present",
+          "cost": 6,
+          "strength": 5,
+          "source": "G7 / e-f"
+        }
+      ]
+    }
+  ]
+}

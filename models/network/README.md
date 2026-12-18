@@ -37,3 +37,24 @@ Jaccard 係数は両側で有無が既知の対に限定し、共通確認辺数
 例は5頂点の道から星への変化。道の中央 c の次数は 2/4、媒介は 8/12、星の中心 a は両方1。E の標準化後に等重みで1軸へ射影し、C では得点 z に対する z²/2 を計算。D の仮定 z(t+1)=z(t) と時点2での a の射影との差を照合する。時点1の辺は推定しない。地形の目的・重み・発展則は明示された検算用仮定。E の属性群と G のネットワーク分割は別々の計算である。
 
 connection は E の契約に従い、指定すると B の実行計画と C の静的地形、evolution を併記すると D の時間発展に接続。E では2〜16対象、C は15対象まで。F の重ね合わせは同一の固定地形・基準、1〜2軸、対象IDと時刻が一致する確定系に限る。各段階の入力容量や検査は従来通り。G のみの結果は bridge を省いて再計算できる。
+
+## G7　利用と再現
+
+リポジトリのルートで Python 3.11 または 3.12 と requirements-visual.txt の環境を使用する。
+
+```sh
+python -m implementations.network < models/network/layers.json
+python -m implementations.network csv < models/network/layers.json > layers.csv
+python -m implementations.network png --frame 1 < models/network/layers.json > network.png
+python -m implementations.network png --view overlay < models/network/linked.json > overlay.png
+python -m unittest discover -s tests -p 'test_network_*.py'
+python -m verification.replay_005_G --write /tmp/mathcat-005-g
+```
+
+出力先は新規ディレクトリを指定する。保存先の指定がない再検査は検証目録を使用する。UTF-8 JSON を標準入力から1件受け、成功時は選んだ形式を標準出力へ、拒否時は理由を標準エラーへ返す（終了値2）。入力コードの実行や原典URLの取得は行わない。
+
+- [出力の外枠](../../interfaces/network-result.schema.json)は JSON 正本。job_sha256 はキー整列・空白除去した入力のハッシュ。frames は層ID・時刻順、input は正規化済み。linked は E の結果、未接続時は null。CSV は F と同じ JSON Pointer・型・JSON 値の3列。配列・オブジェクト行の値は要素数。
+- network の PNG は先頭断面、又は --frame の0始まり番号を選択。ID 順の円周配置で線は確認辺のみ。点の色は断面内の群。座標・線長・交差は数理的距離や関係の強弱を表さない。長いIDは全体を1始まりの索引に切り替える。隣接行列が方向と未知・不在を補い、PNG の FrameSHA256 が該当断面を指す。
+- --view は network・attributes・terrain・evolution・overlay。後4種には bridge が必要で、F の表示データと図を出力する。図で一致する座標は重なることがある。実数値と対象数は JSON / CSV に戻って確認する。
+- [多層例](layers.json)では初回 links の三角形2群と孤立点、同時刻の overlap との辺集合の一致度6/7を確認できる。時点1は g が対象外、h が新規。c–d は未確認で、削除数は0。頂点数7、確認辺7、未知14対なので密度は1/3以上1以下。
+- 1断面 n 頂点 m 有向隣接要素として、既存 routes の全始点探索は O(n²(n+m)) 以内。密な固有値計算は O(n³)、群併合は素朴な全候補再評価で O(n⁴) 以内。経路列の保持に最大 O(n³)、断面数 T の比較に O(T²n²) の出力を要し得る。整数・分数のビット長によるコストと描画を除く。上限での完走は大規模処理の保証にならない。

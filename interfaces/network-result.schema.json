@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat network results v0.1.0",
+  "description": "Container contract. Source snapshots follow network.schema.json, linked results follow attributes-result.schema.json.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "job_sha256", "metadata", "scope", "frames", "comparisons", "linked"],
+  "properties": {
+    "schema_version": {"const":"0.1.0"},
+    "job_sha256": {"type":"string", "pattern":"^[a-f0-9]{64}$"},
+    "metadata": {"type":"object", "required":["basis","time_unit","cost_unit","strength_unit"]},
+    "scope": {"const":"confirmed_edges"},
+    "frames": {"type":"array", "minItems":1, "maxItems":8, "items":{
+      "type":"object", "additionalProperties":false, "required":["input","structure","centrality","groups"],
+      "properties":{
+        "input":{"type":"object","required":["nodes","edges","time","layer","directed","coverage","source"]},
+        "structure":{"type":"object","required":["ids","adjacency","edge_count","unknown_pairs","density_bounds","weak","strong","reachable","hops","cost"],
+          "properties":{
+            "adjacency":{"type":"array","items":{"type":"array","items":{"enum":["excluded","absent","present","unknown"]}}},
+            "reachable":{"type":"array","items":{"type":"array","items":{"type":["boolean","null"]}}},
+            "edge_count":{"type":"integer","minimum":0}, "unknown_pairs":{"type":"integer","minimum":0}
+          }},
+        "centrality":{"type":"object","required":["out_degree","in_degree","hops","cost","eigenvector","spectral_status"]},
+        "groups":{"type":"object","required":["parts","membership","edge_counts","modularity","merges","projection_edges"]}
+      }
+    }},
+    "comparisons":{"type":"array","items":{"type":"object","required":["kind","left","right","status","edges","nodes_added","nodes_removed"],
+      "properties":{"kind":{"enum":["time","layer"]},"status":{"enum":["ok","direction_mismatch"]}}}},
+    "linked":{"type":["object","null"]}
+  }
+}
