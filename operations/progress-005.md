@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F7 の検査済み差分と先頭のCIを照合し、F7 の全回帰・図版・検証目録・引継ぎの登録 から再開する。
-- 直前の GitHub 確認点は `4e5b014a8a836f0724e91a6d2fa928b495aebac3`。
+- **005-A〜E 完了、005-F 作業中**。F7a の検査済み差分と先頭のCIを照合し、F7 の最終回帰・参照図・目録・引継ぎ から再開する。
+- 直前の GitHub 確認点は `85851ba77f46890b68b5f747b8b157ff54e51cbf`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -390,3 +390,11 @@ F6 反映確認 [`4e5b014a8a836f0724e91a6d2fa928b495aebac3`](https://github.com/
 F 累計28件合格。12例を再利用し E の架空時系列に PC1 ≤ 1 を追加した派生例も検査。13例 × 5形式を各2回生成してバイト一致。色域、格子値、曲線上の誤差、制約、軌跡、二軸の複合表示を照合。登録・索引・応答例も合格。
 
 変更は `implementations/visualization/attributes.py`、`implementations/visualization/evolution.py`、`implementations/visualization/export.py`、`implementations/visualization/geometry.py`、`implementations/visualization/plots.py`、`interfaces/visualization-result.schema.json`、`interfaces/visualization.md`、`models/visualization.md`、`tests/test_visual_integration.py`、`verification/replay_005_F.py`、`verification/visual-005-F/overlay-source.json` と本台帳。
+
+F7 反映確認 [`85851ba77f46890b68b5f747b8b157ff54e51cbf`](https://github.com/kiinoneko/MathCat/commit/85851ba77f46890b68b5f747b8b157ff54e51cbf) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50303080567)
+
+### F7a　同じ得点に重なる対象の表示と SVG の保存を補正
+
+F7 反映後の全回帰260件合格。E2 では2対象ずつの同一得点が重なって群の差が隠れるため、横位置を保持し、行内で縦に並べた。8点の配置を検査し F 累計29件合格。保存時の SVG 行末空白も除去。
+
+変更は `implementations/visualization/attributes.py`、`implementations/visualization/export.py`、`tests/test_visual_attributes.py`、`models/visualization.md` と本台帳。

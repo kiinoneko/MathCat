@@ -50,3 +50,15 @@ class Attributes(unittest.TestCase):
                 r["data"]["analysis"]["baseline"]["matrix"]["units"][0] = "day"
             with self.assertRaises(ValueError):
                 compile_plot(r)
+
+    def test_coincident_scores_keep_positions_and_membership(self):
+        doc = compile_plot(example("attributes", "weights"))
+        ax = figure(doc).axes[1]
+        coords = np.vstack([a.get_offsets() for a in ax.collections])
+        source = [p["score"][0] for v in doc["data"]["views"] for p in v["points"]]
+        np.testing.assert_allclose(sorted(coords[:, 0]), sorted(source))
+        self.assertEqual(len(set(map(tuple, coords.tolist()))), 8)
+        for row in (0, 1):
+            band = coords[abs(coords[:, 1]-row) < .5]
+            self.assertEqual(len(band), 4)
+            self.assertAlmostEqual(band[:, 1].mean(), row)

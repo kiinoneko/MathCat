@@ -1,4 +1,5 @@
 """Raw complete cases, Gaussian kernel estimate and frozen-frame scores."""
+from collections import Counter
 import math
 
 import numpy as np
@@ -98,12 +99,28 @@ def series(result, options):
 
 
 def _dots(ax, rows, field, marker="o", row=0, legend=False):
-    groups = sorted({p["group"] for p in rows if p[field]}, key=str)
+    rows = [p for p in rows if p[field]]
+    groups = sorted({p["group"] for p in rows}, key=str)
+    # In a 1D strip, stack coincident scores inside the category band. Never jitter x.
+    multiplicities = Counter(p[field][0] for p in rows if len(p[field]) == 1)
+    seen = Counter()
     for group in groups:
-        xy = [p[field] for p in rows if p[field] and p["group"] == group]
+        xy = []
+        for p in rows:
+            if p["group"] != group:
+                continue
+            v = p[field]
+            if len(v) == 1:
+                x = v[0]
+                n = multiplicities[x]
+                offset = (seen[x]-(n-1)/2)*min(.16, .8/n)
+                seen[x] += 1
+                xy.append((x, row+offset))
+            else:
+                xy.append(v)
         color = GROUPS[group] if group is not None else INK
         label = ("Group "+str(group) if group is not None else "Ungrouped") if legend else None
-        ax.scatter([v[0] for v in xy], [v[1] if len(v)>1 else row for v in xy],
+        ax.scatter([v[0] for v in xy], [v[1] for v in xy],
                    c=color, s=68, edgecolor="white", linewidth=.9, marker=marker, label=label)
     ax.margins(.13)
     if legend:
@@ -128,7 +145,7 @@ def draw(doc):
     panel(raw, "01    Input coordinates", labels[0], labels[1] if len(labels)>1 else "")
     _dots(raw, rows, "raw", legend=True)
     if len(labels) == 1:
-        raw.set_yticks([])
+        raw.set(yticks=[], ylim=(-.5, .5))
     if s["frame"]:
         dim = min(2, len(s["frame"]["axes"]))
         panel(scores, f"02    Fixed PCA     /     {s['loss']:.1%} reference variance omitted",
@@ -143,6 +160,9 @@ def draw(doc):
                 scores.text(-.025, i, label, ha="right", va="center", transform=scores.get_yaxis_transform())
         if dim == 1:
             scores.set(yticks=[], ylim=(-.5, len(s["views"])-.5))
+            if any(len(values) != len(set(values)) for values in (
+                    [p["score"][0] for p in v["points"] if p["score"]] for v in s["views"])):
+                scores.set_xlabel("PC1  [1]     ·     equal scores stacked within each row")
         elif len(s["views"]) > 1:
             scores.legend()
     else:

@@ -89,7 +89,8 @@ def export(request, formats=FORMATS):
                 if "svg" in names or "html" in names:
                     buf = io.BytesIO()
                     fig.savefig(buf, format="svg", metadata={"Date": None, "Creator": "MathCat 005-F"})
-                    svg = buf.getvalue()
+                    # Matplotlib emits trailing blanks in line-wrapped SVG paths.
+                    svg = b"\n".join(line.rstrip(b" \t") for line in buf.getvalue().split(b"\n"))
                     if "svg" in names:
                         result["svg"] = svg
                     if "html" in names:
