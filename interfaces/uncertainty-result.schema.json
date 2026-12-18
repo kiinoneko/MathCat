@@ -1,0 +1,45 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"MathCat uncertainty result v0.1.0",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","request","request_sha256","empirical_status","causal_status"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "request":{"type":"object","required":["schema_version","purpose"]},
+    "request_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "empirical_status":{"const":"not_tested"},"causal_status":{"const":"not_assessed"},
+    "evidence":{"type":"object","required":["values","n","submitted","missing_ids","inference_blockers","basis","unit","measurement","target"]},
+    "estimate":{
+      "type":"object","required":["n","point","standard_error","confidence_interval","planning","outlier_candidates","method"],
+      "properties":{
+        "point":{"type":"number"},"n":{"type":"integer","minimum":1,"maximum":512},
+        "standard_error":{"type":["number","null"],"minimum":0},
+        "confidence_interval":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/interval"}]}
+      }
+    },
+    "testing":{"type":"object","required":["method","alpha","adjustment","results"],
+      "properties":{"adjustment":{"const":"holm"},"results":{"type":"array","minItems":1,"maxItems":16,
+        "items":{"type":"object","required":["null","p","statistic","difference","cohen_d","holm_p","reject","point_reaches_threshold"],
+          "properties":{"p":{"$ref":"#/$defs/probability"},"holm_p":{"$ref":"#/$defs/probability"},"reject":{"type":"boolean"}}}}}},
+    "posterior":{"type":"object","required":["mean","alpha","beta","credible_interval"],
+      "properties":{"mean":{"$ref":"#/$defs/probability"},"credible_interval":{"$ref":"#/$defs/interval"}}},
+    "bootstrap":{"allOf":[{"$ref":"#/$defs/interval"},{"required":["means_sha256","seed","draws","bootstrap_se"]}]},
+    "simulation":{"type":"object","required":["analytic","absolute_error","estimate","bound","standard_error","hits"]},
+    "propagation":{"type":"object","required":["inputs","output_unit","baseline"],
+      "properties":{"baseline":{"$ref":"#/$defs/budget"},"alternative":{"$ref":"#/$defs/budget"}}},
+    "scenarios":{"type":"object","required":["interpretation"],"minProperties":2}
+  },
+  "allOf":[
+    {"if":{"properties":{"request":{"required":["sample"]}}},"then":{"required":["evidence","estimate"]}},
+    {"if":{"properties":{"request":{"required":["simulation"]}}},"then":{"required":["simulation"]}},
+    {"if":{"properties":{"request":{"required":["propagation"]}}},"then":{"required":["propagation"]}},
+    {"if":{"properties":{"request":{"required":["scenarios"]}}},"then":{"required":["scenarios"]}}
+  ],
+  "$defs":{
+    "probability":{"type":"number","minimum":0,"maximum":1},
+    "interval":{"type":"object","required":["level","method","bounds"],
+      "properties":{"level":{"$ref":"#/$defs/probability"},"bounds":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}},
+    "budget":{"type":"object","required":["point","variance","output_sd","linearized_variance","known_contributions","unresolved","terms"],
+      "properties":{"variance":{"type":["number","null"],"minimum":0},"output_sd":{"type":["number","null"],"minimum":0}}}
+  }
+}

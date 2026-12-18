@@ -48,3 +48,26 @@ sample_mean と standard_error を対にして同一単位のH2推定値を一�
 | G | network は bridge なしの2〜16頂点・1断面で未知の対が1〜6個。全補完を等しく列挙し、二値の出次数中心性・近接・媒介、弱連結成分数、確認辺だけの分割との一致度の上下限を求める。 | 2三角形と孤立点。橋があると c を経由する順序対は12、分母30。ない場合は0。 |
 
 C・Dの実行計画はハッシュで照合する。Gでは入力原典を書き換えず、一時的な仮定で有無だけを変更する。範囲の組ごとの端点が同時に成立するとは限らない。全補完は最大64回で、各回にGの計算上限が適用される。
+
+## H7　実行と検算
+
+リポジトリのルートで Python 3.11 又は 3.12、requirements-visual.txt の環境を使用する。
+
+```sh
+python -m implementations.uncertainty < models/uncertainty/binary.json
+python -m implementations.uncertainty csv < models/uncertainty/scenarios.json > scenarios.csv
+python -m implementations.uncertainty png < models/uncertainty/readings.json > readings.png
+python -m unittest discover -s tests -p 'test_uncertainty_*.py'
+python -m verification.replay_005_H --write /tmp/mathcat-005-h
+```
+
+標準入力から単一の依頼を読み、結果を標準出力へ書く。拒否時は標準エラーへ理由を出力し終了値2。標本、確率評価、伝播、シナリオのうち少なくとも1項目が必要。各項目は個別に指定可能で、H2の標準誤差を使用する伝播だけは対応する標本を要する。複数指定すると全項目を検査する。外部コード、URL、ファイル参照は実行しない。
+
+- [出力規格](../../interfaces/uncertainty-result.schema.json)。JSON は入力の写しとキー整列後の SHA-256 を保持する。CSV は F と同じ JSON Pointer、型、JSON 値の3列。配列・オブジェクト行は要素数を返す。PNG は平均又は比率の区間か誤差伝播が必要。ResultSHA256 は結果JSONをキー整列し空白と末尾改行を除いたダイジェスト。画像に長い単位が表示できない場合は元のJSONを参照する。
+- [二値標本](binary.json)は成功6件、全10件。点推定0.6、Beta(1,1) の下で事後平均7/12。独立のシミュレーションは二項(10,1/2) の6以下を扱い、解析確率は組合せの和848/1024。信頼区間と事後分布を混同しない。
+- [測定系列](readings.json)は1件欠損を除く5件。平均10 m、平均の推定分散0.5 m²。Y=2X−Z で、出力の分散は2+0.25+1+0.005+0.16=3.415 s²。係数を3にした別仮定では5.915 s²。これらは記録値に条件づけた検算である。
+- [シナリオ](scenarios.json)はC・D・E・G号のモデルを入力として同梱した。各規格の条件に加え、Hの全体上限を適用する。単位換算や観測条件の適否は入力側の責任で確認する。
+
+### 数値上の制限
+
+SciPy の分布関数と分位点、NumPy の集計・乱数・描画用の値には浮動小数を使う。極端な裾、小さい標準偏差と大きい平均の組合せ、差し引きで失われる桁に注意する。正規標本で区間両端が同じ浮動小数に丸められる場合は拒否。適用範囲外の動作や統計的な前提の成立をテスト結果から推定しない。観測誤差が未知のとき、記録値の区間だけで潜在真値の範囲を決められない。

@@ -4,7 +4,7 @@ from io import BytesIO
 from matplotlib.figure import Figure
 
 from ..pipeline.history import digest
-from .style import TEAL, GOLD, SLATE, PURPLE, INK, style
+from .style import TEAL, GOLD, SLATE, PURPLE, INK, style, short
 
 
 def intervals(r):
@@ -42,20 +42,27 @@ def png(r):
                 ax.scatter(point, i, color=color, edgecolor="white", s=100,zorder=4)
             ax.set_yticks(range(len(items)), [f"{name}   {v['level']:.5g}" for name,v,_,_ in items])
             ax.set_ylim(len(items)-.5, -.5)
-            ax.set_xlabel("Estimate and interval in input units")
+            unit = short(r["evidence"]["unit"], 20)
+            ax.set_xlabel("Estimate and interval  ["+(unit if unit.isascii() and unit.isprintable() else "input unit")+"]")
         if prop:
             ax = next(axes)
             b = prop["baseline"]
             sd = b["output_sd"]
             label = "unknown total" if sd is None else f"output SD = {sd:.5g}"
             ax.set_title("Baseline error budget    /    "+label,loc="left",weight="bold")
-            vals = b["known_contributions"]
-            ax.barh(list(vals), [v if v is not None else 0 for v in vals.values()],color=TEAL)
+            # A JSON round trip may sort keys. Always draw the same category order.
+            order = ("observation", "sampling", "parameter", "interaction", "model")
+            vals = {key: b["known_contributions"][key] for key in order}
+            bars = ax.barh(list(vals), [v if v is not None else 0 for v in vals.values()],color=TEAL)
+            ax.margins(x=.2)
+            ax.bar_label(bars, labels=["" if v is None else f"{v:.4g}" for v in vals.values()],
+                         padding=4, color=INK, fontsize=9)
             for key, value in vals.items():
                 if value is None or any(p[1] == key for p in b["unresolved"]):
-                    ax.text(.98,key,"incomplete",ha="right",va="center",color=INK,
+                    ax.text(.66,key,"incomplete",ha="right",va="center",color=INK,
                             transform=ax.get_yaxis_transform(),bbox=dict(color="white"))
-            ax.set_xlabel("Known variance in squared output units")
+            unit = short(prop["output_unit"], 20)
+            ax.set_xlabel("Known variance  ["+(unit if unit.isascii() and unit.isprintable() else "output unit")+"]²")
         buf = BytesIO()
         fig.savefig(buf, format="png",metadata={"ResultSHA256":digest(r),"Software":"MathCat 005-H"})
         fig.clear()

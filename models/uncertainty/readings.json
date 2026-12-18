@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "指定仮定の下で解析値と実装を照合する架空例。",
+  "sample": {
+    "population": "架空の同条件反復試行",
+    "unit": "m",
+    "conditions": "各試行1記録、観測機器と抽出条件を固定",
+    "source": "H7 / normal",
+    "basis": "simulated",
+    "design": "iid",
+    "bias": "assumed_absent",
+    "missing": "mcar",
+    "measurement": {
+      "sd": null,
+      "reason": "記録値の分布を扱い、機器の誤差は不明。"
+    },
+    "reason": "仮想の独立正規標本で1行を値に関係なく欠測とした。",
+    "model": "normal",
+    "confidence": 0.95,
+    "rows": [
+      {
+        "id": "r0",
+        "value": 8,
+        "source": "H7 / normal / 0"
+      },
+      {
+        "id": "r1",
+        "value": 9,
+        "source": "H7 / normal / 1"
+      },
+      {
+        "id": "r2",
+        "value": 10,
+        "source": "H7 / normal / 2"
+      },
+      {
+        "id": "r3",
+        "value": null,
+        "source": "H7 / normal / 3"
+      },
+      {
+        "id": "r4",
+        "value": 11,
+        "source": "H7 / normal / 4"
+      },
+      {
+        "id": "r5",
+        "value": 12,
+        "source": "H7 / normal / 5"
+      }
+    ],
+    "bootstrap": {
+      "seed": 713,
+      "draws": 5000
+    },
+    "tests": [
+      {
+        "null": 10,
+        "threshold": 1,
+        "reason": "検算基準"
+      }
+    ]
+  },
+  "propagation": {
+    "output_unit": "s",
+    "assumption": "independent_centered_errors",
+    "reason": "標本平均、独立の別測定、係数及びモデル残差の誤差は平均0かつ相互独立と仮定する。",
+    "inputs": [
+      {
+        "name": "mean",
+        "unit": "m",
+        "source": "H7 / normal",
+        "value": "sample_mean",
+        "sd": "standard_error"
+      },
+      {
+        "name": "aux",
+        "unit": "m",
+        "source": "H7 / auxiliary measurement",
+        "value": 5,
+        "sd": 0.5
+      }
+    ],
+    "baseline": {
+      "offset": 0,
+      "coefficients": [
+        {
+          "name": "mean",
+          "value": 2,
+          "sd": 0.1
+        },
+        {
+          "name": "aux",
+          "value": -1,
+          "sd": 0
+        }
+      ],
+      "model_sd": 0.4,
+      "reason": "係数は s/m、残差は s。独立な係数誤差と残差を仮定した検算。"
+    },
+    "alternative": {
+      "offset": 0,
+      "coefficients": [
+        {
+          "name": "mean",
+          "value": 3,
+          "sd": 0.1
+        },
+        {
+          "name": "aux",
+          "value": -1,
+          "sd": 0
+        }
+      ],
+      "model_sd": 0.4,
+      "reason": "平均に掛ける係数を3に変更して感度を確認する。"
+    }
+  }
+}
