@@ -4,7 +4,7 @@
 
 ## 現在地
 
-- **005-A〜F の指定範囲を完了**。G 以降は未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜F の指定範囲を完了**。G の進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
@@ -16,7 +16,7 @@
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
-| 005-G | ネットワーク型複合モデル | 未着手 |
+| 005-G | ネットワーク型複合モデル | 進行中 |
 | 005-H | 統計・不確実性モデル | 未着手 |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
@@ -408,3 +408,11 @@ F1〜F7 と補正の計8コミットで GitHub の SHA と Python 3.11・3.12 �
 未変更の実装確定点から13例×5形式を各2回生成し、65組がバイト一致。[参照図](../models/visuals/README.md)に13枚の PNG と複合例の JSON・CSV・SVG・HTML を保存。全形式は [再生成手順](../verification/replay_005_F.py) で取り出せる。入力と対象ファイルのハッシュ、実行時間、未検証範囲は [検証目録](../verification/catalog-005-F.json) に記録した。
 
 本台帳、README、[課題台帳](issues.md) の026・027、[引継ぎ](handover-005.md) を更新。先端の資料登録分は GitHub の履歴と Actions で照合する。次の指令を待つ。G 以降の作業、PR、main への反映なし。
+
+## 005-G の記録（2026-12-19 日本時間）
+
+基点 e6676ac57ba2a09ee82be4244204fe069ba52f94、main 7eb3662。作業差分なし。F号の60ハッシュ一致、最終CI両環境合格。既存の networks と centrality を再利用する。各段階の SHA・CI は後続の記録で照合する。
+
+### G1　[入力規格](../interfaces/network.schema.json)
+
+層と時点、原典、方向、端点、属性、強さと費用、未確認と不在を区別。[仕様](../models/network/README.md)、contract と専用テスト5件合格。

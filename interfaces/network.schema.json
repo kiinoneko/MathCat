@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat network series v0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "basis", "time_unit", "cost_unit", "strength_unit", "frames"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "basis": {"enum": ["observed", "simulated", "estimated", "mixed"]},
+    "time_unit": {"$ref": "#/$defs/text"},
+    "cost_unit": {"$ref": "#/$defs/text"},
+    "strength_unit": {"$ref": "#/$defs/text"},
+    "frames": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/frame"}}
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": {"pattern": "[^a-z0-9_]"}, "maxLength": 48},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 256},
+    "attributes": {
+      "type": "object", "maxProperties": 16, "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {"type": ["string","number","boolean","null"], "maxLength": 256}
+    },
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["id","source"],
+      "properties": {
+        "id": {"$ref": "#/$defs/key"}, "source": {"$ref": "#/$defs/text"},
+        "attributes": {"$ref": "#/$defs/attributes"}
+      }
+    },
+    "edge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["u","v","status","strength","cost","source"],
+      "properties": {
+        "u": {"$ref": "#/$defs/key"}, "v": {"$ref": "#/$defs/key"},
+        "status": {"enum": ["present","absent","unknown"]},
+        "strength": {"type": ["number","null"], "minimum": 0, "maximum": 1000000000},
+        "cost": {"type": ["integer","null"], "minimum": 1, "maximum": 1000000000},
+        "source": {"$ref": "#/$defs/text"}, "attributes": {"$ref": "#/$defs/attributes"}
+      },
+      "if": {"properties": {"status": {"enum": ["unknown","absent"]}}},
+      "then": {"properties": {"cost": {"type": "null"}, "strength": {"type": "null"}}}
+    },
+    "frame": {
+      "type": "object", "additionalProperties": false,
+      "required": ["layer","time","directed","coverage","source","nodes","edges"],
+      "properties": {
+        "layer": {"$ref": "#/$defs/key"},
+        "time": {"type": "integer", "minimum": -1000000000, "maximum": 1000000000},
+        "directed": {"type": "boolean"},
+        "coverage": {"enum": ["complete","partial"]},
+        "source": {"$ref": "#/$defs/text"},
+        "nodes": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/node"}},
+        "edges": {"type": "array", "maxItems": 240, "items": {"$ref": "#/$defs/edge"}}
+      }
+    }
+  }
+}
