@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "id": "MC-MOD-005404",
+  "run_id": "dynamic-4",
+  "purpose": "二状態連鎖の過渡分布と標本路を比較する。",
+  "initial_basis": {
+    "kind": "simulated",
+    "reason": "解析的に検算できる架空の開始状態。"
+  },
+  "law_basis": {
+    "kind": "assumed",
+    "reason": "手計算による照合を目的に固定した架空の係数。"
+  },
+  "mode": "markov",
+  "time": {
+    "start": 0,
+    "step": 1,
+    "steps": 8,
+    "unit": "step"
+  },
+  "initial": "a",
+  "rule": {
+    "kind": "chain",
+    "states": [
+      "a",
+      "b"
+    ],
+    "transition": [
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "seed": 42
+  }
+}

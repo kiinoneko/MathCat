@@ -2,6 +2,8 @@
 
 試験用の[依頼JSON](../interfaces/evolution.schema.json)と `implementations.evolution.contract.prepare` を併用する。知識の新規登録や現実の実証を伴わない。モデルID、実行ID、目的、初期値と遷移則それぞれの根拠（観測・推定・仮定・模擬と理由）を必須とする。結果は条件付きの計算値で、観測値へ昇格させない。
 
+[参照5例と解析解](dynamic/README.md)で計算条件と検算結果を確認できる。
+
 ## 時計と座標
 
 時刻は tᵢ=start+i·step、i=0,…,steps。連続時間は s、ms、day の一つを選び、係数の分母 per も同じ単位とする。離散系は step 単位で幅1。数値は有限で時刻は厳密に増加すること。時点数は初期値を含め2〜51。計算は相対時間で行い、時刻表示には丸めがある。

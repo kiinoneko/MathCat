@@ -242,3 +242,9 @@ D2 CI合格。test_evolution_stability.py の4件合格。鞍型、境界、欠�
 D5 [833086188ee6](https://github.com/kiinoneko/MathCat/commit/833086188ee61821b005e6d43b4ff12895761db1) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279696778)
 
 D3 CI合格。test_evolution_output.py の3件合格。3形式の往復、入力・計画ハッシュ、重複キー、非有限数、サイズ超過と数値オーバーフローを検査。次は参照5例と回帰検査。
+
+### D7　参照5例と統合検算
+
+D6 [10bdb6aee9d7](https://github.com/kiinoneko/MathCat/commit/10bdb6aee9d7e28be492cf526e08833ba1a083b5) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279918293)
+
+D4・D5 CI合格。test_evolution_models.py の5件合格。安定、周期写像、鞍点、確率過程、場・制約切替の全標本を検算。[入力と式](../models/dynamic/README.md)を追加した。次は全件回帰・出力保存と再実行。
