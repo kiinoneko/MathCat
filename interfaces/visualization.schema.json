@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 005-F visualization job v0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "target", "source", "data", "display"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "target": {"enum": ["attributes", "terrain", "evolution", "overlay"]},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["title", "locator"],
+      "properties": {"title": {"$ref": "#/$defs/title"}, "locator": {"$ref": "#/$defs/locator"}}
+    },
+    "data": {"type": "object", "description": "Validated against the corresponding C, D or E result schema by the reader."},
+    "display": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "palette": {"enum": ["viridis", "cividis", "magma"]},
+        "grid": {"type": "integer", "minimum": 9, "maximum": 41},
+        "bins": {"type": "integer", "minimum": 2, "maximum": 24},
+        "azimuth": {"type": "number", "minimum": -180, "maximum": 180},
+        "elevation": {"type": "number", "minimum": 10, "maximum": 80},
+        "cluster": {"enum": ["kmeans", "hierarchy"]},
+        "bandwidth": {"type": "number", "minimum": 1e-12, "maximum": 1e12}
+      }
+    }
+  },
+  "$defs": {
+    "title": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[^\\x00-\\x1f\\x7f]+$"},
+    "locator": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[^\\x00-\\x1f\\x7f]+$"}
+  }
+}

@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E の指定範囲を完了**。次回は先頭の GitHub 反映・検査を照合し、新たな指令で 005-F から再開する。
-- 第005-E号の実装と統合検算の確定点は `95794f5de6eede48200e325967f847e7c56f21f1`。検証目録・引継ぎを加えた先頭の検査は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) で照合する。
+- **005-A〜E 完了、005-F 作業中**。F1 の検査済み差分と先頭のCIを照合し、F2 属性分布 から再開する。
+- 直前の GitHub 確認点は `061a88015ef8a715dfd0797c880fe6a962172c5e`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -15,7 +15,7 @@
 | 005-C | 静的概念地形 | 完了 |
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
-| 005-F | 分布図及び密度地形 | 未着手 |
+| 005-F | 分布・概念地形可視化 | 作業中 |
 | 005-G | ネットワーク型複合モデル | 未着手 |
 | 005-H | 統計・不確実性モデル | 未着手 |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
@@ -332,3 +332,13 @@ E1〜E7（E6は接続と出力に分割）の8コミットをGitHubで照合。P
 E7 の作業差分なしの状態で[3件の出力](../verification/attributes-005-E/)を各2回生成しバイト一致。5断面の共分散・相関・距離・主成分固有値を照合し、地形の2計画の実行記録も再現した。仮定に基づく数値検算で、実証・独立査読は未実施。
 
 [検証目録](../verification/catalog-005-E.json)、[再検査スクリプト](../verification/replay_005_E.py)、保存出力、[引継ぎ](handover-005.md)、[課題台帳](issues.md)、本台帳を更新した。混合尺度の距離・欠測の推定・群の妥当性・大規模化などは MC-ISSUE-024・025 に記録。F号以降と main への統合は実施していない。
+
+## 005-F の記録（2026-12-18）
+
+基点 `061a88015ef8a715dfd0797c880fe6a962172c5e`。Eの[直近のCI](https://github.com/kiinoneko/MathCat/actions/runs/50296213417)合格、目録の33ファイルと既存232テスト、39登録・23手法・26操作を確認。main は `7eb3662e3a8dcf5cfbae7b132bfd555d3abadb09`。
+
+### F1　可視化の入力規格と描画条件
+
+既存の検証用依存を保持。専用の依存指定と入力検査を追加。新規4件合格、C・D・E の実例12件を入力として受理。
+
+変更は `.github/workflows/verify.yml`、`requirements-visual.txt`、`interfaces/visualization.schema.json`、`implementations/visualization/__init__.py`、`implementations/visualization/contract.py`、`models/visualization.md`、`tests/test_visual_contract.py` と本台帳。
