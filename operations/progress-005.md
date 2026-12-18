@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F3 の検査済み差分と先頭のCIを照合し、F4 動的地形 から再開する。
-- 直前の GitHub 確認点は `267c5cbee435f3f96b8cff28f815317173dd67b5`。
+- **005-A〜E 完了、005-F 作業中**。F4 の検査済み差分と先頭のCIを照合し、F5 複合可視化 から再開する。
+- 直前の GitHub 確認点は `6c323ac9079cc9ecbbc49990a8b74a9860c3eb61`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -351,10 +351,18 @@ F 累計8件合格。属性3例、二軸の元座標、定数列、欠損と未�
 
 変更は `implementations/visualization/style.py`、`implementations/visualization/plots.py`、`implementations/visualization/attributes.py`、`tests/test_visual_attributes.py`、`models/visualization.md` と本台帳。
 
-F2 反映確認 [`267c5cbee435f3f96b8cff28f815317173dd67b5`](https://github.com/kiinoneko/MathCat/commit/267c5cbee435f3f96b8cff28f815317173dd67b5) （CI は確定時に照合）
+F2 反映確認 [`267c5cbee435f3f96b8cff28f815317173dd67b5`](https://github.com/kiinoneko/MathCat/commit/267c5cbee435f3f96b8cff28f815317173dd67b5) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50300639167)
 
 ### F3　静的地形の断面・勾配・立体図と制約境界
 
 F 累計12件合格。静的4例の既知の極値・鞍点、二次形式、等高線、等式の端点、異なる断面を照合。
 
 変更は `implementations/visualization/geometry.py`、`implementations/visualization/plots.py`、`implementations/visualization/terrain.py`、`tests/test_visual_terrain.py`、`models/visualization.md` と本台帳。
+
+F3 反映確認 [`6c323ac9079cc9ecbbc49990a8b74a9860c3eb61`](https://github.com/kiinoneko/MathCat/commit/6c323ac9079cc9ecbbc49990a8b74a9860c3eb61) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50301058161)
+
+### F4　共通尺度での時間発展・制約切替とマルコフ連鎖
+
+F 累計16件合格。動的5例で軌跡、確率と標本、位相切替前後の制約と場、時刻ずれの拒否を確認。
+
+変更は `implementations/visualization/plots.py`、`implementations/visualization/evolution.py`、`tests/test_visual_evolution.py`、`models/visualization.md` と本台帳。
