@@ -212,3 +212,9 @@ CQA 反映済み [`e56ccd77c882f40022e94a64f5478631fab1b921`](https://github.com
 ### D1　復旧確認・時間契約
 
 起点 804124f29b9971639fe72566fc383b3f6f019eea の [CI合格](https://github.com/kiinoneko/MathCat/actions/runs/49663715402) と手元171件合格を確認。リモートと一致し復旧対象の差分なし。知識39件・計算対応23件・23標準操作と3追加操作・静的4例を継承。[時間契約](../models/dynamic-terrain.md)と入力検査を追加し test_evolution_contract.py の3件合格。次は連続時間計算。各段階の反映結果は次の記録に追記する。
+
+### D2　連続時間・勾配流
+
+D1 [9c3161eb28fb](https://github.com/kiinoneko/MathCat/commit/9c3161eb28fb64c5680217a12186aa94f5144f3e) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279029530)
+
+test_evolution_flow.py の3件合格。解析解、刻み半減、初期値変更、停止点と回転場を照合。第005-B号の RK4 と既存 Euler を使用。次は離散写像と有限連鎖。
