@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 属性分析・比較と地形接続依頼 v0.1.0",
+  "description": "各断面は attributes.schema.json、地形は生成後に terrain、evolution 契約で検査する。",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "baseline"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "baseline": {"type": "object"},
+    "alternative": {"type": "object"},
+    "connection": {
+      "type": "object", "additionalProperties": false, "required": ["landscape"],
+      "properties": {
+        "landscape": {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "purpose", "reference", "reference_reason", "weights", "distance_reason", "field", "constraints"],
+          "properties": {
+            "id": {"type": "string", "pattern": "^MC-MOD-[0-9]{6}$"},
+            "purpose": {"$ref": "#/$defs/text"},
+            "reference": {"$ref": "#/$defs/vector"},
+            "reference_reason": {"$ref": "#/$defs/text"},
+            "weights": {"$ref": "#/$defs/vector"},
+            "distance_reason": {"$ref": "#/$defs/text"},
+            "field": {"type": "object"},
+            "constraints": {"type": "array", "maxItems": 16, "items": {"type": "object"}}
+          }
+        },
+        "evolution": {
+          "type": "object", "properties": {"mode": {"enum": ["continuous", "discrete"]}, "terrain": false, "initial_basis": false},
+          "required": ["schema_version", "id", "run_id", "purpose", "mode", "time", "initial", "rule", "law_basis"]
+        }
+      }
+    }
+  },
+  "if": {"required": ["connection"], "properties": {"connection": {"required": ["evolution"]}}},
+  "then": {"required": ["alternative"]},
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 256},
+    "vector": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "number"}}
+  }
+}

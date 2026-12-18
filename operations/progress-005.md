@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E6a の検査済み差分と先頭のCIを照合し、E6b JSON出力 から再開する。
-- 直前の GitHub 確認点は `e085913571bdd4097b17d08e194846d0a6aae052`。
+- **005-A〜D 完了、005-E 作業中**。E6b の検査済み差分と先頭のCIを照合し、E7 参照例と統合検証 から再開する。
+- 直前の GitHub 確認点は `e96d83d04d92e1f0696d4b4b47cd118dc5e357a9`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -306,3 +306,11 @@ E5 反映確認 [`e085913571bdd4097b17d08e194846d0a6aae052`](https://github.com/
 E5 の確認済み先端から、未コミットだった接続実装と検査を保持して再開した。地形接続4件合格。静的評価、同一基準での時系列残差、目的変更、初期対象・時刻・規模の拒否を確認。
 
 変更は `implementations/attributes/bridge.py`、`tests/test_attributes_bridge.py`、`models/attribute-analysis.md` と本台帳。
+
+E6a 反映確認 [`e96d83d04d92e1f0696d4b4b47cd118dc5e357a9`](https://github.com/kiinoneko/MathCat/commit/e96d83d04d92e1f0696d4b4b47cd118dc5e357a9) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50294765703)
+
+### E6b　版付きJSONと固定基準・各時点別の座標出力
+
+出力4件合格。欠損・定数列、比較できない対象、二つの座標基準、入力復元、キー重複と上限を検査。描画や密度推定は行わない。
+
+変更は `implementations/attributes/output.py`、`implementations/attributes/__main__.py`、`interfaces/attributes-job.schema.json`、`interfaces/attributes-result.schema.json`、`tests/test_attributes_output.py`、`models/attribute-analysis.md` と本台帳。
