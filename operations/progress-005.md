@@ -224,3 +224,9 @@ test_evolution_flow.py の3件合格。解析解、刻み半減、初期値変�
 D2 [ad41ffe80a76](https://github.com/kiinoneko/MathCat/commit/ad41ffe80a7614fd7b69e1239c2b46adad2a57fe) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279248632)
 
 D1 CI合格。test_evolution_discrete.py の5件合格。軸別写像、確率質量、seed再現、吸収・複数閉類・周期2、異常行列を確認。次は時変断面と制約の診断。
+
+### D4　時間依存地形・変動制約
+
+D3 [a664a3496c86](https://github.com/kiinoneko/MathCat/commit/a664a3496c86706d05d91a202acc62652f00b7a8) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279414963)
+
+test_evolution_trajectory.py の3件合格。場と移動の寄与、切替前後の制約違反、境界通過、変更順を確認。次は固定断面での平衡・安定性。
