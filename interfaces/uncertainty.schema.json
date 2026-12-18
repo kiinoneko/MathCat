@@ -3,16 +3,28 @@
   "title":"MathCat uncertainty v0.1.0",
   "type":"object", "additionalProperties":false,
   "required":["schema_version","purpose"],
-  "anyOf":[{"required":["simulation"]},{"required":["sample"]}],
+  "anyOf":[{"required":["propagation"]},{"required":["simulation"]},{"required":["sample"]}],
   "properties":{
     "schema_version":{"const":"0.1.0"},
     "purpose":{"$ref":"#/$defs/text"},
     "simulation":{"$ref":"#/$defs/simulation"},
+    "propagation":{"$ref":"#/$defs/propagation"},
     "sample":{"$ref":"#/$defs/sample"}
   },
   "$defs":{
     "text":{"type":"string","maxLength":256,"pattern":"\\S"},
     "number":{"type":"number","minimum":-1000000000,"maximum":1000000000},
+    "sd":{"type":["number","null"],"minimum":0,"maximum":1000000000},
+    "law":{
+      "type":"object","additionalProperties":false,"required":["offset","coefficients","model_sd","reason"],
+      "properties":{
+        "offset":{"$ref":"#/$defs/number"},"model_sd":{"$ref":"#/$defs/sd"},"reason":{"$ref":"#/$defs/text"},
+        "coefficients":{"type":"array","minItems":1,"maxItems":16,"items":{
+          "type":"object","additionalProperties":false,"required":["name","value","sd"],
+          "properties":{"name":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/number"},"sd":{"$ref":"#/$defs/sd"}}
+        }}
+      }
+    },
     "row":{
       "type":"object","additionalProperties":false,"required":["id","value","source"],
       "properties":{
@@ -55,6 +67,25 @@
           "propertyNames":{"enum":["mean","sd","n","p","rate"]},"additionalProperties":{"$ref":"#/$defs/number"}},
         "unit":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/text"},
         "cutoff":{"$ref":"#/$defs/number"},"epsilon":{"type":"number","minimum":0.000001,"maximum":1}
+      }
+    },
+    "propagation":{
+      "type":"object","additionalProperties":false,
+      "required":["output_unit","assumption","reason","inputs","baseline"],
+      "properties":{
+        "output_unit":{"$ref":"#/$defs/text"},
+        "assumption":{"const":"independent_centered_errors"},
+        "reason":{"$ref":"#/$defs/text"},
+        "inputs":{"type":"array","minItems":1,"maxItems":16,"items":{
+          "type":"object","additionalProperties":false,"required":["name","unit","source","value","sd"],
+          "properties":{
+            "name":{"$ref":"#/$defs/text"},"unit":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/text"},
+            "value":{"anyOf":[{"$ref":"#/$defs/number"},{"const":"sample_mean"}]},
+            "sd":{"anyOf":[{"$ref":"#/$defs/sd"},{"const":"standard_error"}]}
+          }
+        }},
+        "baseline":{"$ref":"#/$defs/law"},
+        "alternative":{"$ref":"#/$defs/law"}
       }
     },
     "sample":{
