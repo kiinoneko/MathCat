@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E3 の検査済み差分と先頭のCIを照合し、E4 類似性と集団構造 から再開する。
-- 直前の GitHub 確認点は `1b86e126b904d1fcff77636b2c6b8a86b6fd297d`。
+- **005-A〜D 完了、005-E 作業中**。E4 の検査済み差分と先頭のCIを照合し、E5 感度と時系列比較 から再開する。
+- 直前の GitHub 確認点は `a207f3ea669fb0d95333f7a240f693b323c281a7`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -282,3 +282,11 @@ E2 反映確認 [`1b86e126b904d1fcff77636b2c6b8a86b6fd297d`](https://github.com/
 次元削減4件合格。階数1、幅広行列、等しい特異値、重み3対1での寄与率75%・情報損失25%と元単位でのRMSEを検算した。
 
 変更は `implementations/attributes/reduction.py`、`tests/test_attributes_reduction.py`、`models/attribute-analysis.md` と本台帳。
+
+E3 反映確認 [`a207f3ea669fb0d95333f7a240f693b323c281a7`](https://github.com/kiinoneko/MathCat/commit/a207f3ea669fb0d95333f7a240f693b323c281a7) （CI は確定時に照合）
+
+### E4　距離・コサイン類似度と二つのクラスタリング
+
+集団構造5件合格。既知の分離・群内平方和、シルエット、ゼロベクトル、重複点・全単独群、未収束時の部分結果と乱数種による再現を確認。
+
+変更は `implementations/attributes/groups.py`、`tests/test_attributes_groups.py`、`models/attribute-analysis.md` と本台帳。
