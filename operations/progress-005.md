@@ -218,3 +218,9 @@ CQA 反映済み [`e56ccd77c882f40022e94a64f5478631fab1b921`](https://github.com
 D1 [9c3161eb28fb](https://github.com/kiinoneko/MathCat/commit/9c3161eb28fb64c5680217a12186aa94f5144f3e) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279029530)
 
 test_evolution_flow.py の3件合格。解析解、刻み半減、初期値変更、停止点と回転場を照合。第005-B号の RK4 と既存 Euler を使用。次は離散写像と有限連鎖。
+
+### D3　離散写像と有限マルコフ連鎖
+
+D2 [ad41ffe80a76](https://github.com/kiinoneko/MathCat/commit/ad41ffe80a7614fd7b69e1239c2b46adad2a57fe) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279248632)
+
+D1 CI合格。test_evolution_discrete.py の5件合格。軸別写像、確率質量、seed再現、吸収・複数閉類・周期2、異常行列を確認。次は時変断面と制約の診断。
