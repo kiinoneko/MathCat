@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E1 の検査済み差分と先頭のCIを照合し、E2 属性間関係分析 から再開する。
-- 直前の GitHub 確認点は `f71f0a21a6893dff9a62cafbab3dc1d2b4b33287`。
+- **005-A〜D 完了、005-E 作業中**。E2 の検査済み差分と先頭のCIを照合し、E3 主成分分析と復元 から再開する。
+- 直前の GitHub 確認点は `1b416f25dcf7b81a200b698d3197f4145cc567ec`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -266,3 +266,11 @@ D1〜D7 は全て GitHub に反映し Python 3.11・3.12 の両ジョブ合格�
 行列5件合格。尺度・単位、ラベル、欠損・未知、標準化、定数列、外れ値、入力上限を検査した。
 
 変更は `implementations/attributes/__init__.py`、`implementations/attributes/matrix.py`、`interfaces/attributes.schema.json`、`models/attribute-analysis.md`、`tests/test_attributes_matrix.py` と本台帳。
+
+E1 反映確認 [`1b416f25dcf7b81a200b698d3197f4145cc567ec`](https://github.com/kiinoneko/MathCat/commit/1b416f25dcf7b81a200b698d3197f4145cc567ec) （CI は確定時に照合）
+
+### E2　共分散・相関行列と多重共線性の診断
+
+関係分析4件合格。既存の母モーメントと標本補正を照合し、完全・近似従属、直交、定数列と欠損を検査した。
+
+変更は `implementations/attributes/relations.py`、`tests/test_attributes_relations.py`、`models/attribute-analysis.md` と本台帳。
