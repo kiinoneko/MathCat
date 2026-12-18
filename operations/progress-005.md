@@ -230,3 +230,9 @@ D1 CI合格。test_evolution_discrete.py の5件合格。軸別写像、確率�
 D3 [a664a3496c86](https://github.com/kiinoneko/MathCat/commit/a664a3496c86706d05d91a202acc62652f00b7a8) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279414963)
 
 test_evolution_trajectory.py の3件合格。場と移動の寄与、切替前後の制約違反、境界通過、変更順を確認。次は固定断面での平衡・安定性。
+
+### D5　平衡点・局所安定性・感度
+
+D4 [402ed8eb7197](https://github.com/kiinoneko/MathCat/commit/402ed8eb71977b8f6a14a36a6d71cdd7660e419c) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279541115)
+
+D2 CI合格。test_evolution_stability.py の4件合格。鞍型、境界、欠陥行列、固定点なし・無数、刻み過大、加法項・初期値の感度を検算。次は標準JSON出力。
