@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E2 の検査済み差分と先頭のCIを照合し、E3 主成分分析と復元 から再開する。
-- 直前の GitHub 確認点は `1b416f25dcf7b81a200b698d3197f4145cc567ec`。
+- **005-A〜D 完了、005-E 作業中**。E3 の検査済み差分と先頭のCIを照合し、E4 類似性と集団構造 から再開する。
+- 直前の GitHub 確認点は `1b86e126b904d1fcff77636b2c6b8a86b6fd297d`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -274,3 +274,11 @@ E1 反映確認 [`1b416f25dcf7b81a200b698d3197f4145cc567ec`](https://github.com/
 関係分析4件合格。既存の母モーメントと標本補正を照合し、完全・近似従属、直交、定数列と欠損を検査した。
 
 変更は `implementations/attributes/relations.py`、`tests/test_attributes_relations.py`、`models/attribute-analysis.md` と本台帳。
+
+E2 反映確認 [`1b86e126b904d1fcff77636b2c6b8a86b6fd297d`](https://github.com/kiinoneko/MathCat/commit/1b86e126b904d1fcff77636b2c6b8a86b6fd297d) （CI は確定時に照合）
+
+### E3　重み付き主成分・特異値と原単位での復元誤差
+
+次元削減4件合格。階数1、幅広行列、等しい特異値、重み3対1での寄与率75%・情報損失25%と元単位でのRMSEを検算した。
+
+変更は `implementations/attributes/reduction.py`、`tests/test_attributes_reduction.py`、`models/attribute-analysis.md` と本台帳。
