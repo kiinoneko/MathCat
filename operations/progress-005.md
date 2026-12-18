@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D の対象範囲を完了**。Dの検査済み実装は `58fcce5a6dd6e01b0cfa5f0db28979af62c3c840`。次の指令まで005-E以降には進まない。
-- 第005-C号の実装・参照例の確定点は `e56ccd77c882f40022e94a64f5478631fab1b921`。検証記録を加えた先頭の反映・CI は [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) と照合する。
+- **005-A〜D 完了、005-E 作業中**。E1 の検査済み差分と先頭のCIを照合し、E2 属性間関係分析 から再開する。
+- 直前の GitHub 確認点は `f71f0a21a6893dff9a62cafbab3dc1d2b4b33287`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -14,7 +14,7 @@
 | 005-B | 数理機能接続機構 | 完了 |
 | 005-C | 静的概念地形 | 完了 |
 | 005-D | 動的概念地形 | [限定範囲完了](../models/dynamic-terrain.md) |
-| 005-E | 多次元属性分析 | 未着手 |
+| 005-E | 多次元属性分析 | 作業中 |
 | 005-F | 分布図及び密度地形 | 未着手 |
 | 005-G | ネットワーク型複合モデル | 未着手 |
 | 005-H | 統計・不確実性モデル | 未着手 |
@@ -256,3 +256,13 @@ D7 [58fcce5a6dd6](https://github.com/kiinoneko/MathCat/commit/58fcce5a6dd6e01b0c
 D1〜D7 は全て GitHub に反映し Python 3.11・3.12 の両ジョブ合格。手元は Python 3.12.14 で既存171件＋追加26件＝197件合格。知識登録・生成文書・索引・既存サービス例・登録票・接続例も確認。作業差分のない D7 で[5出力](../verification/evolution-005-D/)を各2回生成しバイト一致、6計画を再実行し証跡の全項目が一致した。16状態周期、4軸4区間、50更新と半刻み100更新を追加検査した。既存上限の緩和はない。
 
 [検証目録](../verification/catalog-005-D.json)・[引継ぎ](handover-005.md)・[課題](issues.md)を更新した。検証対象は架空入力の計算と数学的検算。一般の非線形系、時間非一様な連鎖、切替系全体の安定性、制約下の到達可能性、実証は未解決。第005-E号以降、PR、mainへの統合は実施していない。
+
+## 005-E の記録（2026-12-18）
+
+作業開始時の directive-005 は `f71f0a21a6893dff9a62cafbab3dc1d2b4b33287`。[直近のCI](https://github.com/kiinoneko/MathCat/actions/runs/50281511779)は合格。main は `7eb3662e3a8dcf5cfbae7b132bfd555d3abadb09`（PR #3）で内容一致。D号の36ファイルのハッシュ、既存197テスト、39登録・23手法・26操作を確認。E号で main は変更しない。
+
+### E1　属性・原典の契約と標準化
+
+行列5件合格。尺度・単位、ラベル、欠損・未知、標準化、定数列、外れ値、入力上限を検査した。
+
+変更は `implementations/attributes/__init__.py`、`implementations/attributes/matrix.py`、`interfaces/attributes.schema.json`、`models/attribute-analysis.md`、`tests/test_attributes_matrix.py` と本台帳。

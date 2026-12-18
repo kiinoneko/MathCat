@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 多次元属性の断面 v0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "run_id", "purpose", "population", "basis", "time", "attributes", "records", "settings"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"$ref": "#/$defs/key"},
+    "purpose": {"$ref": "#/$defs/text"},
+    "population": {"$ref": "#/$defs/text"},
+    "basis": {"enum": ["simulated", "observed", "estimated", "mixed"]},
+    "time": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"type": "number"}, "unit": {"$ref": "#/$defs/text"}}
+    },
+    "attributes": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/attribute"}},
+    "records": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"$ref": "#/$defs/record"}},
+    "settings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["missing", "components", "k", "seed", "reason"],
+      "properties": {
+        "missing": {"enum": ["complete_cases", "reject"]},
+        "components": {"type": "integer", "minimum": 1, "maximum": 16},
+        "k": {"type": "integer", "minimum": 2, "maximum": 16},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "reason": {"$ref": "#/$defs/text"}
+      }
+    }
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": {"pattern": "[^a-z0-9_]"}, "maxLength": 48},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 256},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["title", "locator"],
+      "properties": {"title": {"$ref": "#/$defs/text"}, "locator": {"$ref": "#/$defs/text"}}
+    },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "meaning", "unit", "scale", "weight", "weight_reason", "source"],
+      "properties": {
+        "key": {"$ref": "#/$defs/key"}, "meaning": {"$ref": "#/$defs/text"},
+        "unit": {"$ref": "#/$defs/text"}, "scale": {"enum": ["nominal", "ordinal", "interval", "ratio"]},
+        "weight": {"type": ["number", "null"]}, "weight_reason": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/source"},
+        "levels": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+                   "items": {"$ref": "#/$defs/text", "not": {"const": "unknown"}}}
+      },
+      "if": {"properties": {"scale": {"enum": ["nominal", "ordinal"]}}},
+      "then": {"required": ["levels"], "properties": {"weight": {"type": "null"}}},
+      "else": {"not": {"required": ["levels"]}, "properties": {"weight": {"type": "number", "exclusiveMinimum": 0}}}
+    },
+    "record": {
+      "type": "object", "additionalProperties": false, "required": ["id", "values", "source"],
+      "properties": {
+        "id": {"$ref": "#/$defs/key"}, "source": {"$ref": "#/$defs/source"},
+        "values": {"type": "object", "minProperties": 1, "maxProperties": 16, "propertyNames": {"$ref": "#/$defs/key"},
+                   "additionalProperties": {"type": ["number", "string", "null"]}}
+      }
+    }
+  }
+}
