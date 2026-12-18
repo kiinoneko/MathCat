@@ -4,7 +4,7 @@
 
 ## 現在地
 
-- **005-A〜H の指定範囲を完了**。I・Jは未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜H の指定範囲を完了**。Iの進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
 - H の検査確定点は 38afd9c4620f00d9063f8db1ed2ef70213f794d4。[参照例・図](../models/uncertainty/README.md)・[検証目録](../verification/catalog-005-H.json)。
 - G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
@@ -20,7 +20,7 @@
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
 | 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
 | 005-H | 統計・不確実性評価 | [指定範囲完了](../models/uncertainty/README.md) |
-| 005-I | 複数目的・制約付きモデル | 未着手 |
+| 005-I | 多目的最適化・制約付き意思決定 | 進行中 |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
 
 ## 005-A の記録
@@ -507,3 +507,11 @@ H1〜H6の両CI合格。H専用39件合格。図の項目順を固定しJSON往�
 H7 を固定し Python 3.12.16 で既存294件・追加39件の全333件合格。登録庫39件、表示・索引、従来の経路探索例、複合モデル登録票、マルコフ連鎖と情報量計算、計算対応23件・接続26操作を照合。未変更のH7から3参照モデル・8出力を各2回生成し、JSON・CSV・PNG のバイト一致を確認した。
 
 [検証目録](../verification/catalog-005-H.json)・[保存結果](../verification/uncertainty-005-H/)・[課題031〜033](issues.md)・[引継ぎ](handover-005.md)を登録。最終資料のコミットは本台帳を含むためGitHubの先頭とActionsで確認する。PR・mainへの反映・I号以降の作業は実施していない。
+
+## 005-I の記録（2026-12-19 日本時間）
+
+基点 8b55afa854c172ff83a25349da58cc3941c62409、main 7eb3662。差分・退避なし。H号の53ハッシュと両CI合格を確認。工程単位で登録し、SHA と両CIを確定記録にまとめる。
+
+### I1　変数・目的・尺度・明示的重みと資源制約の標準規格
+
+[規格](../interfaces/decision.schema.json)と[適用限界](../models/decision/README.md)を追加。重みの部分指定、尺度0、重複、次元違い、上限と入力異常を検査。専用5件合格。
