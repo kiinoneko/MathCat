@@ -4,7 +4,8 @@
 
 ## 現在地
 
-- **005-A〜G の指定範囲を完了**。Hの進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜H の指定範囲を完了**。I・Jは未着手。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- H の検査確定点は 38afd9c4620f00d9063f8db1ed2ef70213f794d4。[参照例・図](../models/uncertainty/README.md)・[検証目録](../verification/catalog-005-H.json)。
 - G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
@@ -18,7 +19,7 @@
 | 005-E | 多次元属性分析 | [指定範囲完了](../models/attribute-analysis.md) |
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
 | 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
-| 005-H | 統計・不確実性評価 | 進行中 |
+| 005-H | 統計・不確実性評価 | [指定範囲完了](../models/uncertainty/README.md) |
 | 005-I | 複数目的・制約付きモデル | 未着手 |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
 
@@ -490,3 +491,19 @@ H累計31件合格。C・Dの2仮定の範囲、Eの2分類法、Fの区間と�
 ### H7　統合検査・再実行とJSON、CSV、PNG出力
 
 H1〜H6の両CI合格。H専用39件合格。図の項目順を固定しJSON往復後も画像一致を確認。修正中の初回全検査では既存の履歴比較が実装ハッシュの変更（0d8a08c9→4421388c）を検出。修正前後の値を照合し履歴3件を単独で再検査、合格。検査基準は変更せず、この確定点で全件再実行する。
+
+### H号　確定検査と引継ぎ
+
+| 工程 | GitHub | Python CI |
+|---|---|---|
+| H1 | [c713b17c87](https://github.com/kiinoneko/MathCat/commit/c713b17c879ab2ca4b521efa0d7e444cea5de745) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50385033769) |
+| H2 | [b5c62004af](https://github.com/kiinoneko/MathCat/commit/b5c62004af0cca5d94a229e8db1e20ca55ee87a6) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50385181889) |
+| H3 | [1e5f73b6db](https://github.com/kiinoneko/MathCat/commit/1e5f73b6db6160979eb9ccc4e97b4cea976dd6af) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50385366073) |
+| H4 | [8307767f0d](https://github.com/kiinoneko/MathCat/commit/8307767f0d114073205653be9408a2d71610a2e9) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50385553189) |
+| H5 | [54248aa637](https://github.com/kiinoneko/MathCat/commit/54248aa6375d4be3edaf67b906b3ff707cff555d) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50385753672) |
+| H6 | [6abe022af0](https://github.com/kiinoneko/MathCat/commit/6abe022af07ebda3dd05b65515fdc4b0f703bb50) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50386147418) |
+| H7 | [38afd9c462](https://github.com/kiinoneko/MathCat/commit/38afd9c4620f00d9063f8db1ed2ef70213f794d4) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50386783922) |
+
+H7 を固定し Python 3.12.16 で既存294件・追加39件の全333件合格。登録庫39件、表示・索引、従来の経路探索例、複合モデル登録票、マルコフ連鎖と情報量計算、計算対応23件・接続26操作を照合。未変更のH7から3参照モデル・8出力を各2回生成し、JSON・CSV・PNG のバイト一致を確認した。
+
+[検証目録](../verification/catalog-005-H.json)・[保存結果](../verification/uncertainty-005-H/)・[課題031〜033](issues.md)・[引継ぎ](handover-005.md)を登録。最終資料のコミットは本台帳を含むためGitHubの先頭とActionsで確認する。PR・mainへの反映・I号以降の作業は実施していない。

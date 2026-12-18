@@ -71,3 +71,15 @@ python -m verification.replay_005_H --write /tmp/mathcat-005-h
 ### 数値上の制限
 
 SciPy の分布関数と分位点、NumPy の集計・乱数・描画用の値には浮動小数を使う。極端な裾、小さい標準偏差と大きい平均の組合せ、差し引きで失われる桁に注意する。正規標本で区間両端が同じ浮動小数に丸められる場合は拒否。適用範囲外の動作や統計的な前提の成立をテスト結果から推定しない。観測誤差が未知のとき、記録値の区間だけで潜在真値の範囲を決められない。
+
+### 保存した検算例
+
+[二値標本の結果](../../verification/uncertainty-005-H/binary.json)・[CSV](../../verification/uncertainty-005-H/binary.csv)。同じ成功6件から作った3種類の区間。信用区間上の点は事後平均、ほかは標本比率。
+
+![二項の信頼区間・ベータ事後信用区間・百分位区間](binary.png)
+
+[測定系列の結果](../../verification/uncertainty-005-H/readings.json)・[CSV](../../verification/uncertainty-005-H/readings.csv)。上段は記録値の平均の推定、下段は別測定と係数を加えた基準モデルの誤差伝播。下段の標準偏差を上段の区間幅に足さない。
+
+![標本平均の推定と基準モデルの分散寄与](readings.png)
+
+[感度と頑健性の結果](../../verification/uncertainty-005-H/scenarios.json)・[CSV](../../verification/uncertainty-005-H/scenarios.csv)・[検証目録](../../verification/catalog-005-H.json)。既知例での数学的検算・実装検査までを記録した。

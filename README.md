@@ -12,7 +12,7 @@
 
 **拡充指令 第004号**　39件の知識のうち23件で計算できます。[分野別の達成範囲と残件](operations/report-004.md)・[追加手法の入力と結果](interfaces/applied.md)を参照してください。
 
-**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)・[分布と地形の可視化](models/visualization.md)・[ネットワーク複合分析](models/network/README.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
+**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)・[分布と地形の可視化](models/visualization.md)・[ネットワーク複合分析](models/network/README.md)・[統計と不確実性の評価](models/uncertainty/README.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
 
 ## 数学の手法を探す
 
@@ -36,6 +36,7 @@
 | 状態の時間変化・境界通過・確率遷移を調べる | [動的地形の仕様](models/dynamic-terrain.md)・[5例と解析解](models/dynamic/README.md) |
 | 数値と図を外部で利用する | [参照図13例](models/visuals/README.md)・[可視化の入出力と再現手順](interfaces/visualization.md)・[検証目録](verification/catalog-005-F.json) |
 | 関係・経路・中心性・集団・時点と層の変化を調べる | [ネットワーク規格と参照図](models/network/README.md)・[入力](interfaces/network.schema.json)・[検証目録](verification/catalog-005-G.json) |
+| 推定・検定・誤差伝播と頑健性を調べる | [統計規格と3参照例](models/uncertainty/README.md)・[入力](interfaces/uncertainty.schema.json)・[検証目録](verification/catalog-005-H.json) |
 | 指令と進捗 | [要件対応](operations/directive-001.md)・[進捗](operations/progress.md)・[設立報告](operations/establishment-report-001.md) |
 | 未解決事項 | [課題台帳](operations/issues.md) |
 

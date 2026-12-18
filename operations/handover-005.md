@@ -139,6 +139,21 @@ G7の作業差分なしの状態で2入力の全結果を保存。再検査は�
 
 関係の有無・費用の欠損・対象集合の変化を区別し、実証や権限の推測に用いない。適用限界は[課題017、020、024〜030](issues.md)を参照。実データによる検証・独立査読は未実施。
 
+## 第005-H号　統計・不確実性評価
+
+2026-12-19。基点 fe140de39de74139ebbfec527a473f7227eb51dc。実装・検査確定点 38afd9c4620f00d9063f8db1ed2ef70213f794d4。39登録・23手法・接続26操作を継承。[入力](../interfaces/uncertainty.schema.json)・[出力](../interfaces/uncertainty-result.schema.json)・[仕様・参照図](../models/uncertainty/README.md)・[保存結果](../verification/uncertainty-005-H/)・[検証目録](../verification/catalog-005-H.json)。
+
+```sh
+python -m pip install -r requirements-visual.txt
+python -m unittest discover -s tests -p 'test_uncertainty_*.py'
+python -m implementations.uncertainty < models/uncertainty/readings.json
+python -m implementations.uncertainty < models/uncertainty/scenarios.json
+python -m verification.replay_005_H
+python -m unittest discover -s tests
+```
+
+H7の未変更環境で3依頼からJSON・CSV各3件、PNG2件を採取。目録のハッシュと同一実装・依存環境で照合する。--strict-images は同じ描画環境での画像一致を要求する。--write は新規ディレクトリに現在の結果を生成する。正規標本の平均と二値標本の比率、独立誤差の伝播、指定シナリオの感度を区別する。未知の誤差に0を代入しない。中心性を権限とみなさない。実データの校正、実証、外部査読は未実施。[課題016、020、028、031〜033](issues.md)を継続する。各時点の目録は当時の資料登録コミットで検査する。
+
 ## 再開地点
 
-第005-G号の指定範囲まで完了。H〜J は未着手。次の指令を待つ。再開時は[進捗台帳](progress-005.md)、先頭コミット、未反映差分、最終資料登録分を含むActionsの両ジョブを照合する。G号のPR作成・mainへの反映は行っていない。
+第005-H号の指定範囲まで完了。I・Jは未着手。新たな指令を待つ。再開時は[進捗台帳](progress-005.md)、先頭コミット、作業差分、最終資料登録分を含むActionsの両ジョブを照合する。H号のPR作成・mainへの反映は行っていない。
