@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E5 の検査済み差分と先頭のCIを照合し、E6 地形接続・出力契約 から再開する。
-- 直前の GitHub 確認点は `9268139b02c77cb229f7c33ffaf42284d9e194ab`。
+- **005-A〜D 完了、005-E 作業中**。E6a の検査済み差分と先頭のCIを照合し、E6b JSON出力 から再開する。
+- 直前の GitHub 確認点は `e085913571bdd4097b17d08e194846d0a6aae052`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -267,7 +267,7 @@ D1〜D7 は全て GitHub に反映し Python 3.11・3.12 の両ジョブ合格�
 
 変更は `implementations/attributes/__init__.py`、`implementations/attributes/matrix.py`、`interfaces/attributes.schema.json`、`models/attribute-analysis.md`、`tests/test_attributes_matrix.py` と本台帳。
 
-E1 反映確認 [`1b416f25dcf7b81a200b698d3197f4145cc567ec`](https://github.com/kiinoneko/MathCat/commit/1b416f25dcf7b81a200b698d3197f4145cc567ec) （CI は確定時に照合）
+E1 反映確認 [`1b416f25dcf7b81a200b698d3197f4145cc567ec`](https://github.com/kiinoneko/MathCat/commit/1b416f25dcf7b81a200b698d3197f4145cc567ec) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50283291590)
 
 ### E2　共分散・相関行列と多重共線性の診断
 
@@ -275,7 +275,7 @@ E1 反映確認 [`1b416f25dcf7b81a200b698d3197f4145cc567ec`](https://github.com/
 
 変更は `implementations/attributes/relations.py`、`tests/test_attributes_relations.py`、`models/attribute-analysis.md` と本台帳。
 
-E2 反映確認 [`1b86e126b904d1fcff77636b2c6b8a86b6fd297d`](https://github.com/kiinoneko/MathCat/commit/1b86e126b904d1fcff77636b2c6b8a86b6fd297d) （CI は確定時に照合）
+E2 反映確認 [`1b86e126b904d1fcff77636b2c6b8a86b6fd297d`](https://github.com/kiinoneko/MathCat/commit/1b86e126b904d1fcff77636b2c6b8a86b6fd297d) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50283458929)
 
 ### E3　重み付き主成分・特異値と原単位での復元誤差
 
@@ -283,7 +283,7 @@ E2 反映確認 [`1b86e126b904d1fcff77636b2c6b8a86b6fd297d`](https://github.com/
 
 変更は `implementations/attributes/reduction.py`、`tests/test_attributes_reduction.py`、`models/attribute-analysis.md` と本台帳。
 
-E3 反映確認 [`a207f3ea669fb0d95333f7a240f693b323c281a7`](https://github.com/kiinoneko/MathCat/commit/a207f3ea669fb0d95333f7a240f693b323c281a7) （CI は確定時に照合）
+E3 反映確認 [`a207f3ea669fb0d95333f7a240f693b323c281a7`](https://github.com/kiinoneko/MathCat/commit/a207f3ea669fb0d95333f7a240f693b323c281a7) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50283700634)
 
 ### E4　距離・コサイン類似度と二つのクラスタリング
 
@@ -291,10 +291,18 @@ E3 反映確認 [`a207f3ea669fb0d95333f7a240f693b323c281a7`](https://github.com/
 
 変更は `implementations/attributes/groups.py`、`tests/test_attributes_groups.py`、`models/attribute-analysis.md` と本台帳。
 
-E4 反映確認 [`9268139b02c77cb229f7c33ffaf42284d9e194ab`](https://github.com/kiinoneko/MathCat/commit/9268139b02c77cb229f7c33ffaf42284d9e194ab) （CI は確定時に照合）
+E4 反映確認 [`9268139b02c77cb229f7c33ffaf42284d9e194ab`](https://github.com/kiinoneko/MathCat/commit/9268139b02c77cb229f7c33ffaf42284d9e194ab) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50283930517)
 
 ### E5　属性変更と固定した座標基準による時系列比較
 
 感度5件合格。平行移動の復元、重みの変更による分類の逆転、追加・削除、欠損、縮約で失う移動、ラベル交換と単位不一致を検査した。
 
 変更は `implementations/attributes/analysis.py`、`tests/test_attributes_analysis.py`、`models/attribute-analysis.md` と本台帳。
+
+E5 反映確認 [`e085913571bdd4097b17d08e194846d0a6aae052`](https://github.com/kiinoneko/MathCat/commit/e085913571bdd4097b17d08e194846d0a6aae052) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50284190314)
+
+### E6a　主成分得点を静的地形・動的地形に接続
+
+E5 の確認済み先端から、未コミットだった接続実装と検査を保持して再開した。地形接続4件合格。静的評価、同一基準での時系列残差、目的変更、初期対象・時刻・規模の拒否を確認。
+
+変更は `implementations/attributes/bridge.py`、`tests/test_attributes_bridge.py`、`models/attribute-analysis.md` と本台帳。
