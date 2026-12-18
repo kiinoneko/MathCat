@@ -20,6 +20,16 @@
         "source":{"$ref":"#/$defs/text"}
       }
     },
+    "tests":{
+      "type":"array","minItems":1,"maxItems":16,"items":{
+        "type":"object","additionalProperties":false,"required":["null","reason"],
+        "properties":{
+          "null":{"$ref":"#/$defs/number"},
+          "threshold":{"type":"number","exclusiveMinimum":0,"maximum":1000000000},
+          "reason":{"$ref":"#/$defs/text"}
+        }
+      }
+    },
     "sample":{
       "type":"object","additionalProperties":false,
       "required":["population","unit","conditions","source","basis","design","bias","missing","measurement","reason","model","rows"],
@@ -40,6 +50,7 @@
         "reason":{"$ref":"#/$defs/text"},
         "model":{"enum":["descriptive","normal","bernoulli"]},
         "confidence":{"type":"number","minimum":0.5,"maximum":0.9999},
+        "tests":{"$ref":"#/$defs/tests"},
         "rows":{"type":"array","minItems":1,"maxItems":512,"items":{"$ref":"#/$defs/row"}}
       }
     }
