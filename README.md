@@ -12,7 +12,7 @@
 
 **拡充指令 第004号**　39件の知識のうち23件で計算できます。[分野別の達成範囲と残件](operations/report-004.md)・[追加手法の入力と結果](interfaces/applied.md)を参照してください。
 
-**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
+**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
 
 ## 数学の手法を探す
 
@@ -31,6 +31,7 @@
 | 発見を持ち込む | [受付工程](inbox/README.md)・[受付テンプレート](inbox/template.json) |
 | 正当性・実装を検証する | [検証規格](verification/standard.md)・[検証記録](verification/records/MC-VER-000001.json) |
 | 他のリポジトリから使う | [外部連携仕様](interfaces/README.md)・[実装仕様](implementations/README.md) |
+| 複数属性の関係・群・変動を調べる | [入出力と分析条件](models/attribute-analysis.md)・[3例と手計算](models/attributes/README.md) |
 | 概念的地形を作る | [地形モデル仕様](models/terrain-framework.md)・[静的地形の4例と検算](models/terrain/README.md)・[応用例](applications/abstract-state-example.md) |
 | 状態の時間変化・境界通過・確率遷移を調べる | [動的地形の仕様](models/dynamic-terrain.md)・[5例と解析解](models/dynamic/README.md) |
 | 指令と進捗 | [要件対応](operations/directive-001.md)・[進捗](operations/progress.md)・[設立報告](operations/establishment-report-001.md) |

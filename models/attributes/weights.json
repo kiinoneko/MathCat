@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": {
+    "schema_version": "0.1.0",
+    "run_id": "first",
+    "purpose": "同じ対象で属性重みだけを変える。",
+    "population": "同じ方法で記述した架空の対象群",
+    "basis": "simulated",
+    "time": {"value": 0, "unit": "step"},
+    "attributes": [
+      {
+        "key": "x",
+        "meaning": "第一指標",
+        "unit": "1",
+        "scale": "interval",
+        "weight": 9,
+        "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+        "source": {"title": "第005-E号の架空データ first", "locator": "属性 x"}
+      },
+      {
+        "key": "y",
+        "meaning": "第二指標",
+        "unit": "1",
+        "scale": "interval",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ first", "locator": "属性 y"}
+      }
+    ],
+    "records": [
+      {
+        "id": "p1",
+        "source": {"title": "第005-E号の架空データ first", "locator": "行 1"},
+        "values": {"x": -1, "y": -1}
+      },
+      {
+        "id": "p2",
+        "source": {"title": "第005-E号の架空データ first", "locator": "行 2"},
+        "values": {"x": -1, "y": 1}
+      },
+      {
+        "id": "p3",
+        "source": {"title": "第005-E号の架空データ first", "locator": "行 3"},
+        "values": {"x": 1, "y": -1}
+      },
+      {
+        "id": "p4",
+        "source": {"title": "第005-E号の架空データ first", "locator": "行 4"},
+        "values": {"x": 1, "y": 1}
+      }
+    ],
+    "settings": {
+      "missing": "complete_cases",
+      "components": 1,
+      "k": 2,
+      "seed": 17,
+      "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+    }
+  },
+  "alternative": {
+    "schema_version": "0.1.0",
+    "run_id": "second",
+    "purpose": "同じ対象で属性重みだけを変える。",
+    "population": "同じ方法で記述した架空の対象群",
+    "basis": "simulated",
+    "time": {"value": 0, "unit": "step"},
+    "attributes": [
+      {
+        "key": "x",
+        "meaning": "第一指標",
+        "unit": "1",
+        "scale": "interval",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ second", "locator": "属性 x"}
+      },
+      {
+        "key": "y",
+        "meaning": "第二指標",
+        "unit": "1",
+        "scale": "interval",
+        "weight": 9,
+        "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+        "source": {"title": "第005-E号の架空データ second", "locator": "属性 y"}
+      }
+    ],
+    "records": [
+      {
+        "id": "p1",
+        "source": {"title": "第005-E号の架空データ second", "locator": "行 1"},
+        "values": {"x": -1, "y": -1}
+      },
+      {
+        "id": "p2",
+        "source": {"title": "第005-E号の架空データ second", "locator": "行 2"},
+        "values": {"x": -1, "y": 1}
+      },
+      {
+        "id": "p3",
+        "source": {"title": "第005-E号の架空データ second", "locator": "行 3"},
+        "values": {"x": 1, "y": -1}
+      },
+      {
+        "id": "p4",
+        "source": {"title": "第005-E号の架空データ second", "locator": "行 4"},
+        "values": {"x": 1, "y": 1}
+      }
+    ],
+    "settings": {
+      "missing": "complete_cases",
+      "components": 1,
+      "k": 2,
+      "seed": 17,
+      "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+    }
+  }
+}

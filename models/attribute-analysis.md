@@ -1,5 +1,7 @@
 # 第005-E号　多次元属性分析 v0.1.0
 
+[3種類の入力と手計算](attributes/README.md) ・ [統合テスト](../tests/test_attributes_integration.py)
+
 ## E1　対象と属性の契約
 
 [断面のJSON Schema](../interfaces/attributes.schema.json) と [行列の検査](../implementations/attributes/matrix.py) を併用する。ひとつの母集団・時点・時刻単位・目的・由来区分ごとに1件を作る。各対象と各属性には原典名と位置を明記し、属性の意味、単位、尺度、重みと理由を指定する。原典の内容や信頼性は依頼元が確認する。数値化のためにラベルの抽出や意味解析を代行しない。

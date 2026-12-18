@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜D 完了、005-E 作業中**。E6b の検査済み差分と先頭のCIを照合し、E7 参照例と統合検証 から再開する。
-- 直前の GitHub 確認点は `e96d83d04d92e1f0696d4b4b47cd118dc5e357a9`。
+- **005-A〜D 完了、005-E 作業中**。E7 の検査済み差分と先頭のCIを照合し、全件回帰・検証目録・引継ぎ から再開する。
+- 直前の GitHub 確認点は `1f56896ff9893c4f208b3a3522a275e56877e145`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -314,3 +314,11 @@ E6a 反映確認 [`e96d83d04d92e1f0696d4b4b47cd118dc5e357a9`](https://github.com
 出力4件合格。欠損・定数列、比較できない対象、二つの座標基準、入力復元、キー重複と上限を検査。描画や密度推定は行わない。
 
 変更は `implementations/attributes/output.py`、`implementations/attributes/__main__.py`、`interfaces/attributes-job.schema.json`、`interfaces/attributes-result.schema.json`、`tests/test_attributes_output.py`、`models/attribute-analysis.md` と本台帳。
+
+E6b 反映確認 [`1f56896ff9893c4f208b3a3522a275e56877e145`](https://github.com/kiinoneko/MathCat/commit/1f56896ff9893c4f208b3a3522a275e56877e145) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50295161391)
+
+### E7　架空の3例と上限で属性分析から地形までを統合検査
+
+統合検算4件を含む属性分析35件合格。完全負相関、定数、欠損・未知、外れ値、低階数、重み変更と群の分離、投影・二段階遷移・接続計画の再実行、16対象16属性を照合。
+
+変更は `README.md`、`models/attribute-analysis.md`、`models/attributes/README.md`、`models/attributes/quality.json`、`models/attributes/weights.json`、`models/attributes/timeline.json`、`tests/test_attributes_integration.py` と本台帳。
