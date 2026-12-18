@@ -3,17 +3,20 @@
   "title":"MathCat uncertainty v0.1.0",
   "type":"object", "additionalProperties":false,
   "required":["schema_version","purpose"],
-  "anyOf":[{"required":["propagation"]},{"required":["simulation"]},{"required":["sample"]}],
+  "anyOf":[{"required":["scenarios"]},{"required":["propagation"]},{"required":["simulation"]},{"required":["sample"]}],
   "properties":{
     "schema_version":{"const":"0.1.0"},
     "purpose":{"$ref":"#/$defs/text"},
     "simulation":{"$ref":"#/$defs/simulation"},
     "propagation":{"$ref":"#/$defs/propagation"},
+    "scenarios":{"$ref":"#/$defs/scenarios"},
     "sample":{"$ref":"#/$defs/sample"}
   },
   "$defs":{
     "text":{"type":"string","maxLength":256,"pattern":"\\S"},
     "number":{"type":"number","minimum":-1000000000,"maximum":1000000000},
+    "pair":{"type":"object","additionalProperties":false,"required":["baseline","alternative"],
+            "properties":{"baseline":{"type":"object"},"alternative":{"type":"object"}}},
     "sd":{"type":["number","null"],"minimum":0,"maximum":1000000000},
     "law":{
       "type":"object","additionalProperties":false,"required":["offset","coefficients","model_sd","reason"],
@@ -86,6 +89,16 @@
         }},
         "baseline":{"$ref":"#/$defs/law"},
         "alternative":{"$ref":"#/$defs/law"}
+      }
+    },
+    "scenarios":{
+      "type":"object","additionalProperties":false,"required":["reason"],"minProperties":2,
+      "properties":{
+        "reason":{"$ref":"#/$defs/text"},
+        "terrain":{"$ref":"#/$defs/pair"},
+        "evolution":{"$ref":"#/$defs/pair"},
+        "attributes":{"$ref":"#/$defs/pair"},
+        "network":{"type":"object"}
       }
     },
     "sample":{
