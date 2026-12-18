@@ -106,8 +106,11 @@ def _dots(ax, rows, field, marker="o", row=0, legend=False):
         ax.scatter([v[0] for v in xy], [v[1] if len(v)>1 else row for v in xy],
                    c=color, s=68, edgecolor="white", linewidth=.9, marker=marker, label=label)
     ax.margins(.13)
-    if legend and len(groups) <= 6:
-        ax.legend(loc="best", ncols=min(3, len(groups)))
+    if legend:
+        if len(groups) <= 6:
+            ax.legend(loc="best", ncols=min(3, len(groups)))
+        else:
+            ax.legend(loc="best", ncols=4, fontsize=7, columnspacing=.7, handletextpad=.1)
 
 
 def draw(doc):

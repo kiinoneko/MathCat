@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- **005-A〜E 完了、005-F 作業中**。F6 の検査済み差分と先頭のCIを照合し、F7 参照図と統合検査 から再開する。
-- 直前の GitHub 確認点は `8a2709129d7295566e81c31dc8a2d009b8a2dd61`。
+- **005-A〜E 完了、005-F 作業中**。F7 の検査済み差分と先頭のCIを照合し、F7 の全回帰・図版・検証目録・引継ぎの登録 から再開する。
+- 直前の GitHub 確認点は `4e5b014a8a836f0724e91a6d2fa928b495aebac3`。
 - 台帳自身を含む最新の SHA は [GitHub の先頭コミット](https://github.com/kiinoneko/MathCat/commits/directive-005/) で確認する。各作業の記録には書き込み後に照合できた確定点を記録する。
 
 | 工程 | 内容 | 状態 |
@@ -375,10 +375,18 @@ F 累計19件合格。既存時系列と制約を追加した架空例、終点�
 
 変更は `implementations/visualization/plots.py`、`implementations/visualization/overlay.py`、`tests/test_visual_overlay.py`、`models/visualization.md` と本台帳。
 
-F5 反映確認 [`8a2709129d7295566e81c31dc8a2d009b8a2dd61`](https://github.com/kiinoneko/MathCat/commit/8a2709129d7295566e81c31dc8a2d009b8a2dd61) （CI は確定時に照合）
+F5 反映確認 [`8a2709129d7295566e81c31dc8a2d009b8a2dd61`](https://github.com/kiinoneko/MathCat/commit/8a2709129d7295566e81c31dc8a2d009b8a2dd61) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50301918065)
 
 ### F6　数値データの契約と JSON・CSV・SVG・PNG・HTML 出力
 
 F 累計23件合格。5形式を CLI で生成。CSV全ノード、画像構造、重複キー拒否、出典のエスケープ、単一例の5形式の再実行一致を確認。
 
 変更は `implementations/visualization/plots.py`、`implementations/visualization/export.py`、`implementations/visualization/__main__.py`、`README.md`、`interfaces/visualization.md`、`interfaces/visualization.schema.json`、`interfaces/visualization-result.schema.json`、`tests/test_visual_export.py`、`models/visualization.md` と本台帳。
+
+F6 反映確認 [`4e5b014a8a836f0724e91a6d2fa928b495aebac3`](https://github.com/kiinoneko/MathCat/commit/4e5b014a8a836f0724e91a6d2fa928b495aebac3) [CI 両環境合格](https://github.com/kiinoneko/MathCat/actions/runs/50302334023)
+
+### F7　参照13例の統合検算と鞍点での交線補正
+
+F 累計28件合格。12例を再利用し E の架空時系列に PC1 ≤ 1 を追加した派生例も検査。13例 × 5形式を各2回生成してバイト一致。色域、格子値、曲線上の誤差、制約、軌跡、二軸の複合表示を照合。登録・索引・応答例も合格。
+
+変更は `implementations/visualization/attributes.py`、`implementations/visualization/evolution.py`、`implementations/visualization/export.py`、`implementations/visualization/geometry.py`、`implementations/visualization/plots.py`、`interfaces/visualization-result.schema.json`、`interfaces/visualization.md`、`models/visualization.md`、`tests/test_visual_integration.py`、`verification/replay_005_F.py`、`verification/visual-005-F/overlay-source.json` と本台帳。

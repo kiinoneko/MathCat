@@ -121,6 +121,9 @@ def _draw_chain(doc, s, axis):
     mass.set_ylim(0, 1)
     if len(labels) <= 6:
         mass.legend(ncols=1, loc="center left", bbox_to_anchor=(1, .5))
+    else:
+        mass.legend(ncols=2, loc="center left", bbox_to_anchor=(1, .5),
+                    fontsize=7, handlelength=.9, columnspacing=.6)
     panel(sample, "02    Single realization", axis, "State")
     sample.step(times, s["sample_indices"], where="post", color=INK, lw=1.6)
     sample.scatter(times, s["sample_indices"], color=[GROUPS[i] for i in s["sample_indices"]], zorder=3)

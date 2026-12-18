@@ -71,22 +71,52 @@ def grid(parts, space, rows, limits, count):
     z = np.broadcast_to(ref, coords.shape[:-1]+(len(ref),)).copy()
     z[..., :len(lines)] = coords
     value, grad = evaluate(parts, ref, z)
-    return dict(axes=space["axis_order"][:2], unit="1", normalization=space["normalization"],
+    crossing = _saddle(parts, ref, limits) if len(lines) == 2 else None
+    return dict(critical_contour=crossing, axes=space["axis_order"][:2], unit="1", normalization=space["normalization"],
                 reference=ref, limits=limits, coordinates=[axis.tolist() for axis in lines],
                 value=value.tolist(), gradient=grad[..., :2].tolist(), origin="model_grid",
                 constraints=cut(rows, ref, limits))
 
 
+def _saddle(parts, reference, limits):
+    """At a saddle level, the two null directions cross. Marching squares is ambiguous."""
+    q, c, _ = parts
+    a = np.array(q, dtype=float)[:2, :2]
+    eigen, basis = np.linalg.eigh(a)
+    if not eigen[0] < 0 < eigen[1]:
+        return None
+    center = np.array(reference[:2])-np.linalg.solve(a, c[:2])
+    if any(not lo < v < hi for v, (lo, hi) in zip(center, limits)):
+        return None
+    height = float(evaluate(parts, reference, [*center, *reference[2:]])[0])
+    paths = []
+    for sign in (-1, 1):
+        direction = basis @ [np.sqrt(eigen[1]), sign*np.sqrt(-eigen[0])]
+        intervals = [sorted(((lo-v)/d, (hi-v)/d))
+                     for v, d, (lo, hi) in zip(center, direction, limits) if d]
+        ends = [max(t[0] for t in intervals), 0, min(t[1] for t in intervals)]
+        paths.append([(center+t*direction).tolist() for t in ends])
+    return dict(level=height, origin="quadratic_crossing", paths=paths)
+
+
 def scales(grids):
     low = min(float(np.min(g["value"])) for g in grids)
     high = max(float(np.max(g["value"])) for g in grids)
+    for g in grids:
+        for point in g.get("marks", []):
+            low = min(low, point["value"])
+            high = max(high, point["value"])
     limits = [low, high] if low < high else span(low, high)
     for g in grids:
         g.update(color_limits=limits, contours=[])
         if len(g["axes"]) == 2 and low < high:
             x, y = g["coordinates"]
             gen = contourpy.contour_generator(x=x, y=y, z=g["value"], name="serial")
+            crossing = g["critical_contour"]
             for level in np.linspace(low, high, 9)[1:-1]:
+                if crossing and abs(crossing["level"]-level) <= 1e-12*(high-low):
+                    g["contours"].append(crossing)
+                    continue
                 lines = [line.tolist() for line in gen.lines(level) if len(line) >= 2]
                 if lines:
                     g["contours"].append(dict(level=float(level), paths=lines, origin="interpolated"))

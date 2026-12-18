@@ -36,13 +36,13 @@ Path("plot.png").write_bytes(payloads["png"])
 
 | 出力 | 読取規則 |
 |---|---|
-| JSON | data は数値層、display は既定値を補った設定、source は題と出典。data_sha256 は入力 data をキー順・空白なし・UTF-8 で直列化したハッシュ。入力全体は別途保管する。 |
+| JSON | data は数値層、display は既定値を補った設定、source は題と出典。data_sha256 は入力 data をキー順・空白なし・UTF-8 で直列化したハッシュ。群番号・状態順に対応する色は display.category_colors に格納する。入力全体は別途保管する。 |
 | CSV | 全 JSON ノードを pointer, type, value_json に展開。空ポインタが根。キー中の ~ と / を順に ~0 と ~1 にする。配列は添字順、オブジェクトはキー順。容器の値は要素数、葉は JSON として復号する。文字列は引用符を含めて保持する。 |
 | SVG | 静止ベクトル図。表示フォントは閲覧環境に依存する。 |
 | PNG | 1430 × 946 画素。固定寸法の静止画。 |
 | HTML | SVG のデータ URI と折り畳める数値・条件を内包。通信、スクリプトとも不要。 |
 
 - attributes の views[].points[] は id、raw、status、score、group を対応付ける。raw は各 views[].axes 順。distribution の edges と count、density は基準時先頭列の区間と度数、実測度数に基づく密度。kde は推定座標と推定密度。loss は基準時の表示省略率。
-- terrain と確定系 evolution の layers[] は coordinates の x、y に対応する value[j][i] と gradient[j][i]、線形補間 contours[].paths、constraints.feasible の順序付き頂点を持つ。1次元は value[i]。evolution の samples は時間順。区間終端と次の始端は同時刻で、before_change は切替直前の状態判定を表す。
+- terrain と確定系 evolution の layers[] は coordinates の x、y に対応する value[j][i] と gradient[j][i]、等高線 contours[].paths（origin が interpolated なら補間、quadratic_crossing なら二次形式の交線）、constraints.feasible の順序付き頂点を持つ。1次元は value[i]。evolution の samples は時間順。区間終端と次の始端は同時刻で、before_change は切替直前の状態判定を表す。
 - 確率系は states 順の transition、時刻順の distribution、単一標本の sample_indices を渡す。overlay は同一基準での layer、projections、samples、endpoint と基底を渡す。
 - 正常時は標準出力に指定形式のバイト列、終了コード 0。不正な依頼は終了コード 2、理由は標準エラー。重複キー、非有限数、上限超過、不整合を拒否する。出力を再び入力にせず元の依頼を使う。
