@@ -12,7 +12,7 @@
 
 **拡充指令 第004号**　39件の知識のうち23件で計算できます。[分野別の達成範囲と残件](operations/report-004.md)・[追加手法の入力と結果](interfaces/applied.md)を参照してください。
 
-**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
+**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
 
 ## 数学の手法を探す
 

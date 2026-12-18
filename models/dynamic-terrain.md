@@ -39,3 +39,11 @@ boundary_events は旧制約の余裕の符号変化、端点上への到着、�
 変分の固有モードは連続で exp(λt)、離散で λⁿ に従う。ヤコビ行列の固有値について実部（離散では絶対値−1）が全て負なら局所漸近安定、正を含めば不安定、正負混在なら鞍型の方向がある。最大値が境界の許容帯内、又は固有ベクトルの逆が信頼できない場合などは未判定。許容幅 10⁻¹⁰ max(1,‖A‖F) と残差検査は数値上の目安。非正規行列の過渡増幅に注意。積分法の増幅半径は |R(hλ)| の最大値。Euler は R(x)=1+x、RK4 は指数の4次まで。1を超せば数値的に増幅するモードがある。
 
 区間終端の初期値・加法項への感度は上段 [A,I]、下段 [0,0]（離散は [0,I]）の拡大行列の指数（離散はべき）の上二ブロック。定数摂動を状態に併合した変分方程式から得る。連続は積分法そのものの感度と区別する。float64 の範囲を超えた感度は null。係数の不確実性分布は仮定しない。
+
+## 外部連携と再現
+
+`python -m implementations.evolution < 依頼.json` 又は Python の `implementations.evolution.output.simulate(request)` を使う。[結果契約](../interfaces/evolution-result.schema.json)と[実行証跡契約](../interfaces/pipeline-result.schema.json)を併用する。UTF-8で1件を受け取り、成功時は終了0で標準出力にJSON、拒否時は終了2で標準エラーに rejected と理由を出す。不正入力や計算失敗を成功標本列として返さない。自由記述を評価しない。数値は有限値のみ。未知の初期値や未指定の規則を補完しない。
+
+- request が再実行入力、request_sha256 は既存 pipeline.history.digest、knowledge は手法→知識ID。入力全体を保存するため実データの再配布には注意する。
+- samples は初期値を含む軌跡。time は request.time.unit、z は無次元、raw は coordinates の軸順と単位。field は連続系の標本位置でのベクトル・速度・単位方向。勾配は z に関する微分。離散写像では field と half_step_difference は null。確率系では state と分布を返し、順序尺度・幾何・ポテンシャルは付与しない。確率の正本は分数文字列。
+- segments は始点 start と終点 end を共有する区間列。diagnostic は固定区間の診断、確率系では null として probability に連鎖の診断を格納。pipeline.plan は既存の接続機構で区間ごとに再実行可能。区間をつなぐ状態・根拠と Euler 選択は request から再現する。実行環境の変更時は commit_sha、dirty、ライブラリを照合する。実行成功は事象の実証を意味しない。

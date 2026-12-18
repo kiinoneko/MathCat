@@ -236,3 +236,9 @@ test_evolution_trajectory.py の3件合格。場と移動の寄与、切替前�
 D4 [402ed8eb7197](https://github.com/kiinoneko/MathCat/commit/402ed8eb71977b8f6a14a36a6d71cdd7660e419c) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279541115)
 
 D2 CI合格。test_evolution_stability.py の4件合格。鞍型、境界、欠陥行列、固定点なし・無数、刻み過大、加法項・初期値の感度を検算。次は標準JSON出力。
+
+### D6　機械可読の時系列・実行証跡
+
+D5 [833086188ee6](https://github.com/kiinoneko/MathCat/commit/833086188ee61821b005e6d43b4ff12895761db1) [CI 確認中](https://github.com/kiinoneko/MathCat/actions/runs/50279696778)
+
+D3 CI合格。test_evolution_output.py の3件合格。3形式の往復、入力・計画ハッシュ、重複キー、非有限数、サイズ超過と数値オーバーフローを検査。次は参照5例と回帰検査。
