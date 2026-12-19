@@ -1,0 +1,206 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "3候補の利益と作業量を比較する。",
+  "source": "第005-I号 I7 合成資源表、8通りの全列挙用。",
+  "assumptions": "各案1回、利益と資源量は加法的。",
+  "uncertainty": "確率未設定の2条件。",
+  "model": {
+    "domain": "integer",
+    "variables": [
+      {
+        "id": "a",
+        "meaning": "選択 a",
+        "unit": "1",
+        "lower": 0,
+        "upper": 1
+      },
+      {
+        "id": "b",
+        "meaning": "選択 b",
+        "unit": "1",
+        "lower": 0,
+        "upper": 1
+      },
+      {
+        "id": "c",
+        "meaning": "選択 c",
+        "unit": "1",
+        "lower": 0,
+        "upper": 1
+      }
+    ],
+    "objectives": [
+      {
+        "id": "gain",
+        "unit": "pt",
+        "sense": "max",
+        "linear": [
+          5,
+          4,
+          7
+        ],
+        "scale": 1,
+        "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "unit": "h",
+        "sense": "min",
+        "linear": [
+          2,
+          1,
+          4
+        ],
+        "scale": 1,
+        "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+        "weight": 1
+      }
+    ],
+    "constraints": [
+      {
+        "id": "funds",
+        "coefficients": [
+          2,
+          3,
+          4
+        ],
+        "relation": "le",
+        "rhs": 6,
+        "unit": "cu",
+        "source": "I7 合成資源表 funds",
+        "resource": "budget"
+      },
+      {
+        "id": "hours",
+        "coefficients": [
+          2,
+          1,
+          4
+        ],
+        "relation": "le",
+        "rhs": 5,
+        "unit": "h",
+        "source": "I7 合成資源表 hours",
+        "resource": "time"
+      },
+      {
+        "id": "slots",
+        "coefficients": [
+          1,
+          1,
+          1
+        ],
+        "relation": "le",
+        "rhs": 2,
+        "unit": "slot",
+        "source": "I7 合成資源表 slots",
+        "resource": "capacity"
+      }
+    ]
+  },
+  "scenarios": {
+    "robust": true,
+    "cases": [
+      {
+        "id": "shift",
+        "reason": "予算を1縮小し利益を変更。",
+        "model": {
+          "domain": "integer",
+          "variables": [
+            {
+              "id": "a",
+              "meaning": "選択 a",
+              "unit": "1",
+              "lower": 0,
+              "upper": 1
+            },
+            {
+              "id": "b",
+              "meaning": "選択 b",
+              "unit": "1",
+              "lower": 0,
+              "upper": 1
+            },
+            {
+              "id": "c",
+              "meaning": "選択 c",
+              "unit": "1",
+              "lower": 0,
+              "upper": 1
+            }
+          ],
+          "objectives": [
+            {
+              "id": "gain",
+              "unit": "pt",
+              "sense": "max",
+              "linear": [
+                2,
+                5,
+                9
+              ],
+              "scale": 1,
+              "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+              "weight": 1
+            },
+            {
+              "id": "effort",
+              "unit": "h",
+              "sense": "min",
+              "linear": [
+                2,
+                1,
+                4
+              ],
+              "scale": 1,
+              "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+              "weight": 1
+            }
+          ],
+          "constraints": [
+            {
+              "id": "funds",
+              "coefficients": [
+                2,
+                3,
+                4
+              ],
+              "relation": "le",
+              "rhs": 5,
+              "unit": "cu",
+              "source": "I7 合成資源表 funds",
+              "resource": "budget"
+            },
+            {
+              "id": "hours",
+              "coefficients": [
+                2,
+                1,
+                4
+              ],
+              "relation": "le",
+              "rhs": 5,
+              "unit": "h",
+              "source": "I7 合成資源表 hours",
+              "resource": "time"
+            },
+            {
+              "id": "slots",
+              "coefficients": [
+                1,
+                1,
+                1
+              ],
+              "relation": "le",
+              "rhs": 2,
+              "unit": "slot",
+              "source": "I7 合成資源表 slots",
+              "resource": "capacity"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

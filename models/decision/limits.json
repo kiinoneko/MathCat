@@ -1,0 +1,245 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "資源上限の推定誤差が属性選択を変えるか調べる。",
+  "source": "models/attributes/weights.json baseline と models/uncertainty/readings.json sample。",
+  "assumptions": "架空の符号付き変位を y の1単位につき9 m と仮定。",
+  "uncertainty": "Hの独立正規標本。測定誤差は未知。",
+  "model": {
+    "domain": "choices",
+    "variables": [
+      {
+        "id": "x",
+        "meaning": "第一指標",
+        "unit": "1",
+        "lower": null,
+        "upper": null
+      },
+      {
+        "id": "y",
+        "meaning": "第二指標",
+        "unit": "1",
+        "lower": null,
+        "upper": null
+      }
+    ],
+    "objectives": [
+      {
+        "id": "quality",
+        "unit": "1",
+        "sense": "max",
+        "linear": [
+          1,
+          1
+        ],
+        "scale": 1,
+        "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+        "weight": 1
+      },
+      {
+        "id": "usage",
+        "unit": "1",
+        "sense": "min",
+        "linear": [
+          1,
+          0
+        ],
+        "scale": 1,
+        "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+        "weight": 1
+      }
+    ],
+    "choices": [
+      {
+        "id": "p1",
+        "source": "E first p1",
+        "values": [
+          -1,
+          -1
+        ]
+      },
+      {
+        "id": "p2",
+        "source": "E first p2",
+        "values": [
+          -1,
+          1
+        ]
+      },
+      {
+        "id": "p3",
+        "source": "E first p3",
+        "values": [
+          1,
+          -1
+        ]
+      },
+      {
+        "id": "p4",
+        "source": "E first p4",
+        "values": [
+          1,
+          1
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "length",
+        "coefficients": [
+          0,
+          9
+        ],
+        "relation": "le",
+        "rhs": 10,
+        "unit": "m",
+        "source": "I7 合成資源表 length",
+        "resource": "capacity"
+      }
+    ]
+  },
+  "connections": {
+    "attributes": {
+      "schema_version": "0.1.0",
+      "run_id": "first",
+      "purpose": "同じ対象で属性重みだけを変える。",
+      "population": "同じ方法で記述した架空の対象群",
+      "basis": "simulated",
+      "time": {
+        "value": 0,
+        "unit": "step"
+      },
+      "attributes": [
+        {
+          "key": "x",
+          "meaning": "第一指標",
+          "unit": "1",
+          "scale": "interval",
+          "weight": 9,
+          "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "属性 x"
+          }
+        },
+        {
+          "key": "y",
+          "meaning": "第二指標",
+          "unit": "1",
+          "scale": "interval",
+          "weight": 1,
+          "weight_reason": "等重みの検算用仮定。",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "属性 y"
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": "p1",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "行 1"
+          },
+          "values": {
+            "x": -1,
+            "y": -1
+          }
+        },
+        {
+          "id": "p2",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "行 2"
+          },
+          "values": {
+            "x": -1,
+            "y": 1
+          }
+        },
+        {
+          "id": "p3",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "行 3"
+          },
+          "values": {
+            "x": 1,
+            "y": -1
+          }
+        },
+        {
+          "id": "p4",
+          "source": {
+            "title": "第005-E号の架空データ first",
+            "locator": "行 4"
+          },
+          "values": {
+            "x": 1,
+            "y": 1
+          }
+        }
+      ],
+      "settings": {
+        "missing": "complete_cases",
+        "components": 1,
+        "k": 2,
+        "seed": 17,
+        "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+      }
+    },
+    "interval": {
+      "sample": {
+        "population": "架空の同条件反復試行",
+        "unit": "m",
+        "conditions": "各試行1記録、観測機器と抽出条件を固定",
+        "source": "H7 / normal",
+        "basis": "simulated",
+        "design": "iid",
+        "bias": "assumed_absent",
+        "missing": "mcar",
+        "measurement": {
+          "sd": null,
+          "reason": "記録値の分布を扱い、機器の誤差は不明。"
+        },
+        "reason": "仮想の独立正規標本で1行を値に関係なく欠測とした。",
+        "model": "normal",
+        "confidence": 0.95,
+        "rows": [
+          {
+            "id": "r0",
+            "value": 8,
+            "source": "H7 / normal / 0"
+          },
+          {
+            "id": "r1",
+            "value": 9,
+            "source": "H7 / normal / 1"
+          },
+          {
+            "id": "r2",
+            "value": 10,
+            "source": "H7 / normal / 2"
+          },
+          {
+            "id": "r3",
+            "value": null,
+            "source": "H7 / normal / 3"
+          },
+          {
+            "id": "r4",
+            "value": 11,
+            "source": "H7 / normal / 4"
+          },
+          {
+            "id": "r5",
+            "value": 12,
+            "source": "H7 / normal / 5"
+          }
+        ]
+      },
+      "constraint": "length"
+    },
+    "reason": "Eの全行を候補に、Hの平均と信頼区間を上限の仮定に使う。"
+  }
+}

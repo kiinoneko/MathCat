@@ -41,3 +41,24 @@ connections.reason に対応付けの根拠を記す。既存の各入力規格�
 - F は基準の2目的、評価点1〜32件を PNG 化。目的原値、非劣点、選択点と制約ごとの違反・境界・余裕を区別する。Box は変数上下限の集約で違反優先。連続前線だけを線で結び、整数や候補間は補間しない。図の番号は候補順、重複位置・詳細な単位や余裕は数値出力で確認する。
 - G は I4 の allocation を用いる。
 - H interval.sample の標本から標準誤差と信頼区間を計算し、同じ単位の制約 constraint の右辺を下端・上端に置換した有限問題を基準と比較。測定誤差の記録も残す。得点があれば3条件で最悪時評価を行う。信頼水準は案の成功確率ではなく、測定誤差が不明なら補わない。
+
+## I7　実行・照合
+
+リポジトリ直下、requirements-visual.txt の環境で実行する。入力は標準入力、結果は標準出力。未対応の形式・入力不備は終了値2。判定結果は [出力正本](../../interfaces/decision-result.schema.json) の solution を読む。実行不能、非有界、証明不足はそれぞれ infeasible、unbounded、undetermined。feasible の null は実行可能性も未判定。global_guaranteed は記載したモデルで得点又は流量の大域最適性を確認できたときだけ true。pareto_complete は配点なしで前線を確定した場合。合理的な目的選択や実証の成否は別に検討する。
+
+```sh
+python -m implementations.decision < models/decision/portfolio.json
+python -m implementations.decision csv < models/decision/limits.json > limits.csv
+python -m implementations.decision png < models/decision/portfolio.json > portfolio.png
+python -m unittest discover -s tests -p 'test_decision_*.py'
+python -m verification.replay_005_I --write /tmp/decision-new
+```
+
+JSON は依頼全体とその SHA-256 を保持し、有理数の計算結果を文字列で表す。CSV は F と共通の JSON Pointer・型・値。PNG は基準ケースの図で、ResultSHA256 に全結果のダイジェストを持つ。照合用の出力先は新規ディレクトリを指定する。
+
+| 入力 | 検算できる内容 |
+|---|---|
+| [portfolio.json](portfolio.json) | 3変数8通りのうち基準で5通り実行可能、非劣4通り。a と b の組 i6 が基準得点 −6、最悪時 −4。 |
+| [surface.json](surface.json) | (u−1)²+2(v−2)² の一意な最小点 (1,2)。初期値22、時刻1で u の上限制約が活性化する。 |
+| [limits.json](limits.json) | 同率 p2・p4。平均の信頼区間下端を上限にすると両案が実行不能になり、共通集合では p1・p3 が同率。 |
+| [flow.json](flow.json) | s と a を始点側に置くカットの容量は 2+1+2=5 kg。実際の流量と一致。 |
