@@ -38,6 +38,15 @@ def search(query):
             if all(term in (key+" "+v["title"]+" "+str(v["conditions"])).casefold() for term in terms)}
 
 
+def guide(intent):
+    book = read(ROOT/"operations/integration.json")
+    if intent not in book["intents"]:
+        raise ValueError("unknown intent, use --search for candidates")
+    choice = book["intents"][intent]
+    spec = read(PATH)["functions"][choice["function"]]
+    return dict(choice,contract=spec,procedure=book["procedure"])
+
+
 def model(data):
     validate_model(data)
     return dict(id=data["id"],description_valid=True,calculated=False)
@@ -88,7 +97,7 @@ def run(job):
     functions = read(PATH)["functions"]
     metadata = {k:resolve(step,functions) for k,step in steps.items()}
     order, parents = schedule(steps)
-    records, calls = {}, 0
+    records, calls, completed = {}, 0, {}
     for key in order:
         step, meta = steps[key], metadata[key]
         name, data = step["function"],deepcopy(step["input"])
@@ -110,10 +119,6 @@ def run(job):
             if feasible != test["feasible"]:
                 rec.update(status="skipped",reason="condition false")
                 continue
-        if calls >= job["max_calls"]:
-            rec.update(status="blocked",reason="call budget exhausted")
-            continue
-        calls += 1
         try:
             rec["transfers"] = []
             for link in step.get("transfers",[]):
@@ -121,10 +126,22 @@ def run(job):
                 transfer(data,link,parent)
                 rec["transfers"].append(dict(link,source_sha256=parent["result_sha256"]))
             rec["input_sha256"] = digest(data)
+            identity = (name,step["version"],rec["input_sha256"])
+            if identity in completed:
+                prior = completed[identity]
+                rec.update(status="ok",reused_from=prior,result=deepcopy(records[prior]["result"]),
+                           result_sha256=records[prior]["result_sha256"])
+                continue
+            if calls >= job["max_calls"]:
+                rec.update(status="blocked",reason="call budget exhausted")
+                continue
+            calls += 1
             status,value = invoke(name,data,meta)
             if len(json.dumps(value,ensure_ascii=False).encode()) > 8*MAX_BYTES:
                 raise ValueError("step result exceeds byte limit")
             rec.update(status=status,result=value,result_sha256=digest(value))
+            if status == "ok":
+                completed[identity] = key
             if status == "failed":
                 rec["reason"] = "native execution failed"
         except ERRORS as exc:
