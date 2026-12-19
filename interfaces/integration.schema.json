@@ -20,9 +20,25 @@
   "$defs":{
     "key":{"type":"string","pattern":"^[a-z][a-z0-9_]*$","not":{"pattern":"[^a-z0-9_]"},"maxLength":48},
     "text":{"type":"string","pattern":"\\S","maxLength":256},
+    "transfer":{
+      "type":"object","additionalProperties":false,"required":["from","port","reason"],
+      "properties":{
+        "from":{"$ref":"#/$defs/key"},"reason":{"$ref":"#/$defs/text"},
+        "port":{"enum":["plot","capacity","choices","mean","low","high"]},
+        "constraint":{"$ref":"#/$defs/key"}
+      },
+      "if":{"properties":{"port":{"enum":["mean","low","high"]}}},
+      "then":{"required":["constraint"]},"else":{"not":{"required":["constraint"]}}
+    },
     "step":{
       "type":"object","additionalProperties":false,"required":["function","version","input"],
       "properties":{
+        "after":{"type":"array","uniqueItems":true,"maxItems":7,"items":{"$ref":"#/$defs/key"}},
+        "transfers":{"type":"array","minItems":1,"maxItems":8,"items":{"$ref":"#/$defs/transfer"}},
+        "when":{
+          "type":"object","additionalProperties":false,"required":["from","feasible"],
+          "properties":{"from":{"$ref":"#/$defs/key"},"feasible":{"type":"boolean"}}
+        },
         "function":{"$ref":"#/$defs/text"},"version":{"const":"0.1.0"},
         "input":{"type":"object","required":["schema_version"],"properties":{"schema_version":{"const":"0.1.0"}}}
       }

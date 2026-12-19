@@ -20,8 +20,9 @@ from ..uncertainty.analysis import run as uncertainty
 from ..visualization.plots import compile_plot
 from . import VERSION
 from .catalog import PATH
+from .plan import schedule, transfer
 
-ERRORS = (ValidationError, ValueError, TypeError, LookupError, ArithmeticError, RuntimeError, OSError)
+ERRORS = (ValidationError, ValueError, TypeError, AttributeError, LookupError, ArithmeticError, RuntimeError, OSError)
 
 
 def parse(raw):
@@ -86,7 +87,7 @@ def run(job):
     steps = job["steps"]
     functions = read(PATH)["functions"]
     metadata = {k:resolve(step,functions) for k,step in steps.items()}
-    order = sorted(steps)
+    order, parents = schedule(steps)
     records, calls = {}, 0
     for key in order:
         step, meta = steps[key], metadata[key]
@@ -95,12 +96,34 @@ def run(job):
         rec = records[key] = dict(function=name,version=step["version"],verification=ref,
                                   verification_sha256=sha256((ROOT/ref).read_bytes()).hexdigest(),
                                   input_sha256=digest(data))
+        rec["parents"] = parents[key]
+        unavailable = [k for k in parents[key] if records[k]["status"] != "ok"]
+        if unavailable:
+            rec.update(status="blocked",reason="dependency unavailable",blocked_by=unavailable)
+            continue
+        if "when" in step:
+            test = step["when"]
+            feasible = records[test["from"]]["result"]["solution"]["feasible"]
+            if feasible is None:
+                rec.update(status="blocked",reason="feasibility undetermined")
+                continue
+            if feasible != test["feasible"]:
+                rec.update(status="skipped",reason="condition false")
+                continue
         if calls >= job["max_calls"]:
             rec.update(status="blocked",reason="call budget exhausted")
             continue
         calls += 1
         try:
+            rec["transfers"] = []
+            for link in step.get("transfers",[]):
+                parent = records[link["from"]]
+                transfer(data,link,parent)
+                rec["transfers"].append(dict(link,source_sha256=parent["result_sha256"]))
+            rec["input_sha256"] = digest(data)
             status,value = invoke(name,data,meta)
+            if len(json.dumps(value,ensure_ascii=False).encode()) > 8*MAX_BYTES:
+                raise ValueError("step result exceeds byte limit")
             rec.update(status=status,result=value,result_sha256=digest(value))
             if status == "failed":
                 rec["reason"] = "native execution failed"
