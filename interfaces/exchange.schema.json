@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"MathCat exchange v0.1.0",
+  "type":"object","additionalProperties":false,
+  "required":["provider","contract_version","sha256"],
+  "properties":{
+    "provider":{"const":"MathCat"},"contract_version":{"const":"0.1.0"},
+    "sha256":{"$ref":"#/$defs/hash"},
+    "request_sha256":{"$ref":"#/$defs/hash"},
+    "requirements":{"type":"object","minProperties":1,"maxProperties":8,"additionalProperties":{"const":"0.1.0"}},
+    "lineage":{
+      "type":"object","required":["raw","raw_sha256","mapping"],"additionalProperties":false,
+      "properties":{
+        "raw":{"type":"object","minProperties":1},"raw_sha256":{"$ref":"#/$defs/hash"},
+        "mapping":{"type":"object","minProperties":1,"maxProperties":8,
+                   "additionalProperties":{"type":"string","maxLength":256,"pattern":"\\S"}}
+      }
+    },
+    "job":{"type":"object"},"report":{"type":"object"}
+  },
+  "oneOf":[
+    {"required":["requirements","lineage","job"],"not":{"anyOf":[{"required":["report"]},{"required":["request_sha256"]}]}},
+    {"required":["request_sha256","report"],"not":{"anyOf":[{"required":["requirements"]},{"required":["lineage"]},{"required":["job"]}]}}
+  ],
+  "$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"}}
+}
