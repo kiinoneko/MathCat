@@ -71,7 +71,13 @@ def invoke(name, data, meta):
     if name.startswith("method."):
         if name != "method."+data["method"]:
             raise ValueError("method identity mismatch")
+        # Validate the original request before B's arithmetic budget checks.
         argument_limits(data["data"])
+        if data["method"] == "markov":
+            matrix = data["data"].get("transition")
+            if (not isinstance(matrix,list) or any(not isinstance(row,list) or
+                    any(type(v) not in (int,float) for v in row) for row in matrix)):
+                raise ValueError("numeric transition matrix required")
         operation_limits(data["method"],data["data"])
         result = service.handle(data)
         if result["status"] != "ok":
@@ -104,7 +110,7 @@ def run(job):
         ref = meta["verification"]
         rec = records[key] = dict(function=name,version=step["version"],verification=ref,
                                   verification_sha256=sha256((ROOT/ref).read_bytes()).hexdigest(),
-                                  input_sha256=digest(data))
+                                  input_sha256=digest(data),called=False)
         rec["parents"] = parents[key]
         unavailable = [k for k in parents[key] if records[k]["status"] != "ok"]
         if unavailable:
@@ -136,6 +142,7 @@ def run(job):
                 rec.update(status="blocked",reason="call budget exhausted")
                 continue
             calls += 1
+            rec["called"] = True
             status,value = invoke(name,data,meta)
             if len(json.dumps(value,ensure_ascii=False).encode()) > 8*MAX_BYTES:
                 raise ValueError("step result exceeds byte limit")

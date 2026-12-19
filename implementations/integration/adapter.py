@@ -1,4 +1,5 @@
 """Offline consumer/provider example. Locators and raw fields are inert JSON."""
+from copy import deepcopy
 import argparse
 from hashlib import sha256
 import json
@@ -11,7 +12,7 @@ from ..service import strict_loads
 from . import VERSION
 from .catalog import PATH
 from .engine import ERRORS, parse, resolve, run
-from .plan import schedule
+from .plan import schedule, transfer
 
 
 def packet(**fields):
@@ -67,7 +68,11 @@ def check(request,response):
             or any(job[k] != report[k] for k in ("id","source","purpose"))):
         raise ValueError("response does not match request")
     functions = read(PATH)["functions"]
-    for key,step in job["steps"].items():
+    if sum(item["called"] for item in report["steps"].values()) != report["calls"]:
+        raise ValueError("incorrect call count")
+    sources = {}
+    for key in order:
+        step = job["steps"][key]
         item = report["steps"][key]
         meta = resolve(step,functions)
         ref = meta["verification"]
@@ -75,6 +80,29 @@ def check(request,response):
                 or item.get("parents") != parents[key] or item["verification"] != ref
                 or item["verification_sha256"] != sha256((ROOT/ref).read_bytes()).hexdigest()):
             raise ValueError("step or evidence mismatch")
+        if item["status"] in ("ok","partial"):
+            data = deepcopy(step["input"])
+            history = []
+            if any(report["steps"][p]["status"] != "ok" for p in parents[key]):
+                raise ValueError("result from unavailable dependency")
+            if "when" in step:
+                condition = step["when"]
+                actual = report["steps"][condition["from"]]["result"]["solution"]["feasible"]
+                if actual != condition["feasible"]:
+                    raise ValueError("condition did not pass")
+            for link in step.get("transfers",[]):
+                parent = report["steps"][link["from"]]
+                transfer(data,link,parent)
+                history.append(dict(link,source_sha256=parent["result_sha256"]))
+            if history != item.get("transfers") or digest(data) != item["input_sha256"]:
+                raise ValueError("input or transfer mismatch")
+            identity = (item["function"],item["version"],item["input_sha256"])
+            if not item["called"]:
+                expected = sources.get(identity)
+                if expected is None or expected != (item.get("reused_from"),item["result_sha256"]):
+                    raise ValueError("unverified reuse")
+            elif item["status"]=="ok":
+                sources[identity] = (key,item["result_sha256"])
         if "result" in item:
             if item.get("result_sha256") != digest(item["result"]):
                 raise ValueError("result checksum mismatch")
