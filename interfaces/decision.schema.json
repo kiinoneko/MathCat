@@ -4,8 +4,19 @@
   "type":"object","additionalProperties":false,
   "required":["schema_version","purpose","source","assumptions","uncertainty"],
   "oneOf":[{"required":["model"]},{"required":["allocation"]}],
-  "dependentRequired":{"scenarios":["model"]},
+  "dependentRequired":{"scenarios":["model"],"connections":["model"]},
   "properties":{
+    "connections":{
+      "type":"object","additionalProperties":false,"minProperties":2,"required":["reason"],
+      "properties":{
+        "reason":{"$ref":"#/$defs/text"},
+        "terrain":{"type":"object"},"evolution":{"type":"object"},"attributes":{"type":"object"},
+        "interval":{
+          "type":"object","additionalProperties":false,"required":["sample","constraint"],
+          "properties":{"sample":{"type":"object"},"constraint":{"$ref":"#/$defs/key"}}
+        }
+      }
+    },
     "scenarios":{
       "type":"object","additionalProperties":false,"required":["robust","cases"],
       "properties":{
