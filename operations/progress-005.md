@@ -4,7 +4,8 @@
 
 ## 現在地
 
-- **005-A〜I の指定範囲を完了**。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜J の実装・検査資料を登録**。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- J の検査確定点は a09838729df9e0d2177e466df9a79fd11cdffaef。[統合利用ガイド](../interfaces/integration.md)・[統合検証目録](../verification/catalog-005-J.json)・[第006号への引継書](handover-006.md)。
 - I の検査確定点は 90f74e1bdeb5b54ea4b5149a780a5127945668c5。[参照4例・図](../models/decision/README.md)・[検証目録](../verification/catalog-005-I.json)。
 - H の検査確定点は 38afd9c4620f00d9063f8db1ed2ef70213f794d4。[参照例・図](../models/uncertainty/README.md)・[検証目録](../verification/catalog-005-H.json)。
 - G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
@@ -22,7 +23,7 @@
 | 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
 | 005-H | 統計・不確実性評価 | [指定範囲完了](../models/uncertainty/README.md) |
 | 005-I | 多目的最適化・制約付き意思決定 | [指定範囲完了](../models/decision/README.md) |
-| 005-J | 統合検査・外部連携・報告・PR | 進行中 |
+| 005-J | 統合検査・外部連携・報告・PR | 資料登録・PR照合先は末尾 |
 
 ## 005-A の記録
 
@@ -588,3 +589,19 @@ Bの4工程と打切りを再利用。循環・未定義・上書き・単位違
 ### J7　A〜Iの保存証跡と交換契約・複合実行の再現性を統合検査
 
 A〜Iの各登録コミットから9目録・延べ348ファイルを照合。4依頼の全応答、数値・CSV各4点と画像5点を同一環境で各2回比較。転送後の入力・再利用・呼出数の整合検査を追加。J累計30件合格。全件回帰の対象SHAは本コミットで固定する。
+
+### J8　最終資料とPR
+
+| 工程 | コミット | GitHub Actions |
+|---|---|---|
+| J1 | [7becf0a7e1](https://github.com/kiinoneko/MathCat/commit/7becf0a7e1b57c8ed5fd6975f48a4347c324de96) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50454468442) |
+| J2 | [fa90edc30c](https://github.com/kiinoneko/MathCat/commit/fa90edc30c5b7ae05d0720143d280165f1c1ae44) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50454593124) |
+| J3 | [6292c5f9e5](https://github.com/kiinoneko/MathCat/commit/6292c5f9e506f6977c7ddf9912841c8d9696834a) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50454739109) |
+| J4 | [7ffc24c3d8](https://github.com/kiinoneko/MathCat/commit/7ffc24c3d850ef4ca236e7702ce2cfc3e6331bfb) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50454887826) |
+| J5 | [abf9061a4c](https://github.com/kiinoneko/MathCat/commit/abf9061a4c19c32efd2964297cbe760652c242b0) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50454996767) |
+| J6 | [31bb25e9fd](https://github.com/kiinoneko/MathCat/commit/31bb25e9fde0e2ea4afbbae80eaa7ebbed81559e) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50455180039) |
+| J7 | [a09838729d](https://github.com/kiinoneko/MathCat/commit/a09838729df9e0d2177e466df9a79fd11cdffaef) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50455381937) |
+
+J7 の未変更ツリーで既存373件、追加30件の計403件合格。登録庫39件と表示・索引、計算対応23件、接続26操作の整合を確認した。A〜Iの9目録・延べ348ファイルを各保存時点で照合。架空4例を各2回実行し、全応答、JSON・CSV各4点と画像5点が一致。環境識別値を含む3画像は同一環境内で比較し、保存出力は10点とした。
+
+[総合機能目録](../interfaces/capabilities.json)・[統合検証目録](../verification/catalog-005-J.json)・[数値出力](../verification/integration-005-J/)・[利用ガイド](../interfaces/integration.md)・[交換仕様](../interfaces/exchange.md)・[課題](issues.md)・[引継書](handover-006.md)を登録。J8自身のコミットとCIは[履歴](https://github.com/kiinoneko/MathCat/commits/directive-005/)と[Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005)で照合する。J8の両CI合格後に[main向けPR](https://github.com/kiinoneko/MathCat/pulls?q=is%3Apr+head%3Adirective-005+base%3Amain)を作成する。mainへの統合は別途承認を要する。第006号は未着手。

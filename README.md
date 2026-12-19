@@ -14,6 +14,19 @@
 
 **第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)・[分布と地形の可視化](models/visualization.md)・[ネットワーク複合分析](models/network/README.md)・[統計と不確実性の評価](models/uncertainty/README.md)・[多目的最適化と資源配分](models/decision/README.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
 
+## 統合利用
+
+[利用ガイド](interfaces/integration.md)・[機能目録](interfaces/capabilities.json)・[外部交換仕様](interfaces/exchange.md)・[架空の4分野で試す](models/integration/README.md)・[統合検証目録](verification/catalog-005-J.json)
+
+Python 3.11 / 3.12 と requirements-visual.txt の環境で、目的から利用できる機能と必要な入力を確認できます。外部接続は標準入出力で JSON を交換するローカル参照実装です。
+
+```sh
+python -m implementations.integration --guide 配分
+python -m implementations.integration --search 経路
+python -m implementations.integration.catalog --check
+python -m verification.replay_005_J
+```
+
 ## 数学の手法を探す
 
 [目的・分野から探す](knowledge/index.md)　[知識のつながりをたどる](knowledge/relations.md)

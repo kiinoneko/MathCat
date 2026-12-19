@@ -19,3 +19,11 @@ python -c 'import json, os; print(json.dumps({k:json.load(open(os.path.join(os.e
 ```
 
 [交換規格と役割分担](../../interfaces/exchange.md)を参照。実行結果には提供側の環境情報が含まれる。JSON出力をリポジトリ内に作ると未追跡の作業ファイルになるため、証跡採取時は別の作業ディレクトリを指定する。
+
+## 保存出力
+
+[数値抜粋・CSV](../../verification/integration-005-J/)には、各依頼のハッシュと比較に使った原単位の値を保存した。全応答は上の手順で再生成できる。下図の番号は候補列又は描画用の配置に対応する。
+
+![架空の事業選択と制約別の余裕](public.png)
+
+![輸送網の確認済み有向辺と隣接行列](transport.png)

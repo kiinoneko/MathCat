@@ -169,6 +169,17 @@ python -m unittest discover -s tests -v
 
 既存333件と追加40件。手元の描画環境が異なる場合は通常の再生で画像差を分離する。各号の目録には進捗台帳など更新対象も含まれるため、過去の目録は当時の資料登録コミットで照合する。比較は明示された目的・制約・ケースに限り、局所探索だけで大域性を主張しない。配点の妥当性、現実の最善策、因果、実証や外部査読は未判定。
 
+## 第005-J号　総合機能統合とローカル交換
+
+- [利用ガイド](../interfaces/integration.md)・[交換仕様](../interfaces/exchange.md)・[運用手順](integration.json)・[4分野の入力](../models/integration/README.md)・[統合検証目録](../verification/catalog-005-J.json)
+- 検査確定点 a09838729df9e0d2177e466df9a79fd11cdffaef。再現には Python 3.12 と requirements-visual.txt を使用。通常の再生は数値出力と登録済みファイルを照合し、画像の実行環境差を報告する。--strict-images は保存画像2点の一致も要求する。--history は A〜I の履歴を含む Git クローンが必要。全応答と環境依存の3図は同一実行環境で2回照合する。
+
+```sh
+python -m implementations.integration.catalog --check
+python -m unittest discover -s tests -v
+python -m verification.replay_005_J --history --strict-images
+```
+
 ## 再開地点
 
-第005-I号の指定範囲まで完了。J号は未着手。新たな指令を待つ。再開時は[進捗台帳](progress-005.md)、ブランチ先頭、作業差分、退避、最終資料登録分を含むActionsの両ジョブを確認する。PR作成とmainへの統合は実施していない。
+[台帳](progress-005.md)で最終資料のSHAと両CIを確認し、PRが未作成なら既存PRを照合してから作成する。作成済みならPRの検査結果とレビュー状態を確認する。mainへの統合は別途承認を待つ。[次号への引継書](handover-006.md)は登録のみ。次号の実施は新指令を待つ。

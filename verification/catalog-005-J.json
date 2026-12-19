@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-19",
+  "branch": "directive-005",
+  "base_sha": "cbafccff4651e1abc556773df43c98288d0dc9cc",
+  "tested_sha": "a09838729df9e0d2177e466df9a79fd11cdffaef",
+  "scope": "第005-J号。A〜Iの目録・共通実行・ローカル交換契約・運用・分野横断検証。",
+  "result": "pass",
+  "reviewer": "Codex（実装担当による検算）",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "external_repository_modified": false,
+  "inventory": {
+    "knowledge": 39,
+    "methods": 23,
+    "modules": 9,
+    "operations": 26
+  },
+  "tests": {
+    "prior": 373,
+    "added": 30,
+    "total": 403,
+    "seconds": 112.311,
+    "by_module": {
+      "inventory": 3,
+      "api": 5,
+      "plan": 6,
+      "exchange": 5,
+      "operations": 3,
+      "examples": 4,
+      "regression": 4
+    }
+  },
+  "ci": {
+    "J1": {
+      "sha": "7becf0a7e1b57c8ed5fd6975f48a4347c324de96",
+      "run": 50454468442,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155679830611
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155679830856
+        ]
+      ]
+    },
+    "J2": {
+      "sha": "fa90edc30c5b7ae05d0720143d280165f1c1ae44",
+      "run": 50454593124,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155680225366
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155680225590
+        ]
+      ]
+    },
+    "J3": {
+      "sha": "6292c5f9e506f6977c7ddf9912841c8d9696834a",
+      "run": 50454739109,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155680649704
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155680649973
+        ]
+      ]
+    },
+    "J4": {
+      "sha": "7ffc24c3d850ef4ca236e7702ce2cfc3e6331bfb",
+      "run": 50454887826,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155681111288
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155681111531
+        ]
+      ]
+    },
+    "J5": {
+      "sha": "abf9061a4c19c32efd2964297cbe760652c242b0",
+      "run": 50454996767,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155681457759
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155681458013
+        ]
+      ]
+    },
+    "J6": {
+      "sha": "31bb25e9fde0e2ea4afbbae80eaa7ebbed81559e",
+      "run": 50455180039,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155682018477
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155682018609
+        ]
+      ]
+    },
+    "J7": {
+      "sha": "a09838729df9e0d2177e466df9a79fd11cdffaef",
+      "run": 50455381937,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155682658954
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155682659262
+        ]
+      ]
+    }
+  },
+  "ci_scope": "J1〜J7の各pushで両環境合格。目録を含むJ8のCI、PRとその検査はGitHub上で照合。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "python -m implementations.integration.catalog --check",
+    "python -m verification.replay_005_J --write /tmp/j7-final --history",
+    "python -m verification.replay_005_J --history --strict-images"
+  ],
+  "checks": [
+    "機能目録と登録庫の再生成一致、理論専用16件の除外、依存関係の検査",
+    "Bの型契約と部分失敗、Jの未定義・循環拒否、分岐、最大8工程・重複再利用と呼出回数の整合",
+    "交換契約の正常系、版違い・未知機能・余分な指示・原記録・出典・転送・証跡・応答不一致を検査",
+    "A〜Iは当時の目録と延べ348件のファイルのSHA-256を比較。旧版の全計算を再実行したとの主張はしない",
+    "同一環境で架空4依頼の全応答、数値抜粋・CSV各4件とPNG5件を各2回比較。初期値22と5時点、平均10 mと選択変化、最悪時得点−4、4分と5 kg"
+  ],
+  "references": [
+    "models/integration/science.json",
+    "models/integration/industry.json",
+    "models/integration/public.json",
+    "models/integration/transport.json"
+  ],
+  "limitations": [
+    "手法の前提条件と上限を維持。実行時間や最大メモリは未保証。",
+    "実証、形式証明、独立査読、外部実環境への導入は対象外。",
+    "原典の意味、権限、変換根拠、署名、認証は照合範囲外。MC-ISSUE-037〜039。"
+  ],
+  "environment": {
+    "commit_sha": "a09838729df9e0d2177e466df9a79fd11cdffaef",
+    "dirty": false,
+    "source_sha256": "13e6b83cd61b7974057dd904dac957a9ac5aee4d3df76e77e31a152ce249248c",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    }
+  },
+  "render_packages": {
+    "matplotlib": "3.10.8",
+    "contourpy": "1.3.3",
+    "pillow": "13.0.0"
+  },
+  "history": {
+    "A": {
+      "sha": "9c5525e458eb2257b797660a3151a918100e11fb",
+      "files": 8
+    },
+    "B": {
+      "sha": "aae32418aba7e81ee71e70aef495a76edd83c3f5",
+      "files": 19
+    },
+    "C": {
+      "sha": "804124f29b9971639fe72566fc383b3f6f019eea",
+      "files": 39
+    },
+    "D": {
+      "sha": "f71f0a21a6893dff9a62cafbab3dc1d2b4b33287",
+      "files": 36
+    },
+    "E": {
+      "sha": "061a88015ef8a715dfd0797c880fe6a962172c5e",
+      "files": 33
+    },
+    "F": {
+      "sha": "e6676ac57ba2a09ee82be4244204fe069ba52f94",
+      "files": 60
+    },
+    "G": {
+      "sha": "fe140de39de74139ebbfec527a473f7227eb51dc",
+      "files": 40
+    },
+    "H": {
+      "sha": "8b55afa854c172ff83a25349da58cc3941c62409",
+      "files": 53
+    },
+    "I": {
+      "sha": "cbafccff4651e1abc556773df43c98288d0dc9cc",
+      "files": 60
+    }
+  },
+  "outputs": {
+    "science.json": "37aecc0bf49cec7cf8973af170a3379925504f1214635d4e9ae12a24563cb583",
+    "science.csv": "89b437fe225f3f4d0ba5cb83c2f7e2bcc30a1fd8e7369b01211f537d34142f04",
+    "industry.json": "c6cd98e9e6911df19e4cfcac19e1bd3ddf7c7c1993da0eb783c3f406bb5ef5b7",
+    "industry.csv": "56d6bc5661b3a0821cae58323b07a4cf59665c46c1efae374290d67b1a3902bd",
+    "public.json": "6567dd5f00e2ab88d67b41efc775a1cbbb9af9a998ed2fedf745f107092538ed",
+    "public.csv": "4c1ae708d97600cf8a27c5f1c5bf786eb697cb2d76c8d13727aac0bf37b9f5a7",
+    "public.png": "647ef07c22f8d65412a3d2755e86ea525d4bb0620fd12bca0e877d6a8fc7fe49",
+    "transport.json": "9f135f4c53dac287c496648ed6bcee98042641e93548b3cf985cf716e882f1c5",
+    "transport.csv": "61d4735c0b3cd6aa3f06304aa87a96cd7bd65674a74d52ef73d6ffd0e929e08a",
+    "transport.png": "3f622099a425fa5a3acc653ec0bfc86692e5dadc1c771bfa36b5eece805925c5"
+  },
+  "runtime_checks": {
+    "science": {
+      "response": "d621144f19d3ad77721c759386542ea21e0fdbfa9419e5ebb6bef9adc881b7d7",
+      "plots": {
+        "surface": "d2a8813401b0ad10f73ca75031f1667701fcec09b81254cfa042e5e2adeb983f",
+        "trace": "e45bdced2f07357d70543a0ef745325bef14a8fd5eaeda8145fa3bf9765b4d12"
+      }
+    },
+    "industry": {
+      "response": "6bc5248f91978e40cfe175e2860d47c1ec7d4f98bd9a0e409983d4241393baef",
+      "plots": {
+        "nominal": "ec9e426ad72af31c97c348359d0d865bc2ea8830b328e7d3d89c5be9a06f77f4"
+      }
+    },
+    "public": {
+      "response": "b4ce30d2fa382ef3e46c3f1fb20b96bbbf40ff0b3078bddc01a9dd1bfd1b6992",
+      "plots": {}
+    },
+    "transport": {
+      "response": "fb6a697f74d565bcc65458aa87fb71b1d38bfc4029ba9cbfc59cee69e8088d30",
+      "plots": {}
+    }
+  },
+  "runtime_scope": "全応答と3図は実行時コミットや環境がハッシュに影響。J7の環境での記録を残し、各環境内で2回照合。",
+  "hash_scope": "J号の変更全件（本目録を除く）と主な再利用ファイル。J8の資料登録時点。",
+  "sha256": {
+    ".github/workflows/verify.yml": "455acca1e7410e2c5f6ff749e31ec93d1c567d02b151bb773d73f5acfafdc392",
+    "AGENTS.md": "6242dfa402a53049356625e88dc64e173e984dab90b4835559c6f8a42b270205",
+    "README.md": "02740041f98b6db18ffc95b22884fc8c7b25e384e7f4b99739601ed20beaf5cd",
+    "governance/composite-model.schema.json": "3caa5e39218d548754a57bde43f71940f0a2e0ed90537fd9bc29f157e545982a",
+    "implementations/attributes/output.py": "4d626d32399de6e5be11343c69d0950d5079b03a27f01eb0e2477666285e9583",
+    "implementations/composite_model.py": "c013d0c6a7d1d74cd26a69d1db1e3d76ee34fd7c2064c3e98b0dc3200bf06130",
+    "implementations/decision/analysis.py": "0d37209c74bf29c80b2cc811309a16d00541a1d23afb8dba71c8206e36653ccd",
+    "implementations/evolution/output.py": "9d683e59cbc387050c8e71569ac9762a70e33f5f52c90110e9441cf9915f7185",
+    "implementations/integration/__init__.py": "a1572d6210dd3ad47113ede4e1a188f7ede6dfb785c136f7328cd141ee55b530",
+    "implementations/integration/__main__.py": "157ec9b6ca23e9eccb078a3392f09fb3f96bbe1b487f540b94969aa6523300b7",
+    "implementations/integration/adapter.py": "d5eff560b46743cd50404624d868bd27b11ee06d50186b7ca404c09ab197a272",
+    "implementations/integration/catalog.py": "7a1bec8c59cc970ef81f020b0d1859d22066c126cb3d94b38332f06ac6b52d10",
+    "implementations/integration/engine.py": "daa2cf85dfe4bd968fc4fcd3f86b06017be30b35b3002f76714aaa71c852971e",
+    "implementations/integration/plan.py": "a669393b45fc279f95fb7af7837d6b9167e88f8f684490a7e8581cb4620d73d0",
+    "implementations/network/bridge.py": "d02bd10771c7e89b470a05630c24fe0741afd27be701c1ba29f313757db43d5f",
+    "implementations/network/output.py": "3eb9eda569cab07e854184f0672bffe0942e7879603a19e8c4ce35f65ae53e8b",
+    "implementations/pipeline/contracts.py": "bbf8983269321a6ad4179aec28b0deb057738fefb9e2322a65def0b6c2910f39",
+    "implementations/pipeline/control.py": "7df8b8af3e4f148d29a83c24854c965178687ab1e342d900b755a9f4d3a6e158",
+    "implementations/pipeline/engine.py": "648fabf8be1bf5588bd07592a7191952c9a29abe92107d5c7af2b3f6cca0515c",
+    "implementations/pipeline/history.py": "f521f388648ee81b29ada4d6eaffc14c25e78ddbcab7e0ca3613106ef3272328",
+    "implementations/registry.py": "f1a04812549a11081bb09a95d489129a6222c4d74760fece344f20bec9d48163",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/terrain/analysis.py": "2ebb00b798304f5eb57a8e2019fe843f8dd79b0d6f735af0b5edfdee3a7848ef",
+    "implementations/uncertainty/analysis.py": "f5ba2417f33d41214893c59bf0bb0e9cb6ee92e31161af95e64e1158f94592a0",
+    "implementations/visualization/decision.py": "cd79d3fd0ccd54b11a4d73a7b462bc961e368a9d42b9f2738c7c60103cad90a8",
+    "implementations/visualization/export.py": "137cf01e1c438f325d9ded0411d6d57b8cbf959715769af8b260545703bbe2cb",
+    "implementations/visualization/plots.py": "54946c62c310acaeffd511a754732c505c03e97c0120529c62221d61e6c374ba",
+    "implementations/visualization/style.py": "b526603bda1d031fe19a361effe25caf899009f04e25ff63b6667604d65e2b1a",
+    "interfaces/attributes-job.schema.json": "2bfdf8ed27ea089074bf8367052cceebdc24a5b2d65c8e125a85fb63e072585f",
+    "interfaces/attributes-result.schema.json": "477cb6d2a53fa2d287424060ab994169e02ba5aa4766acfe83ed67df077e6e83",
+    "interfaces/attributes.schema.json": "c75a3f638cc77cc15192ee6a3b436ae991557272aca74fff453c268588b36f23",
+    "interfaces/capabilities.json": "dbc2d517c69ab49cb043c450219cbbb7e1bc41eefafb579e2e9cafeff11b6ba2",
+    "interfaces/decision-result.schema.json": "28307111604e79dde1c20e49feadc03c6a872904a8e73a1addf1e645170730a2",
+    "interfaces/decision.schema.json": "d69a94ef874c67178b64bc0b65575873cacf52f2c49675efa025d368f49e8ff6",
+    "interfaces/evolution-result.schema.json": "a241a99e68b29e79cdd4a6782374e1db79c842c43dbbce9baf5e6c8d6762ab33",
+    "interfaces/evolution.schema.json": "ad3b5febb9483c6cba68cac20a89427d46ecd745b41ef95718dbfce937b66d81",
+    "interfaces/exchange.md": "4108b55dc90359454cd5821473ca62ac139bd3ee173bc6791428f191365f55d7",
+    "interfaces/exchange.schema.json": "2c9d3e94310075e4b04a10774bd74d8a478e7f8d3e8e8424e3d05a3becefc492",
+    "interfaces/integration-result.schema.json": "ba5cd32ecb974af81c6152b521ca89a0e27f9d9cf65844b09a80cc3f894e6ec0",
+    "interfaces/integration.md": "fee66833693c42ebb80e8407e3cda5ff451ac9bbe651f3eb81e50ade2f5d7527",
+    "interfaces/integration.schema.json": "1e16f2a83dcfb39d1fd3e98aaadd0f39bfd7345b98a2bb0ab6c58d69ba5307a4",
+    "interfaces/network-result.schema.json": "f95c019af97edf40f50fb348880484e253faac41b7b02c1bca988d0ccc6d6eb2",
+    "interfaces/network.schema.json": "466becf5a7d17c060f85314c4c06e84a57f58f186b01c30700998b3200c4bef9",
+    "interfaces/pipeline-result.schema.json": "fa2deb914ea0fef64dedd18f114699a070f7d5563177061653a7e0694f4789a3",
+    "interfaces/pipeline.schema.json": "f4b4ab2bdc955aea71be5bf195ea414a735139ed80b29cc1614079c70bef5128",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "interfaces/terrain-result.schema.json": "bd40c938596377e5e2f26a6b7003447103496500e9d11e5feafad5c2d01ea153",
+    "interfaces/terrain-space.schema.json": "e986267d0a6373e6337b0c5b3548bc069049f6a1f75a128e04eb1401eec0f87b",
+    "interfaces/terrain.schema.json": "a56a04d207b744965c8317aed5ee81bf3c1e688869f21f9f8acd0b2d1da1b352",
+    "interfaces/uncertainty-result.schema.json": "2a0ff0794952581a8cedecb80f8b6e834738264035702dabab5a76eb1570f50a",
+    "interfaces/uncertainty.schema.json": "95af343638fc6b6678235e4ee1365c32064bff10bcb35682037ca26294d2499a",
+    "interfaces/visualization-result.schema.json": "15db33a108f490b4664bf5a89c70c6f5f848a283e928f8e58b01abf95cc0131b",
+    "interfaces/visualization.schema.json": "9ddf7838dcaf8a336fb8d025888cb43ca428856024b2adb82ee061003c370868",
+    "models/integration/README.md": "aa280324704e81c8370f12a15e65982abfb2a0cc7c4eb35f528853998f84b6f7",
+    "models/integration/industry.json": "95162efbcf27bd5d8622d058db70ad7a79e479ee12867a2e348be5a29834e592",
+    "models/integration/public.json": "f496ee2532e1498f94b20134f12fb070ec1a80bca10621f02f54d0ff0309ef15",
+    "models/integration/public.png": "647ef07c22f8d65412a3d2755e86ea525d4bb0620fd12bca0e877d6a8fc7fe49",
+    "models/integration/science.json": "b019ff3f469d9e411c1fecb51a9faa245bfdab5a490a4aec8a2f225756224244",
+    "models/integration/transport.json": "270257d428f875923839984fae79b7931ac2f77c27d7cedc56ed8973bd08249c",
+    "models/integration/transport.png": "3f622099a425fa5a3acc653ec0bfc86692e5dadc1c771bfa36b5eece805925c5",
+    "operations/handover-005.md": "2c4e6bd0e3377d8cdbcfae9fe474d880b7aec24a1db0ba16fcef94aeffb1131d",
+    "operations/handover-006.md": "21f1d44d88df69a9e2d76733b72cdac2a13c222b4fc56d272b189accb4d5aebc",
+    "operations/integration.json": "05d85d297292b3e970e56acb9f6e2615c3cb11c96ac17958572f6b09dd14e56b",
+    "operations/issues.md": "8a83cfccf805f0ee5a4478c1eaba7f95125b76ed4cf4cb4dab3e4b6f7369d1bd",
+    "operations/progress-005.md": "9835501bfbc14afac684e7a8001d000c31a6beb3b79c00308cb0ab447559e248",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_integration_api.py": "d30b4c1aaa9650b4efbc190c1ca0c22bb74e15c2348618cc12e7b2b4d4b9c117",
+    "tests/test_integration_examples.py": "1639ead1209d3ec03f2de5cfd2f3953f9194d2ed70c29c20131d3a65f78fb656",
+    "tests/test_integration_exchange.py": "d6491b3c4bbcd748ead86bd8dfabc430ffe36f795156c99ae1d441e00e9c2b88",
+    "tests/test_integration_inventory.py": "04eef89024af4d576ccda8b764a7a68d88c6598e77427116845549637b5d4359",
+    "tests/test_integration_operations.py": "73fe7d90b391c32f931141f475a87c40798695ae530ce8bed8aa1d2a6efdba5c",
+    "tests/test_integration_plan.py": "6ab0bf5fab25e9101b89c215e41920dc661177ee6d87b06b07bffa17aa0645fa",
+    "tests/test_integration_regression.py": "e663bad48cc583949e95bb8a47384fc8010a7199a24d9204f51970f7308655d0",
+    "verification/catalog-005-A.json": "2a08956d5ee03692df9cb3fb41aae5b75c4b308772ed945b7512134e416149bc",
+    "verification/catalog-005-B.json": "e97a63e8e96cec2e06c667e7da0b4311e38f78de7e6d29f11e4281382b637b9d",
+    "verification/catalog-005-C.json": "316c588a9f2752070d964a36cc672024dd387116f7ed36a60b3eacdd66507211",
+    "verification/catalog-005-D.json": "5620c436f534aa1bdc63d1be10a9321f53afe94d3ce7b144a0c239c3b1a8f0c5",
+    "verification/catalog-005-E.json": "c3d61290f160a99b8f6847078cfccc96bd95162971710adcbcb44025e7a5a01b",
+    "verification/catalog-005-F.json": "36d36df266c6a0f42d694291c3a19cb44aa217fc9712b654616dbafbc04f9057",
+    "verification/catalog-005-G.json": "e0eec2baf714aab38019983bd23ce3187ae561f9c69f2fa92e74633afe737d8f",
+    "verification/catalog-005-H.json": "b3811f1befadedd4ef47eddbf40a0c39118bff9545b03089cfb349647fed7308",
+    "verification/catalog-005-I.json": "53caa4c9ac967ea0cbe5aece6d347406c9ec6209d4514e8f4cc2f12598fcf07a",
+    "verification/integration-005-J/industry.csv": "56d6bc5661b3a0821cae58323b07a4cf59665c46c1efae374290d67b1a3902bd",
+    "verification/integration-005-J/industry.json": "c6cd98e9e6911df19e4cfcac19e1bd3ddf7c7c1993da0eb783c3f406bb5ef5b7",
+    "verification/integration-005-J/public.csv": "4c1ae708d97600cf8a27c5f1c5bf786eb697cb2d76c8d13727aac0bf37b9f5a7",
+    "verification/integration-005-J/public.json": "6567dd5f00e2ab88d67b41efc775a1cbbb9af9a998ed2fedf745f107092538ed",
+    "verification/integration-005-J/science.csv": "89b437fe225f3f4d0ba5cb83c2f7e2bcc30a1fd8e7369b01211f537d34142f04",
+    "verification/integration-005-J/science.json": "37aecc0bf49cec7cf8973af170a3379925504f1214635d4e9ae12a24563cb583",
+    "verification/integration-005-J/transport.csv": "61d4735c0b3cd6aa3f06304aa87a96cd7bd65674a74d52ef73d6ffd0e929e08a",
+    "verification/integration-005-J/transport.json": "9f135f4c53dac287c496648ed6bcee98042641e93548b3cf985cf716e882f1c5",
+    "verification/replay_005_J.py": "36056001e269bdd414dc11621077b2bff779c66f5a80c1f5a82999a7cb8d1dfe"
+  }
+}
