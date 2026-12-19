@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "指定仮定の下で解析値と実装を照合する架空例。",
+  "sample": {
+    "population": "架空の同条件反復試行",
+    "unit": "1",
+    "conditions": "各試行1記録、観測機器と抽出条件を固定",
+    "source": "H7 / bernoulli",
+    "basis": "simulated",
+    "design": "iid",
+    "bias": "assumed_absent",
+    "missing": "reject",
+    "measurement": {
+      "sd": null,
+      "reason": "記録値の分布を扱い、機器の誤差は不明。"
+    },
+    "reason": "計算の確認用に母集団からの独立な無作為抽出と指定分布を仮定する。",
+    "model": "bernoulli",
+    "confidence": 0.95,
+    "rows": [
+      {
+        "id": "r0",
+        "value": 1,
+        "source": "H7 / bernoulli / 0"
+      },
+      {
+        "id": "r1",
+        "value": 0,
+        "source": "H7 / bernoulli / 1"
+      },
+      {
+        "id": "r2",
+        "value": 1,
+        "source": "H7 / bernoulli / 2"
+      },
+      {
+        "id": "r3",
+        "value": 1,
+        "source": "H7 / bernoulli / 3"
+      },
+      {
+        "id": "r4",
+        "value": 0,
+        "source": "H7 / bernoulli / 4"
+      },
+      {
+        "id": "r5",
+        "value": 0,
+        "source": "H7 / bernoulli / 5"
+      },
+      {
+        "id": "r6",
+        "value": 1,
+        "source": "H7 / bernoulli / 6"
+      },
+      {
+        "id": "r7",
+        "value": 1,
+        "source": "H7 / bernoulli / 7"
+      },
+      {
+        "id": "r8",
+        "value": 1,
+        "source": "H7 / bernoulli / 8"
+      },
+      {
+        "id": "r9",
+        "value": 0,
+        "source": "H7 / bernoulli / 9"
+      }
+    ],
+    "prior": {
+      "alpha": 1,
+      "beta": 1,
+      "reason": "一様事前分布の検算。"
+    },
+    "bootstrap": {
+      "seed": 731,
+      "draws": 5000
+    },
+    "tests": [
+      {
+        "null": 0.2,
+        "threshold": 0.15,
+        "reason": "事前に指定した検算用の基準。"
+      },
+      {
+        "null": 0.5,
+        "threshold": 0.15,
+        "reason": "事前に指定した検算用の基準。"
+      },
+      {
+        "null": 0.6,
+        "threshold": 0.15,
+        "reason": "事前に指定した検算用の基準。"
+      }
+    ]
+  },
+  "simulation": {
+    "law": "binomial",
+    "parameters": {
+      "n": 10,
+      "p": 0.5
+    },
+    "cutoff": 6,
+    "unit": "count",
+    "seed": 81,
+    "draws": 10000,
+    "epsilon": 0.05,
+    "source": "H7 / independent binomial calibration"
+  }
+}

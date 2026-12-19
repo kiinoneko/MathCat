@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-19",
+  "branch": "directive-005",
+  "base_sha": "fe140de39de74139ebbfec527a473f7227eb51dc",
+  "tested_sha": "38afd9c4620f00d9063f8db1ed2ef70213f794d4",
+  "scope": "第005-H号。独立正規・二値の記録値の推定と検定、指定分布の事象評価、独立誤差の伝播、条件別の比較。",
+  "reviewer": "Codex（実装担当による検算）",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 294,
+    "added": 39,
+    "total": 333,
+    "seconds": 100.796,
+    "by_module": {
+      "contract": 5,
+      "estimate": 5,
+      "testing": 5,
+      "randomness": 5,
+      "propagation": 5,
+      "connections": 6,
+      "integration": 8
+    }
+  },
+  "ci": {
+    "H1": {
+      "sha": "c713b17c879ab2ca4b521efa0d7e444cea5de745",
+      "run": 50385033769,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155447719531
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155447719772
+        ]
+      ]
+    },
+    "H2": {
+      "sha": "b5c62004af0cca5d94a229e8db1e20ca55ee87a6",
+      "run": 50385181889,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155448249417
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155448249842
+        ]
+      ]
+    },
+    "H3": {
+      "sha": "1e5f73b6db6160979eb9ccc4e97b4cea976dd6af",
+      "run": 50385366073,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155448907623
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155448908153
+        ]
+      ]
+    },
+    "H4": {
+      "sha": "8307767f0d114073205653be9408a2d71610a2e9",
+      "run": 50385553189,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155449576887
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155449577617
+        ]
+      ]
+    },
+    "H5": {
+      "sha": "54248aa6375d4be3edaf67b906b3ff707cff555d",
+      "run": 50385753672,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155450268421
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155450268794
+        ]
+      ]
+    },
+    "H6": {
+      "sha": "6abe022af07ebda3dd05b65515fdc4b0f703bb50",
+      "run": 50386147418,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155451634602
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155451634943
+        ]
+      ]
+    },
+    "H7": {
+      "sha": "38afd9c4620f00d9063f8db1ed2ef70213f794d4",
+      "run": 50386783922,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155453884639
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155453885078
+        ]
+      ]
+    }
+  },
+  "ci_scope": "各段階のpushで両環境合格。目録登録分はGitHubの履歴とActionsで確認。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "python -m verification.replay_005_H --write /tmp/h7-final",
+    "python -m verification.replay_005_H --strict-images"
+  ],
+  "checks": [
+    "正規標本の自由度2、二項両端と被覆、Beta(2,1) 分位点、Holmの同率と上限",
+    "4分布の解析値、固定種の反復、n=512・再標本数20000、異なる種、欠損、外れ値、適用外の拒否",
+    "独立符号誤差の8通り、一次分散41と完全分散45、未知成分の保留",
+    "Cの値域22〜26、Dの4段後、Eの同群判定一致率1/3、Gの媒介0〜2/5",
+    "3参照モデル全8出力の反復一致と画像のキー順独立性を照合"
+  ],
+  "additional_checks": [
+    "n=1,2,5,10,20,50,100 の各成功数で95%二項区間を求め、p=i/1000 (i=0..1000) ごとに p を含む成功数の二項確率を合算。7007条件で最小被覆0.9503984137805134。有限格子上の検算。",
+    "4頂点無向・全6対未確認を全64通り補完。弱連結成分数1〜4。"
+  ],
+  "references": [
+    "models/uncertainty/readings.json",
+    "models/uncertainty/binary.json",
+    "models/uncertainty/scenarios.json"
+  ],
+  "limitations": [
+    "標本上限512、母集団推定は独立正規又は独立二値。事後分布はベータ二項共役のみ",
+    "独立で平均0の誤差を仮定。シナリオの範囲には確率的被覆を付けない",
+    "実証と校正は未実施。MC-ISSUE-031〜033"
+  ],
+  "environment": {
+    "source_sha256": "4421388c5ffacd1ea3d20e4fc07b46ab7f0d412a76e6b22fa952e57ef018cc96",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    }
+  },
+  "render_packages": {
+    "matplotlib": "3.10.8",
+    "contourpy": "1.3.3",
+    "pillow": "13.0.0"
+  },
+  "outputs": {
+    "binary.json": "18c2e04cb713ed1f4c484ae2d81589269334e07c46025291157d1f39d615f9f6",
+    "binary.csv": "f9ae54637d522de2a165ff5fdc3dcaf89e31d428defe39b8ab9e85430a8a1e35",
+    "binary.png": "4abf286ef3887eb2af9b3492cddaff936496425c3315ad245a5c417047d3e07c",
+    "readings.json": "6487ea818a44a70cdc0ebe485eecf74fdb336520f356bb68f55fcc5691b3d6f9",
+    "readings.csv": "8b8ebe0c44e7528962b6af77dfa2cd78023dd3d07b58b89b004a82f508fad47d",
+    "readings.png": "cfba0a28cfc1db3eb04695fff4115505a3a7cb68025555a7817f7bb13e6bd2b8",
+    "scenarios.json": "62aebb528f42336160fd4d4a3909fac6f90b94048287703fd9aa58a44f2aee1f",
+    "scenarios.csv": "4608f26fcf2b8c1d28d14de504df153ebca454541080f5a9959d00bd60d2fa9d"
+  },
+  "hash_scope": "H号変更ファイル（本目録を除く）と再利用した主要ファイル。当時の資料登録コミットで照合。",
+  "sha256": {
+    ".github/workflows/verify.yml": "455acca1e7410e2c5f6ff749e31ec93d1c567d02b151bb773d73f5acfafdc392",
+    "README.md": "dc7b15b54085b4d30b63fb069ad2d48a782aade8a47203760595035f7d1a2057",
+    "implementations/attributes/analysis.py": "e2757d44c17ee11d5d9b76303a436b3ee38eca55d211c13b3d6a51ea35a8c66b",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "implementations/distribution.py": "ff389519eb5e7a3e2c38828d50895d8746df4e1ea36811a4de186ee099cf76d1",
+    "implementations/evolution/output.py": "9d683e59cbc387050c8e71569ac9762a70e33f5f52c90110e9441cf9915f7185",
+    "implementations/monte_carlo.py": "0f584666e3edb95cdc731ee92ca5330f29b7aae188799783834b17e8b1c0b04e",
+    "implementations/network/contract.py": "2c6d7ff432261ffb29101def67eecc5a3e276bd47da2a527b7cfb6b998010a8f",
+    "implementations/network/series.py": "193cd81ec11cdc5df00e21de0994c11eaa4268798b330050e24137cbe9930849",
+    "implementations/numeric.py": "2a7d99683d788e77a42f4c435e1ec8139dedcaf1fb5731a5a783f7739bb528b4",
+    "implementations/pipeline/control.py": "7df8b8af3e4f148d29a83c24854c965178687ab1e342d900b755a9f4d3a6e158",
+    "implementations/pipeline/history.py": "f521f388648ee81b29ada4d6eaffc14c25e78ddbcab7e0ca3613106ef3272328",
+    "implementations/sample.py": "7743c8c89c1d2b1b4b28a7efaa8f89dc9cae1e4ac52f26213aab91c17092de38",
+    "implementations/terrain/analysis.py": "2ebb00b798304f5eb57a8e2019fe843f8dd79b0d6f735af0b5edfdee3a7848ef",
+    "implementations/uncertainty/__init__.py": "2983dcbef814d512f7676198b02a874386885fe1fb2fba0ef7f154f199813df1",
+    "implementations/uncertainty/__main__.py": "699bc7218f92a076647952cc4c1d52e7ede704be4c57c89e7afb62ce207f1705",
+    "implementations/uncertainty/analysis.py": "f5ba2417f33d41214893c59bf0bb0e9cb6ee92e31161af95e64e1158f94592a0",
+    "implementations/uncertainty/contract.py": "851bccac6a91dfff85fae6b646d7149b0af2940e018bcf6d1674f0a612b94701",
+    "implementations/uncertainty/estimate.py": "4a9e01995799ffbe498d62a940e80f128222578cdfbf48fd8b8067eb7f82e5ed",
+    "implementations/uncertainty/propagation.py": "df35e680cfaa9a00c5e13622620bfa9f4695f280caa4edaf158c528a3eb0982f",
+    "implementations/uncertainty/randomness.py": "7597669414e80486a3e8469860089f9a1a29f5d5449b920f23fae213d2244b84",
+    "implementations/uncertainty/scenarios.py": "797809eff9fb835b63f5ddf684e6e39e75063e8e2cc6e2033e56c7acfa8f1c97",
+    "implementations/uncertainty/testing.py": "c6ff781bf8bb82df9e79e8285eadf0322f54ac9321c08d27db487b7fd6c2fceb",
+    "implementations/visualization/export.py": "137cf01e1c438f325d9ded0411d6d57b8cbf959715769af8b260545703bbe2cb",
+    "implementations/visualization/style.py": "b526603bda1d031fe19a361effe25caf899009f04e25ff63b6667604d65e2b1a",
+    "implementations/visualization/uncertainty.py": "20f591f693c53f43195220dcbe403d83cb96275097dd888bbd31f17e1f83f47d",
+    "interfaces/uncertainty-result.schema.json": "2a0ff0794952581a8cedecb80f8b6e834738264035702dabab5a76eb1570f50a",
+    "interfaces/uncertainty.schema.json": "95af343638fc6b6678235e4ee1365c32064bff10bcb35682037ca26294d2499a",
+    "models/uncertainty/README.md": "c824403aefbaf368802efec8b330b3279f802d8b5db4c32c7ecac9e90bfcc95c",
+    "models/uncertainty/binary.json": "dd2e3e0ca98b48b0ae4de5fb0e59632ed7f9fc40df38e6cf0633ead62edee702",
+    "models/uncertainty/binary.png": "4abf286ef3887eb2af9b3492cddaff936496425c3315ad245a5c417047d3e07c",
+    "models/uncertainty/readings.json": "7b69454f576ddfa3c22bb3c1eaba884799fafba3b5f6d06ba4fc04c6423e4b8b",
+    "models/uncertainty/readings.png": "cfba0a28cfc1db3eb04695fff4115505a3a7cb68025555a7817f7bb13e6bd2b8",
+    "models/uncertainty/scenarios.json": "b96ad10b00a9645d6f06c31f0967ea3fd2ac5e33773e8c576ab12f55145ad649",
+    "operations/handover-005.md": "9b5cdd36ff256920740e122096a0df8f10d86f79b9478144e7e00b9c1b90db49",
+    "operations/issues.md": "cbec4ef62684fe67df194361ea85ee0e72dad79f198c713cb6fb9390fc58799e",
+    "operations/progress-005.md": "81c736684aa3f0a272aa5fbdf960f27f00115d7d5e1c80e464d5e57669965824",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_uncertainty_connections.py": "328ab06de9ff43e1b726444184a8466ca4fd1947e9bfb7a4e1f251899f2602ad",
+    "tests/test_uncertainty_contract.py": "49e72eef8c1b87e32e46a344878c3aea03b54568004f60bb6c0673808ae53487",
+    "tests/test_uncertainty_estimate.py": "9183243351ae6254a71cfd23e0d722ddcb10040d70fac2168acc9a2e0180ebc1",
+    "tests/test_uncertainty_integration.py": "07c6ac040471d53e6a5d42033d29a91fe235a203c51dcc4587bd5dfd02f56b19",
+    "tests/test_uncertainty_propagation.py": "897239425201886b2de4345f5908065bb3f2d5133373a29dd0e8273c35510f5a",
+    "tests/test_uncertainty_randomness.py": "16535235d29b2725f4393f4889cd57718cb6cd835c49f9259ee648ce979e7a20",
+    "tests/test_uncertainty_testing.py": "2e4180892eecc7c6e5cbecda5b84d35cbcc050a3c6136b0af70d3291d6e57917",
+    "verification/replay_005_H.py": "1e663a50b7829dcdff17567e776ea7ba167f3918b9f858e269e4d502c615e9e8",
+    "verification/uncertainty-005-H/binary.csv": "f9ae54637d522de2a165ff5fdc3dcaf89e31d428defe39b8ab9e85430a8a1e35",
+    "verification/uncertainty-005-H/binary.json": "18c2e04cb713ed1f4c484ae2d81589269334e07c46025291157d1f39d615f9f6",
+    "verification/uncertainty-005-H/readings.csv": "8b8ebe0c44e7528962b6af77dfa2cd78023dd3d07b58b89b004a82f508fad47d",
+    "verification/uncertainty-005-H/readings.json": "6487ea818a44a70cdc0ebe485eecf74fdb336520f356bb68f55fcc5691b3d6f9",
+    "verification/uncertainty-005-H/scenarios.csv": "4608f26fcf2b8c1d28d14de504df153ebca454541080f5a9959d00bd60d2fa9d",
+    "verification/uncertainty-005-H/scenarios.json": "62aebb528f42336160fd4d4a3909fac6f90b94048287703fd9aa58a44f2aee1f"
+  }
+}

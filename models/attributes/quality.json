@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": {
+    "schema_version": "0.1.0",
+    "run_id": "quality",
+    "purpose": "相関と低階数、除外・外れ値を検算する。",
+    "population": "同じ方法で記述した架空の対象群",
+    "basis": "simulated",
+    "time": {"value": 0, "unit": "step"},
+    "attributes": [
+      {
+        "key": "x",
+        "meaning": "試験長",
+        "unit": "m",
+        "scale": "ratio",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "属性 x"}
+      },
+      {
+        "key": "y",
+        "meaning": "試験指標",
+        "unit": "point",
+        "scale": "interval",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "属性 y"}
+      },
+      {
+        "key": "fixed",
+        "meaning": "固定値",
+        "unit": "1",
+        "scale": "interval",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "属性 fixed"}
+      },
+      {
+        "key": "kind",
+        "meaning": "系列",
+        "unit": "1",
+        "scale": "nominal",
+        "weight": null,
+        "weight_reason": "カテゴリは連続量として扱わない。",
+        "levels": ["甲", "乙"],
+        "source": {"title": "第005-E号の架空データ quality", "locator": "属性 kind"}
+      },
+      {
+        "key": "level",
+        "meaning": "順序区分",
+        "unit": "1",
+        "scale": "ordinal",
+        "weight": null,
+        "weight_reason": "カテゴリは連続量として扱わない。",
+        "levels": ["低", "中", "高"],
+        "source": {"title": "第005-E号の架空データ quality", "locator": "属性 level"}
+      }
+    ],
+    "records": [
+      {
+        "id": "p1",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 1"},
+        "values": {"x": 1, "y": 98, "fixed": 7, "kind": "甲", "level": "中"}
+      },
+      {
+        "id": "p2",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 2"},
+        "values": {"x": 2, "y": 96, "fixed": 7, "kind": "乙", "level": "中"}
+      },
+      {
+        "id": "p3",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 3"},
+        "values": {"x": 3, "y": 94, "fixed": 7, "kind": "甲", "level": "中"}
+      },
+      {
+        "id": "p4",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 4"},
+        "values": {"x": 4, "y": 92, "fixed": 7, "kind": "乙", "level": "中"}
+      },
+      {
+        "id": "p5",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 5"},
+        "values": {"x": 5, "y": 90, "fixed": 7, "kind": "甲", "level": "中"}
+      },
+      {
+        "id": "p6",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 6"},
+        "values": {"x": 30, "y": 40, "fixed": 7, "kind": "乙", "level": "高"}
+      },
+      {
+        "id": "p7",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 7"},
+        "values": {"x": null, "y": 20, "fixed": 7, "kind": "甲", "level": "低"}
+      },
+      {
+        "id": "p8",
+        "source": {"title": "第005-E号の架空データ quality", "locator": "行 8"},
+        "values": {"x": 6, "y": "unknown", "fixed": 7, "kind": "乙", "level": "中"}
+      }
+    ],
+    "settings": {
+      "missing": "complete_cases",
+      "components": 1,
+      "k": 2,
+      "seed": 17,
+      "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+    }
+  }
+}

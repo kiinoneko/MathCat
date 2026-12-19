@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": {
+    "schema_version": "0.1.0",
+    "run_id": "shift0",
+    "purpose": "時刻とともに平行移動する標本を比較する。",
+    "population": "同じ方法で記述した架空の対象群",
+    "basis": "simulated",
+    "time": {"value": 0, "unit": "step"},
+    "attributes": [
+      {
+        "key": "x",
+        "meaning": "長さ",
+        "unit": "m",
+        "scale": "ratio",
+        "weight": 3,
+        "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+        "source": {"title": "第005-E号の架空データ shift0", "locator": "属性 x"}
+      },
+      {
+        "key": "y",
+        "meaning": "時間",
+        "unit": "s",
+        "scale": "ratio",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ shift0", "locator": "属性 y"}
+      }
+    ],
+    "records": [
+      {
+        "id": "p1",
+        "source": {"title": "第005-E号の架空データ shift0", "locator": "行 1"},
+        "values": {"x": 1, "y": 2}
+      },
+      {
+        "id": "p2",
+        "source": {"title": "第005-E号の架空データ shift0", "locator": "行 2"},
+        "values": {"x": 2, "y": 4}
+      },
+      {
+        "id": "p3",
+        "source": {"title": "第005-E号の架空データ shift0", "locator": "行 3"},
+        "values": {"x": 3, "y": 6}
+      }
+    ],
+    "settings": {
+      "missing": "complete_cases",
+      "components": 1,
+      "k": 2,
+      "seed": 17,
+      "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+    }
+  },
+  "alternative": {
+    "schema_version": "0.1.0",
+    "run_id": "shift1",
+    "purpose": "時刻とともに平行移動する標本を比較する。",
+    "population": "同じ方法で記述した架空の対象群",
+    "basis": "simulated",
+    "time": {"value": 2, "unit": "step"},
+    "attributes": [
+      {
+        "key": "x",
+        "meaning": "長さ",
+        "unit": "m",
+        "scale": "ratio",
+        "weight": 3,
+        "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+        "source": {"title": "第005-E号の架空データ shift1", "locator": "属性 x"}
+      },
+      {
+        "key": "y",
+        "meaning": "時間",
+        "unit": "s",
+        "scale": "ratio",
+        "weight": 1,
+        "weight_reason": "等重みの検算用仮定。",
+        "source": {"title": "第005-E号の架空データ shift1", "locator": "属性 y"}
+      }
+    ],
+    "records": [
+      {
+        "id": "p1",
+        "source": {"title": "第005-E号の架空データ shift1", "locator": "行 1"},
+        "values": {"x": 2, "y": 4}
+      },
+      {
+        "id": "p2",
+        "source": {"title": "第005-E号の架空データ shift1", "locator": "行 2"},
+        "values": {"x": 3, "y": 6}
+      },
+      {
+        "id": "p3",
+        "source": {"title": "第005-E号の架空データ shift1", "locator": "行 3"},
+        "values": {"x": 4, "y": 8}
+      }
+    ],
+    "settings": {
+      "missing": "complete_cases",
+      "components": 1,
+      "k": 2,
+      "seed": 17,
+      "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+    }
+  },
+  "connection": {
+    "landscape": {
+      "id": "MC-MOD-005501",
+      "purpose": "第一主成分の偏差の二乗を検算する。",
+      "reference": [0],
+      "reference_reason": "初回の標本中心。",
+      "weights": [1],
+      "distance_reason": "得点の絶対差を使う。",
+      "field": {"kind": "diagonal", "role": "potential", "sense": "min", "reason": "検算のため距離の二乗の半分を置く。"},
+      "constraints": []
+    },
+    "evolution": {
+      "schema_version": "0.1.0",
+      "id": "MC-MOD-005502",
+      "run_id": "shift_map",
+      "purpose": "初回の軸で二段後の得点と照合する。",
+      "mode": "discrete",
+      "initial": "p1",
+      "time": {"unit": "step", "start": 0, "step": 1, "steps": 2},
+      "law_basis": {"kind": "assumed", "reason": "検算用に一段で得点が1増えると仮定する。"},
+      "rule": {"kind": "diagonal_map", "rates": [1], "offsets": [1]}
+    }
+  }
+}

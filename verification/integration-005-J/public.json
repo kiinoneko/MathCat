@@ -1,0 +1,693 @@
+{
+  "calls": 1,
+  "request_sha256": "99e0bfb0619cb9ee2f0782665c5b77f57a915614de1d1eb29ec7037f71794ef8",
+  "results": {
+    "baseline": {
+      "candidates": [
+        {
+          "feasible": true,
+          "id": "i0",
+          "point": [
+            "0",
+            "0",
+            "0"
+          ],
+          "score": "0",
+          "slack": {
+            "funds": "6",
+            "hours": "5",
+            "lower:a": "0",
+            "lower:b": "0",
+            "lower:c": "0",
+            "slots": "2",
+            "upper:a": "1",
+            "upper:b": "1",
+            "upper:c": "1"
+          },
+          "tight": [
+            "lower:a",
+            "lower:b",
+            "lower:c"
+          ],
+          "values": [
+            "0",
+            "0"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "i1",
+          "point": [
+            "0",
+            "0",
+            "1"
+          ],
+          "score": "-3",
+          "slack": {
+            "funds": "2",
+            "hours": "1",
+            "lower:a": "0",
+            "lower:b": "0",
+            "lower:c": "1",
+            "slots": "1",
+            "upper:a": "1",
+            "upper:b": "1",
+            "upper:c": "0"
+          },
+          "tight": [
+            "lower:a",
+            "lower:b",
+            "upper:c"
+          ],
+          "values": [
+            "7",
+            "4"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "i2",
+          "point": [
+            "0",
+            "1",
+            "0"
+          ],
+          "score": "-3",
+          "slack": {
+            "funds": "3",
+            "hours": "4",
+            "lower:a": "0",
+            "lower:b": "1",
+            "lower:c": "0",
+            "slots": "1",
+            "upper:a": "1",
+            "upper:b": "0",
+            "upper:c": "1"
+          },
+          "tight": [
+            "lower:a",
+            "upper:b",
+            "lower:c"
+          ],
+          "values": [
+            "4",
+            "1"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": false,
+          "id": "i3",
+          "point": [
+            "0",
+            "1",
+            "1"
+          ],
+          "score": null,
+          "slack": {
+            "funds": "-1",
+            "hours": "0",
+            "lower:a": "0",
+            "lower:b": "1",
+            "lower:c": "1",
+            "slots": "0",
+            "upper:a": "1",
+            "upper:b": "0",
+            "upper:c": "0"
+          },
+          "tight": [
+            "hours",
+            "slots",
+            "lower:a",
+            "upper:b",
+            "upper:c"
+          ],
+          "values": [
+            "11",
+            "5"
+          ],
+          "violations": [
+            "funds"
+          ]
+        },
+        {
+          "feasible": true,
+          "id": "i4",
+          "point": [
+            "1",
+            "0",
+            "0"
+          ],
+          "score": "-3",
+          "slack": {
+            "funds": "4",
+            "hours": "3",
+            "lower:a": "1",
+            "lower:b": "0",
+            "lower:c": "0",
+            "slots": "1",
+            "upper:a": "0",
+            "upper:b": "1",
+            "upper:c": "1"
+          },
+          "tight": [
+            "upper:a",
+            "lower:b",
+            "lower:c"
+          ],
+          "values": [
+            "5",
+            "2"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": false,
+          "id": "i5",
+          "point": [
+            "1",
+            "0",
+            "1"
+          ],
+          "score": null,
+          "slack": {
+            "funds": "0",
+            "hours": "-1",
+            "lower:a": "1",
+            "lower:b": "0",
+            "lower:c": "1",
+            "slots": "0",
+            "upper:a": "0",
+            "upper:b": "1",
+            "upper:c": "0"
+          },
+          "tight": [
+            "funds",
+            "slots",
+            "upper:a",
+            "lower:b",
+            "upper:c"
+          ],
+          "values": [
+            "12",
+            "6"
+          ],
+          "violations": [
+            "hours"
+          ]
+        },
+        {
+          "feasible": true,
+          "id": "i6",
+          "point": [
+            "1",
+            "1",
+            "0"
+          ],
+          "score": "-6",
+          "slack": {
+            "funds": "1",
+            "hours": "2",
+            "lower:a": "1",
+            "lower:b": "1",
+            "lower:c": "0",
+            "slots": "0",
+            "upper:a": "0",
+            "upper:b": "0",
+            "upper:c": "1"
+          },
+          "tight": [
+            "slots",
+            "upper:a",
+            "upper:b",
+            "lower:c"
+          ],
+          "values": [
+            "9",
+            "3"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": false,
+          "id": "i7",
+          "point": [
+            "1",
+            "1",
+            "1"
+          ],
+          "score": null,
+          "slack": {
+            "funds": "-3",
+            "hours": "-2",
+            "lower:a": "1",
+            "lower:b": "1",
+            "lower:c": "1",
+            "slots": "-1",
+            "upper:a": "0",
+            "upper:b": "0",
+            "upper:c": "0"
+          },
+          "tight": [
+            "upper:a",
+            "upper:b",
+            "upper:c"
+          ],
+          "values": [
+            "16",
+            "7"
+          ],
+          "violations": [
+            "funds",
+            "hours",
+            "slots"
+          ]
+        }
+      ],
+      "feasible": true,
+      "frontier": [
+        "i6",
+        "i4",
+        "i2",
+        "i0"
+      ],
+      "frontier_complete": true,
+      "frontier_kind": "finite",
+      "global_guaranteed": true,
+      "score": "-6",
+      "selected": [
+        "i6"
+      ],
+      "status": "optimal",
+      "tradeoffs": [
+        {
+          "delta": [
+            "-4",
+            "-1"
+          ],
+          "left": "i6",
+          "right": "i4"
+        },
+        {
+          "delta": [
+            "-1",
+            "-1"
+          ],
+          "left": "i4",
+          "right": "i2"
+        },
+        {
+          "delta": [
+            "-4",
+            "-1"
+          ],
+          "left": "i2",
+          "right": "i0"
+        }
+      ]
+    },
+    "comparison": {
+      "always_selected": [],
+      "cases": {
+        "shift": {
+          "candidates": [
+            {
+              "feasible": true,
+              "id": "i0",
+              "point": [
+                "0",
+                "0",
+                "0"
+              ],
+              "score": "0",
+              "slack": {
+                "funds": "5",
+                "hours": "5",
+                "lower:a": "0",
+                "lower:b": "0",
+                "lower:c": "0",
+                "slots": "2",
+                "upper:a": "1",
+                "upper:b": "1",
+                "upper:c": "1"
+              },
+              "tight": [
+                "lower:a",
+                "lower:b",
+                "lower:c"
+              ],
+              "values": [
+                "0",
+                "0"
+              ],
+              "violations": []
+            },
+            {
+              "feasible": true,
+              "id": "i1",
+              "point": [
+                "0",
+                "0",
+                "1"
+              ],
+              "score": "-5",
+              "slack": {
+                "funds": "1",
+                "hours": "1",
+                "lower:a": "0",
+                "lower:b": "0",
+                "lower:c": "1",
+                "slots": "1",
+                "upper:a": "1",
+                "upper:b": "1",
+                "upper:c": "0"
+              },
+              "tight": [
+                "lower:a",
+                "lower:b",
+                "upper:c"
+              ],
+              "values": [
+                "9",
+                "4"
+              ],
+              "violations": []
+            },
+            {
+              "feasible": true,
+              "id": "i2",
+              "point": [
+                "0",
+                "1",
+                "0"
+              ],
+              "score": "-4",
+              "slack": {
+                "funds": "2",
+                "hours": "4",
+                "lower:a": "0",
+                "lower:b": "1",
+                "lower:c": "0",
+                "slots": "1",
+                "upper:a": "1",
+                "upper:b": "0",
+                "upper:c": "1"
+              },
+              "tight": [
+                "lower:a",
+                "upper:b",
+                "lower:c"
+              ],
+              "values": [
+                "5",
+                "1"
+              ],
+              "violations": []
+            },
+            {
+              "feasible": false,
+              "id": "i3",
+              "point": [
+                "0",
+                "1",
+                "1"
+              ],
+              "score": null,
+              "slack": {
+                "funds": "-2",
+                "hours": "0",
+                "lower:a": "0",
+                "lower:b": "1",
+                "lower:c": "1",
+                "slots": "0",
+                "upper:a": "1",
+                "upper:b": "0",
+                "upper:c": "0"
+              },
+              "tight": [
+                "hours",
+                "slots",
+                "lower:a",
+                "upper:b",
+                "upper:c"
+              ],
+              "values": [
+                "14",
+                "5"
+              ],
+              "violations": [
+                "funds"
+              ]
+            },
+            {
+              "feasible": true,
+              "id": "i4",
+              "point": [
+                "1",
+                "0",
+                "0"
+              ],
+              "score": "0",
+              "slack": {
+                "funds": "3",
+                "hours": "3",
+                "lower:a": "1",
+                "lower:b": "0",
+                "lower:c": "0",
+                "slots": "1",
+                "upper:a": "0",
+                "upper:b": "1",
+                "upper:c": "1"
+              },
+              "tight": [
+                "upper:a",
+                "lower:b",
+                "lower:c"
+              ],
+              "values": [
+                "2",
+                "2"
+              ],
+              "violations": []
+            },
+            {
+              "feasible": false,
+              "id": "i5",
+              "point": [
+                "1",
+                "0",
+                "1"
+              ],
+              "score": null,
+              "slack": {
+                "funds": "-1",
+                "hours": "-1",
+                "lower:a": "1",
+                "lower:b": "0",
+                "lower:c": "1",
+                "slots": "0",
+                "upper:a": "0",
+                "upper:b": "1",
+                "upper:c": "0"
+              },
+              "tight": [
+                "slots",
+                "upper:a",
+                "lower:b",
+                "upper:c"
+              ],
+              "values": [
+                "11",
+                "6"
+              ],
+              "violations": [
+                "funds",
+                "hours"
+              ]
+            },
+            {
+              "feasible": true,
+              "id": "i6",
+              "point": [
+                "1",
+                "1",
+                "0"
+              ],
+              "score": "-4",
+              "slack": {
+                "funds": "0",
+                "hours": "2",
+                "lower:a": "1",
+                "lower:b": "1",
+                "lower:c": "0",
+                "slots": "0",
+                "upper:a": "0",
+                "upper:b": "0",
+                "upper:c": "1"
+              },
+              "tight": [
+                "funds",
+                "slots",
+                "upper:a",
+                "upper:b",
+                "lower:c"
+              ],
+              "values": [
+                "7",
+                "3"
+              ],
+              "violations": []
+            },
+            {
+              "feasible": false,
+              "id": "i7",
+              "point": [
+                "1",
+                "1",
+                "1"
+              ],
+              "score": null,
+              "slack": {
+                "funds": "-4",
+                "hours": "-2",
+                "lower:a": "1",
+                "lower:b": "1",
+                "lower:c": "1",
+                "slots": "-1",
+                "upper:a": "0",
+                "upper:b": "0",
+                "upper:c": "0"
+              },
+              "tight": [
+                "upper:a",
+                "upper:b",
+                "upper:c"
+              ],
+              "values": [
+                "16",
+                "7"
+              ],
+              "violations": [
+                "funds",
+                "hours",
+                "slots"
+              ]
+            }
+          ],
+          "feasible": true,
+          "frontier": [
+            "i1",
+            "i6",
+            "i2",
+            "i0"
+          ],
+          "frontier_complete": true,
+          "frontier_kind": "finite",
+          "global_guaranteed": true,
+          "score": "-5",
+          "selected": [
+            "i1"
+          ],
+          "status": "optimal",
+          "tradeoffs": [
+            {
+              "delta": [
+                "-2",
+                "-1"
+              ],
+              "left": "i1",
+              "right": "i6"
+            },
+            {
+              "delta": [
+                "-2",
+                "-2"
+              ],
+              "left": "i6",
+              "right": "i2"
+            },
+            {
+              "delta": [
+                "-5",
+                "-1"
+              ],
+              "left": "i2",
+              "right": "i0"
+            }
+          ]
+        }
+      },
+      "changes": {
+        "shift": {
+          "comparable_scores": true,
+          "frontier_added": [
+            "i1"
+          ],
+          "frontier_removed": [
+            "i4"
+          ],
+          "lost_feasibility": [],
+          "retained": [],
+          "score_delta": {
+            "i0": "0",
+            "i1": "-2",
+            "i2": "-1",
+            "i4": "3",
+            "i6": "2"
+          }
+        }
+      },
+      "common_feasible": [
+        "i0",
+        "i1",
+        "i2",
+        "i4",
+        "i6"
+      ],
+      "minimax": {
+        "feasible": true,
+        "global_guaranteed": true,
+        "score": "-4",
+        "selected": [
+          "i6"
+        ],
+        "status": "optimal",
+        "worst": {
+          "i0": {
+            "cases": [
+              "baseline",
+              "shift"
+            ],
+            "score": "0"
+          },
+          "i1": {
+            "cases": [
+              "baseline"
+            ],
+            "score": "-3"
+          },
+          "i2": {
+            "cases": [
+              "baseline"
+            ],
+            "score": "-3"
+          },
+          "i4": {
+            "cases": [
+              "shift"
+            ],
+            "score": "0"
+          },
+          "i6": {
+            "cases": [
+              "shift"
+            ],
+            "score": "-4"
+          }
+        }
+      }
+    }
+  }
+}

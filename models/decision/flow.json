@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "最大輸送量の検算。",
+  "source": "I7 合成容量表、4点5辺。",
+  "assumptions": "全辺既知、損失なし。",
+  "uncertainty": "容量を固定。",
+  "allocation": {
+    "source": "s",
+    "sink": "t",
+    "unit": "kg",
+    "network": {
+      "schema_version": "0.1.0",
+      "basis": "simulated",
+      "time_unit": "step",
+      "cost_unit": "1",
+      "strength_unit": "1",
+      "frames": [
+        {
+          "layer": "transport",
+          "time": 0,
+          "directed": true,
+          "coverage": "complete",
+          "source": "I7",
+          "nodes": [
+            {
+              "id": "s",
+              "source": "I7"
+            },
+            {
+              "id": "a",
+              "source": "I7"
+            },
+            {
+              "id": "b",
+              "source": "I7"
+            },
+            {
+              "id": "t",
+              "source": "I7"
+            }
+          ],
+          "edges": [
+            {
+              "u": "s",
+              "v": "a",
+              "source": "I7",
+              "status": "present",
+              "cost": null,
+              "strength": null,
+              "attributes": {
+                "capacity": 4
+              }
+            },
+            {
+              "u": "s",
+              "v": "b",
+              "source": "I7",
+              "status": "present",
+              "cost": null,
+              "strength": null,
+              "attributes": {
+                "capacity": 2
+              }
+            },
+            {
+              "u": "a",
+              "v": "b",
+              "source": "I7",
+              "status": "present",
+              "cost": null,
+              "strength": null,
+              "attributes": {
+                "capacity": 1
+              }
+            },
+            {
+              "u": "a",
+              "v": "t",
+              "source": "I7",
+              "status": "present",
+              "cost": null,
+              "strength": null,
+              "attributes": {
+                "capacity": 2
+              }
+            },
+            {
+              "u": "b",
+              "v": "t",
+              "source": "I7",
+              "status": "present",
+              "cost": null,
+              "strength": null,
+              "attributes": {
+                "capacity": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

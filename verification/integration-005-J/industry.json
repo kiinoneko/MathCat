@@ -1,0 +1,270 @@
+{
+  "calls": 4,
+  "request_sha256": "790f3bcecf8167100aa72d6101f4d1ba25662c02562f7d832b4051862006dc96",
+  "results": {
+    "conservative": {
+      "candidates": [
+        {
+          "feasible": true,
+          "id": "p1",
+          "point": [
+            "3",
+            "7"
+          ],
+          "score": "4",
+          "slack": {
+            "length": "145910553488859/140737488355328"
+          },
+          "tight": [],
+          "values": [
+            "3",
+            "7"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "p2",
+          "point": [
+            "4",
+            "8"
+          ],
+          "score": "4",
+          "slack": {
+            "length": "5173065133531/140737488355328"
+          },
+          "tight": [],
+          "values": [
+            "4",
+            "8"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": false,
+          "id": "p3",
+          "point": [
+            "6",
+            "9"
+          ],
+          "score": null,
+          "slack": {
+            "length": "-135564423221797/140737488355328"
+          },
+          "tight": [],
+          "values": [
+            "6",
+            "9"
+          ],
+          "violations": [
+            "length"
+          ]
+        },
+        {
+          "feasible": false,
+          "id": "p4",
+          "point": [
+            "8",
+            "10"
+          ],
+          "score": null,
+          "slack": {
+            "length": "-276301911577125/140737488355328"
+          },
+          "tight": [],
+          "values": [
+            "8",
+            "10"
+          ],
+          "violations": [
+            "length"
+          ]
+        }
+      ],
+      "feasible": true,
+      "frontier": [
+        "p2",
+        "p1"
+      ],
+      "frontier_complete": true,
+      "frontier_kind": "finite",
+      "global_guaranteed": true,
+      "score": "4",
+      "selected": [
+        "p1",
+        "p2"
+      ],
+      "status": "optimal",
+      "tradeoffs": [
+        {
+          "delta": [
+            "-1",
+            "-1"
+          ],
+          "left": "p2",
+          "right": "p1"
+        }
+      ]
+    },
+    "estimate": {
+      "confidence_interval": {
+        "bounds": [
+          8.036756838522443,
+          11.963243161477557
+        ],
+        "level": 0.95,
+        "method": "student_t"
+      },
+      "method": "normal",
+      "n": 5,
+      "outlier_candidates": [],
+      "planning": [
+        {
+          "half_width": 1.9632431614775572,
+          "n": 5,
+          "standard_error": 0.7071067811865476
+        },
+        {
+          "half_width": 1.1310785813991024,
+          "n": 10,
+          "standard_error": 0.5
+        },
+        {
+          "half_width": 0.7399957510293383,
+          "n": 20,
+          "standard_error": 0.3535533905932738
+        }
+      ],
+      "planning_basis": "sd_held_fixed",
+      "point": 10.0,
+      "precision_warning": null,
+      "sample_variance": "5/2",
+      "standard_error": 0.7071067811865476
+    },
+    "ids": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "nominal": {
+      "candidates": [
+        {
+          "feasible": true,
+          "id": "p1",
+          "point": [
+            "3",
+            "7"
+          ],
+          "score": "4",
+          "slack": {
+            "length": "3"
+          },
+          "tight": [],
+          "values": [
+            "3",
+            "7"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "p2",
+          "point": [
+            "4",
+            "8"
+          ],
+          "score": "4",
+          "slack": {
+            "length": "2"
+          },
+          "tight": [],
+          "values": [
+            "4",
+            "8"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "p3",
+          "point": [
+            "6",
+            "9"
+          ],
+          "score": "3",
+          "slack": {
+            "length": "1"
+          },
+          "tight": [],
+          "values": [
+            "6",
+            "9"
+          ],
+          "violations": []
+        },
+        {
+          "feasible": true,
+          "id": "p4",
+          "point": [
+            "8",
+            "10"
+          ],
+          "score": "2",
+          "slack": {
+            "length": "0"
+          },
+          "tight": [
+            "length"
+          ],
+          "values": [
+            "8",
+            "10"
+          ],
+          "violations": []
+        }
+      ],
+      "feasible": true,
+      "frontier": [
+        "p4",
+        "p3",
+        "p2",
+        "p1"
+      ],
+      "frontier_complete": true,
+      "frontier_kind": "finite",
+      "global_guaranteed": true,
+      "score": "2",
+      "selected": [
+        "p4"
+      ],
+      "status": "optimal",
+      "tradeoffs": [
+        {
+          "delta": [
+            "-2",
+            "-1"
+          ],
+          "left": "p4",
+          "right": "p3"
+        },
+        {
+          "delta": [
+            "-2",
+            "-1"
+          ],
+          "left": "p3",
+          "right": "p2"
+        },
+        {
+          "delta": [
+            "-1",
+            "-1"
+          ],
+          "left": "p2",
+          "right": "p1"
+        }
+      ]
+    }
+  }
+}

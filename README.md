@@ -12,7 +12,20 @@
 
 **拡充指令 第004号**　39件の知識のうち23件で計算できます。[分野別の達成範囲と残件](operations/report-004.md)・[追加手法の入力と結果](interfaces/applied.md)を参照してください。
 
-**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
+**第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)・[分布と地形の可視化](models/visualization.md)・[ネットワーク複合分析](models/network/README.md)・[統計と不確実性の評価](models/uncertainty/README.md)・[多目的最適化と資源配分](models/decision/README.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
+
+## 統合利用
+
+[利用ガイド](interfaces/integration.md)・[機能目録](interfaces/capabilities.json)・[外部交換仕様](interfaces/exchange.md)・[架空の4分野で試す](models/integration/README.md)・[統合検証目録](verification/catalog-005-J.json)
+
+Python 3.11 / 3.12 と requirements-visual.txt の環境で、目的から利用できる機能と必要な入力を確認できます。外部接続は標準入出力で JSON を交換するローカル参照実装です。
+
+```sh
+python -m implementations.integration --guide 配分
+python -m implementations.integration --search 経路
+python -m implementations.integration.catalog --check
+python -m verification.replay_005_J
+```
 
 ## 数学の手法を探す
 
@@ -31,8 +44,13 @@
 | 発見を持ち込む | [受付工程](inbox/README.md)・[受付テンプレート](inbox/template.json) |
 | 正当性・実装を検証する | [検証規格](verification/standard.md)・[検証記録](verification/records/MC-VER-000001.json) |
 | 他のリポジトリから使う | [外部連携仕様](interfaces/README.md)・[実装仕様](implementations/README.md) |
+| 複数属性の関係・群・変動を調べる | [入出力と分析条件](models/attribute-analysis.md)・[3例と手計算](models/attributes/README.md) |
 | 概念的地形を作る | [地形モデル仕様](models/terrain-framework.md)・[静的地形の4例と検算](models/terrain/README.md)・[応用例](applications/abstract-state-example.md) |
 | 状態の時間変化・境界通過・確率遷移を調べる | [動的地形の仕様](models/dynamic-terrain.md)・[5例と解析解](models/dynamic/README.md) |
+| 数値と図を外部で利用する | [参照図13例](models/visuals/README.md)・[可視化の入出力と再現手順](interfaces/visualization.md)・[検証目録](verification/catalog-005-F.json) |
+| 関係・経路・中心性・集団・時点と層の変化を調べる | [ネットワーク規格と参照図](models/network/README.md)・[入力](interfaces/network.schema.json)・[検証目録](verification/catalog-005-G.json) |
+| 推定・検定・誤差伝播と頑健性を調べる | [統計規格と3参照例](models/uncertainty/README.md)・[入力](interfaces/uncertainty.schema.json)・[検証目録](verification/catalog-005-H.json) |
+| 目的間の競合・資源制約・条件変更を比較する | [意思決定規格と4参照例](models/decision/README.md)・[入力](interfaces/decision.schema.json)・[検証目録](verification/catalog-005-I.json) |
 | 指令と進捗 | [要件対応](operations/directive-001.md)・[進捗](operations/progress.md)・[設立報告](operations/establishment-report-001.md) |
 | 未解決事項 | [課題台帳](operations/issues.md) |
 
@@ -53,7 +71,7 @@ Python 3.11以上。リポジトリのルートで実行します。
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-visual.txt
 python -m unittest discover -s tests -v
 python -m implementations.registry
 python -m implementations.render --check

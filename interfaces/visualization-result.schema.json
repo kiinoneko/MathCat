@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 005-F visualization data v0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "target", "source", "data_sha256", "display", "empirical_status", "data"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "target": {"enum": ["attributes", "terrain", "evolution", "overlay"]},
+    "source": {"type": "object", "required": ["title", "locator"], "additionalProperties": false,
+      "properties": {"title": {"type": "string"}, "locator": {"type": "string"}}},
+    "data_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "empirical_status": {"const": "not_tested"},
+    "display": {
+      "type": "object", "additionalProperties": false,
+      "required": ["palette", "grid", "bins", "azimuth", "elevation", "cluster"],
+      "properties": {
+        "category_colors": {"type": "array", "minItems": 16, "maxItems": 16,
+          "items": {"type": "string", "pattern": "^#[0-9a-f]{6}$"}},
+        "palette": {"enum": ["viridis", "cividis", "magma"]},
+        "grid": {"type": "integer", "minimum": 9, "maximum": 41, "not": {"multipleOf": 2}},
+        "bins": {"type": "integer", "minimum": 2, "maximum": 24},
+        "azimuth": {"type": "number", "minimum": -180, "maximum": 180},
+        "elevation": {"type": "number", "minimum": 10, "maximum": 80},
+        "cluster": {"enum": ["kmeans", "hierarchy"]},
+        "bandwidth": {"type": "number", "minimum": 1e-12, "maximum": 1e12}
+      }
+    },
+    "data": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"target": {"const": "terrain"}}},
+      "then": {"properties": {"data": {"required": ["layers"], "properties": {
+        "layers": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/layer"}}
+      }}}}
+    },
+    {
+      "if": {"properties": {"target": {"const": "attributes"}}},
+      "then": {"properties": {"data": {"required": ["views", "frame", "loss", "correlation", "distribution"],
+        "properties": {"views": {"type": "array", "minItems": 1, "maxItems": 2},
+          "correlation_limits": {"const": [-1, 1]},
+          "distribution": {"type": "object", "required": ["edges", "count", "density", "kde"]}}}}}
+    },
+    {
+      "if": {"properties": {"target": {"const": "evolution"}}},
+      "then": {"properties": {"data": {"required": ["times", "time_unit", "mode"],
+        "oneOf": [{"properties": {"mode": {"const": "markov"}, "color_limits": {"const": [0, 1]}},
+                   "required": ["transition", "distribution", "states", "sample_indices", "seed", "color_limits"]},
+                  {"properties": {"mode": {"enum": ["continuous", "discrete"]},
+                       "layers": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/layer"}}},
+                   "required": ["samples", "layers", "axes"]}]}}}
+    },
+    {
+      "if": {"properties": {"target": {"const": "overlay"}}},
+      "then": {"properties": {"data": {"required": ["layer", "frame_sha256", "samples", "projections", "endpoint", "loss"],
+        "properties": {"layer": {"$ref": "#/$defs/layer"}, "projections": {"type": "array", "minItems": 2, "maxItems": 2}}}}}
+    }
+  ],
+  "$defs": {
+    "layer": {"type": "object", "required": ["coordinates", "axes", "unit", "reference", "normalization", "origin",
+      "value", "gradient", "contours", "constraints", "color_limits", "role"],
+      "properties": {"unit": {"const": "1"}, "origin": {"const": "model_grid"},
+        "coordinates": {"type": "array", "minItems": 1, "maxItems": 2,
+          "items": {"type": "array", "minItems": 9, "maxItems": 41, "items": {"type": "number"}}},
+        "constraints": {"type": "object", "required": ["rows", "feasible"]},
+        "role": {"enum": ["objective", "potential"]},
+        "color_limits": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}}}
+  }
+}

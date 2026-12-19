@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-18",
+  "branch": "directive-005",
+  "base_sha": "061a88015ef8a715dfd0797c880fe6a962172c5e",
+  "tested_sha": "012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7",
+  "scope": "第005-F号。既存の静的4例・動的5例・属性3例を再利用し、制約付きの派生例を1件追加。F7aの実装で検査。",
+  "reviewer": "Codex（実装担当による検算）",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 232,
+    "added": 29,
+    "total": 261,
+    "by_module": {
+      "contract": 4,
+      "attributes": 5,
+      "terrain": 4,
+      "evolution": 4,
+      "overlay": 3,
+      "export": 4,
+      "integration": 5
+    },
+    "seconds": 95.475
+  },
+  "ci": {
+    "F1": {
+      "sha": "01cabd07522598c6cf773956f791f9ae4dd6badc",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50300178702",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "F2": {
+      "sha": "267c5cbee435f3f96b8cff28f815317173dd67b5",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50300639167",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "F3": {
+      "sha": "6c323ac9079cc9ecbbc49990a8b74a9860c3eb61",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50301058161",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "F4": {
+      "sha": "dfc389e9d5046fabd10134f80b32b138c03e453a",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50301504556",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "F5": {
+      "sha": "8a2709129d7295566e81c31dc8a2d009b8a2dd61",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50301918065",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "F6": {
+      "sha": "4e5b014a8a836f0724e91a6d2fa928b495aebac3",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50302334023",
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success"
+        ],
+        [
+          "verify (3.12)",
+          "success"
+        ]
+      ]
+    },
+    "F7": {
+      "sha": "85851ba77f46890b68b5f747b8b157ff54e51cbf",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50303080567",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    },
+    "F7a": {
+      "sha": "012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7",
+      "run": "https://github.com/kiinoneko/MathCat/actions/runs/50303524650",
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success"
+        ],
+        [
+          "verify (3.11)",
+          "success"
+        ]
+      ]
+    }
+  },
+  "ci_scope": "各実装コミットの push と2環境を確認。目録を含む資料登録の SHA・CI は作業ブランチの履歴と Actions で照合する。",
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_visual*.py'",
+    "python -m unittest discover -s tests",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m verification.replay_005_F --write <new-output-directory>",
+    "git diff --check"
+  ],
+  "checks": [
+    "39 registered, 23 implemented, 26 pipeline operations. Registry, generated pages, index and Dijkstra JSON checked.",
+    "Input validation: bounded JSON, original job hashes, refitted PCA frame mismatch, timestamps, units, scale, unknown/missing/zero, unsafe labels.",
+    "Raw scatter offsets and correlations including nulls, histogram area 1, finite-window Gaussian KDE within 0.003 on the unit test, membership, preserved equal PC1 scores and projection loss.",
+    "Level vertices checked against u²+v² with quadratic interpolation bound h²/4+1e-13. For 2uv, critical branches intersect at the origin and midpoint residuals are zero within 1e-12. Constrained endpoint (1/4,3/4).",
+    "Shared field colors, path sample coordinates, right-continuous switch at 0.5 s with 24.25 to 29.25 field value and cap 3.375 to 4. Markov probability and seeded path checked separately.",
+    "Overlay checked on one and two retained axes. Derived F5 reuses E3 job with one added synthetic inequality pc1 <= 1, generated on clean 4e5b014a8a836f0724e91a6d2fa928b495aebac3.",
+    "13 input records times 5 formats, twice on the same clean checkout. All 65 pairs byte-identical. SVG parsing, PNG dimensions, inert HTML embedding and CSV pointers checked."
+  ],
+  "references": [
+    "models/visualization.md",
+    "interfaces/visualization.md",
+    "models/visuals/README.md",
+    "verification/replay_005_F.py",
+    "operations/handover-005.md",
+    "operations/issues.md"
+  ],
+  "limitations": [
+    "No causal, empirical or predictive validation. Density is a first-column univariate Gaussian estimate, not a terrain objective.",
+    "C supports quadratic sections only. Deterministic D portraits and fixed-frame overlay support 1 or 2 coordinates. The transition law and field are fixed for overlay.",
+    "Display grid up to 41x41. Attribute input up to 16x16. Up to 50 time steps and 16 stochastic states. Prior analysis limits remain in force.",
+    "Font availability, rendering library versions and host influence text layout and binary images. MC-ISSUE-026, MC-ISSUE-027."
+  ],
+  "performance": {
+    "measurement": "First export per case after imports and input loading, including validation, numeric layers and 5 encoders. perf_counter on Work, concurrent regression run. No disk IO or second pass included.",
+    "resolution": [
+      1430,
+      946
+    ],
+    "grid": 25,
+    "min_seconds": 0.4193,
+    "median_seconds": 0.6085,
+    "max_seconds": 0.8515
+  },
+  "hash_scope": "Changed or added files relative to base_sha, excluding this self-referential catalog, plus all 12 reused reference results. Raw file SHA-256 differs from canonical JSON data_sha256.",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "freetype": "2.6.1",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "contourpy": "1.3.3",
+      "scipy": "1.17.0",
+      "pillow": "13.0.0",
+      "sympy": "1.14.0",
+      "jsonschema": "4.26.0",
+      "fonttools": "4.61.1",
+      "kiwisolver": "1.4.9"
+    }
+  },
+  "execution_records": {
+    "C1": {
+      "source": "verification/terrain-005-C/convex.json",
+      "data_sha256": "914679a1e0178d08c8d037ecdfd9fd3d7356ad8ae95da3606c27057c0806c8ba",
+      "first_export_seconds": 0.8476,
+      "bytes": {
+        "json": 39303,
+        "csv": 170316,
+        "png": 243481,
+        "svg": 309877,
+        "html": 520280
+      },
+      "sha256": {
+        "json": "bcf9d25172d7eca47daf079c52df393ef27e3761d26f646a99e214b0de5214ec",
+        "csv": "a2b44ddb2347f75cec459f98a3879a281af46c9b8d605c9c440e7ee1bf76db5f",
+        "png": "bbb2caaa8f007f3979b749f8dd39c7e24a4a8e9184b0bcb139970b92f622e203",
+        "svg": "e4de5f5fab0175bd88e8ebf3820180c66bb1a7795e0df95641c822bf2ff35c80",
+        "html": "6a02a3835bbdb5b3d27864d9ea89d69d904988320f923dab5d6e8a05dde4c033"
+      }
+    },
+    "C2": {
+      "source": "verification/terrain-005-C/saddle.json",
+      "data_sha256": "e5fcf23df3455a1975251f376c55a30c56c83166c4316ae44e2980c342cd3453",
+      "first_export_seconds": 0.7444,
+      "bytes": {
+        "json": 42479,
+        "csv": 163882,
+        "png": 262126,
+        "svg": 303033,
+        "html": 508643
+      },
+      "sha256": {
+        "json": "f6446d29bbf28da6b4dc2de2c5102727b4c0549263d096f3ca6f703aae1471e1",
+        "csv": "a9bc818ce6657a7ff3baacef453ea647b8cdb6e1934256a469d159847d39b845",
+        "png": "b6fd29e53bf887a8e24cd27cec01e4065e4657104c4e964070b9f2a654737c54",
+        "svg": "61ad48cc8da7fe9eab83b55f63f0e7cf21b11fae03578877e5daf748a39d3134",
+        "html": "d892763e8d8608e50c8c2a31748d35d20a70ee783671e2d22d316f17d9b35549"
+      }
+    },
+    "C3": {
+      "source": "verification/terrain-005-C/constrained.json",
+      "data_sha256": "f0b5a5c4d3ca99c1f7af893e22d07c7f6beb6df7f8afa2825b38453d31ba64ab",
+      "first_export_seconds": 0.6598,
+      "bytes": {
+        "json": 46682,
+        "csv": 172201,
+        "png": 284065,
+        "svg": 308592,
+        "html": 522657
+      },
+      "sha256": {
+        "json": "b1f44574549108801581300eb40eb167172e1f20166e1bbc75568bf1becfd1ec",
+        "csv": "21996628a87c7a554970726f2d4dd991fcc6da78c9aaa4fecf50b0fe3aba9fd9",
+        "png": "193d69b71698faf816f449e83c19ffff54dba5920480007cf6e97eb13f03dc69",
+        "svg": "8f81bf74ad0e02b11171292eea2f47db3d7db4da3dc65512df23acae031712c6",
+        "html": "28fa1886ba918c5066a64b3a9d88a862188f27f69230c2950cb29d12a8b0b998"
+      }
+    },
+    "C4": {
+      "source": "verification/terrain-005-C/attributes.json",
+      "data_sha256": "b3467a651816f93c096962eec1798a0d6244a96063b767f0a9805a77754cf10f",
+      "first_export_seconds": 0.7475,
+      "bytes": {
+        "json": 81722,
+        "csv": 332997,
+        "png": 243820,
+        "svg": 310116,
+        "html": 623013
+      },
+      "sha256": {
+        "json": "9718d44b615f14e53cdacba1d47c9d4a9fa91abdf8ef1fb6fdb12117b49d704d",
+        "csv": "c5195fbe534d2bdd18165fbb68021b7bc5470e885a71bf2a1dab13e8fa05d34c",
+        "png": "30d163ce9a88a8b6c344c6610a6b709e6dbaee868a2de92f440e1e81210980ed",
+        "svg": "1ef72c6f5eeb7bb3487194f24cb33a4c10af6f27951d6ab78bcaa1be1be28680",
+        "html": "c5564b3f2f4a574ba81e6ef9a4f78a1d7d75e2f4053ec09ade24398d7137f3bb"
+      }
+    },
+    "D1": {
+      "source": "verification/evolution-005-D/stable.json",
+      "data_sha256": "51715cbd97c5e6be1b27ca21b26c8cbf3c77094c08d8857ebc199cc3c6f3699d",
+      "first_export_seconds": 0.5873,
+      "bytes": {
+        "json": 67201,
+        "csv": 267026,
+        "png": 168964,
+        "svg": 180394,
+        "html": 411811
+      },
+      "sha256": {
+        "json": "73782d0b633b75c3f0fa4438f4bfe54dce7ca82f6932bc7692b859ce04e8dd06",
+        "csv": "0cf4c4ca5ea135aff2be8ec87f0aabca5b17269d241ad2443df94ae0a1b019ef",
+        "png": "3c63fa969ad1bba8e2ea0c3c05d7803c4f9ed325bfcd7d18e94119ffa0f85282",
+        "svg": "54ac764008445154e95a47b7abde24a7ab30e62a6161b83cb268ad9ceec113cc",
+        "html": "d7397266834ebd1f676721c36d697a43ff748bba578c6ddbf07d490b2c3d7339"
+      }
+    },
+    "D2": {
+      "source": "verification/evolution-005-D/saddle.json",
+      "data_sha256": "383306046d2b774eb534c70ea7876bd10c40b45dcfeb678c36957f1654e9ecb5",
+      "first_export_seconds": 0.6085,
+      "bytes": {
+        "json": 77218,
+        "csv": 276539,
+        "png": 182127,
+        "svg": 181974,
+        "html": 423586
+      },
+      "sha256": {
+        "json": "4114752260ac56fa72aa747501c53c57219d1fef0e27e20e6cb9f98e1d28e949",
+        "csv": "e7e3a765fd5c8d3d7a677f07989d4c3926b55e2255428bc5f33b4f4b547c85d4",
+        "png": "8bf31725ecc6352337e524669aa912f7fc140128fa3a1df738f4ccf49a2b38c1",
+        "svg": "143b6cce8e3992ba43d9fcd202031d9180b384a2251d50b476688b49f3103f55",
+        "html": "ed70da8ad98da2d4f0b45465a62b5849d2f9ea090793da3dc7ca23328ae07264"
+      }
+    },
+    "D3": {
+      "source": "verification/evolution-005-D/map.json",
+      "data_sha256": "4d419dd13416bccdeb9282f7667e76ec78d0f0df63202cd724610ed4e1ffbc76",
+      "first_export_seconds": 0.7056,
+      "bytes": {
+        "json": 42960,
+        "csv": 169284,
+        "png": 162415,
+        "svg": 157505,
+        "html": 318099
+      },
+      "sha256": {
+        "json": "f14500e337b21639fcc3aa2369a62e467477cf6fc08d02ab1bceb18a28ad83c8",
+        "csv": "f4bc26aa13c58d68855449681b849b783fdef21e279ef67091c6d5486726fb8d",
+        "png": "242a8e90ef00cfa24d5e5390fb72d966bec23278a367b767b453a55b1bf855bb",
+        "svg": "82362d07bf5cdf1801f213b52538312edf1565e6ec422cd2475a4ad4fe7aecda",
+        "html": "29095ca4ebe7670bb2bc60743ebdec07fd902c00caf748a977c12861792f1dbc"
+      }
+    },
+    "D4": {
+      "source": "verification/evolution-005-D/chain.json",
+      "data_sha256": "8a7291a299f8748122f3462373147f213c815ecb90efd2d126b82900615a1631",
+      "first_export_seconds": 0.4193,
+      "bytes": {
+        "json": 985,
+        "csv": 3458,
+        "png": 80808,
+        "svg": 34822,
+        "html": 49921
+      },
+      "sha256": {
+        "json": "f0a5facde97f0495e56b060cec80dc41f30cd301fad4ea893ba75cfa68c957c4",
+        "csv": "f008744f170e553e2c53e368e01af335086992d8055f56e20eea3345052357b8",
+        "png": "7e049ff9fe7fe769b576b3cc2952c678b6f1b2267f58167b39006fae39139b7e",
+        "svg": "b91d3d8ce0da3d0e181610d7da73d56622751f81f2732a7946574293646c3ee5",
+        "html": "82b399cbf38c373c8b8bfa98e9306a2ec6335240ac1244dca923904bebfbae08"
+      }
+    },
+    "D5": {
+      "source": "verification/evolution-005-D/switch.json",
+      "data_sha256": "f7e18e19bbb23ce9a1263bfc3da4f57858a3aa9935b3062d974915fefbdf34db",
+      "first_export_seconds": 0.8515,
+      "bytes": {
+        "json": 94579,
+        "csv": 478630,
+        "png": 198202,
+        "svg": 345203,
+        "html": 751086
+      },
+      "sha256": {
+        "json": "84ecd463164239b7670efce5044fbd856f591e41e2ad2ba4d9c1d97be8ca58c2",
+        "csv": "0d3fe0029a3518dd5f7458006cb48431a21663816576692711885b3df49c83b2",
+        "png": "17e9902cb917cdb1100275676587d46621e20ab9e00335e0ea4325ded95807f1",
+        "svg": "4a27c9717ec32351461b94bfeff790e50c83c2f9e0e37982884695f4c6cbc8a6",
+        "html": "5aae76c449ca70c0f60edbe5e7bbadb07262c48c0879bda46c70b3f09ede5d96"
+      }
+    },
+    "E1": {
+      "source": "verification/attributes-005-E/quality.json",
+      "data_sha256": "4dc0c311ab116aac96d2103a9ec78d24b89f09cc369110d3c4628709730beba9",
+      "first_export_seconds": 0.5595,
+      "bytes": {
+        "json": 9164,
+        "csv": 28618,
+        "png": 115007,
+        "svg": 47626,
+        "html": 83025
+      },
+      "sha256": {
+        "json": "7a571a118415923e0d6f5ac1640b498d83b22f032904a7346ed7d5023966da61",
+        "csv": "9479cc8aef70c20feaefe24dc9ed302f18854496e5db036c8c4746f0f1276c11",
+        "png": "3c6d11fb54caff3a544dc560c3ee52b684ac4d1cc80eaa9c7d2e4193c3a73223",
+        "svg": "cae6a5c18e9acc464350d09f80aabf895d399889dc8111d2c8ee4e0da65a955b",
+        "html": "dfd33c235a0e19c784647b60ee244017651fffbae7d8f51bc55f15b827b9fa8c"
+      }
+    },
+    "E2": {
+      "source": "verification/attributes-005-E/weights.json",
+      "data_sha256": "44d5c826924a6b41839c5c41b76fc3ea8b8836d1909c3874c51ffeb65906972c",
+      "first_export_seconds": 0.4372,
+      "bytes": {
+        "json": 8707,
+        "csv": 27323,
+        "png": 110467,
+        "svg": 44226,
+        "html": 77410
+      },
+      "sha256": {
+        "json": "31b2c705bc462b831a2fabed8d23a7ef0411010496c24893e6e7dd4ee0e727e4",
+        "csv": "f5dc2bf69d18f2f10ae3a300ceffb3f8f217ab4a365133fe74caa226f4cd98ec",
+        "png": "77374660be7bc028e7e991aa0c1dabe3f6e62dfcd3074ff4db92cb757e2b0f4d",
+        "svg": "3c36a252bb6c5dcaf545607b4571f557e0cf2f7551bdc811b63413f7716527f6",
+        "html": "c4e9c53650812c407416a3823a4725558d6aac0b89f1e96abb815149a8796917"
+      }
+    },
+    "E3": {
+      "source": "verification/attributes-005-E/timeline.json",
+      "data_sha256": "5c0bce004891aeb7e119ccbd55c81307511f0dde9375176c5d6e1b524b30cc11",
+      "first_export_seconds": 0.465,
+      "bytes": {
+        "json": 8347,
+        "csv": 26237,
+        "png": 105156,
+        "svg": 42625,
+        "html": 74329
+      },
+      "sha256": {
+        "json": "fb137bd534a38a354a36c193b021200b4107dbf3458a9c2823e59303e9520556",
+        "csv": "4665cccc54d500ce75d544a1aa56aa8448e3ea6a5d2f202cf8197ab9134fb39a",
+        "png": "74968bed9b716c211c180c61cbb491dfa82469b4a7d36b2e58f4d1eeda5a72e9",
+        "svg": "5efa60e98d6012e1f10ea077da3c2bac93ecfb2327e5bb60ab626566183b947c",
+        "html": "f29e8faa06705e8c9a3436a5fa9c75c516b66de99da85ce7a2f634547faa62ba"
+      }
+    },
+    "F5": {
+      "source": "verification/visual-005-F/overlay-source.json",
+      "data_sha256": "db8be761d6489ddbf300cb941544865a23bb5d4c520c234d3050ff0bc46036f0",
+      "first_export_seconds": 0.6053,
+      "bytes": {
+        "json": 4263,
+        "csv": 13898,
+        "png": 129139,
+        "svg": 36941,
+        "html": 61499
+      },
+      "sha256": {
+        "json": "2aa6adeee64b89eebfc54fb5202368e9dd4e90c78a3950b2d12fc94cd44c745b",
+        "csv": "236a69b43fd2f9694671c32a196045fa4119673c02c3af9b761e00d6cb2e26e0",
+        "png": "e8eb2842cf5f50a60e80d9b92ff97c271e66b719cd1f9add0f1e3a2a887d6b12",
+        "svg": "2c0eb53990f2289ab06ad9985babb6572c28ca716757c20a2093cd1fba5c0ba9",
+        "html": "5cb9c365eaf6f328bc2135c209896758f5c2a3beac75749de67e42dbf030f48b"
+      }
+    }
+  },
+  "sha256": {
+    ".github/workflows/verify.yml": "455acca1e7410e2c5f6ff749e31ec93d1c567d02b151bb773d73f5acfafdc392",
+    "README.md": "fbc68f1f098a759d4b649b083d37f653d189ad9260d53c8b328ae2768862509b",
+    "implementations/visualization/__init__.py": "5b25a34a55f1ee5747c7cb78c3909d0260de4e96dde4a108a91f19e9abe087f1",
+    "implementations/visualization/__main__.py": "480d9c6ea7933e84d7f6bcae1a9f285151f62eab3cb2be7c90d91cbf3c714cdb",
+    "implementations/visualization/attributes.py": "cc111b714ad9b7ee6a089b22e4a1b342c18e9233c6df8ed66d80ff22ca29eb99",
+    "implementations/visualization/contract.py": "fcefa1cd974220d6742b253ecfc977d97c6caebcbbafe0b9d4d40e6e188a9479",
+    "implementations/visualization/evolution.py": "e78783d77120baa8f8a86e85c67e4157164b701e0eee6f03f7e1ba00064987d1",
+    "implementations/visualization/export.py": "137cf01e1c438f325d9ded0411d6d57b8cbf959715769af8b260545703bbe2cb",
+    "implementations/visualization/geometry.py": "daf3ed210165877d0be9b40b439e0e773e78b5c3194cb6ed566e7e3f3e496b30",
+    "implementations/visualization/overlay.py": "999db2dd3a0b3d9f69cfdb85955ef60dc1fd40e38d47f761022199419ed80394",
+    "implementations/visualization/plots.py": "54946c62c310acaeffd511a754732c505c03e97c0120529c62221d61e6c374ba",
+    "implementations/visualization/style.py": "b526603bda1d031fe19a361effe25caf899009f04e25ff63b6667604d65e2b1a",
+    "implementations/visualization/terrain.py": "224e6c80aec5915ce7b12f6d32dbce2d23ec2dc91053b7e2fc3ef01d2fa20165",
+    "interfaces/visualization-result.schema.json": "15db33a108f490b4664bf5a89c70c6f5f848a283e928f8e58b01abf95cc0131b",
+    "interfaces/visualization.md": "d24902fba3a540816c58616f1328718a86fe59735284fee231f821b03cb164c1",
+    "interfaces/visualization.schema.json": "9ddf7838dcaf8a336fb8d025888cb43ca428856024b2adb82ee061003c370868",
+    "models/visualization.md": "1d1c08ac310b75eee7d588b102b7135ecb03c4cae3f170e40de5f8c45f9389fa",
+    "models/visuals/C1.png": "bbb2caaa8f007f3979b749f8dd39c7e24a4a8e9184b0bcb139970b92f622e203",
+    "models/visuals/C2.png": "b6fd29e53bf887a8e24cd27cec01e4065e4657104c4e964070b9f2a654737c54",
+    "models/visuals/C3.png": "193d69b71698faf816f449e83c19ffff54dba5920480007cf6e97eb13f03dc69",
+    "models/visuals/C4.png": "30d163ce9a88a8b6c344c6610a6b709e6dbaee868a2de92f440e1e81210980ed",
+    "models/visuals/D1.png": "3c63fa969ad1bba8e2ea0c3c05d7803c4f9ed325bfcd7d18e94119ffa0f85282",
+    "models/visuals/D2.png": "8bf31725ecc6352337e524669aa912f7fc140128fa3a1df738f4ccf49a2b38c1",
+    "models/visuals/D3.png": "242a8e90ef00cfa24d5e5390fb72d966bec23278a367b767b453a55b1bf855bb",
+    "models/visuals/D4.png": "7e049ff9fe7fe769b576b3cc2952c678b6f1b2267f58167b39006fae39139b7e",
+    "models/visuals/D5.png": "17e9902cb917cdb1100275676587d46621e20ab9e00335e0ea4325ded95807f1",
+    "models/visuals/E1.png": "3c6d11fb54caff3a544dc560c3ee52b684ac4d1cc80eaa9c7d2e4193c3a73223",
+    "models/visuals/E2.png": "77374660be7bc028e7e991aa0c1dabe3f6e62dfcd3074ff4db92cb757e2b0f4d",
+    "models/visuals/E3.png": "74968bed9b716c211c180c61cbb491dfa82469b4a7d36b2e58f4d1eeda5a72e9",
+    "models/visuals/F5.csv": "236a69b43fd2f9694671c32a196045fa4119673c02c3af9b761e00d6cb2e26e0",
+    "models/visuals/F5.html": "5cb9c365eaf6f328bc2135c209896758f5c2a3beac75749de67e42dbf030f48b",
+    "models/visuals/F5.json": "2aa6adeee64b89eebfc54fb5202368e9dd4e90c78a3950b2d12fc94cd44c745b",
+    "models/visuals/F5.png": "e8eb2842cf5f50a60e80d9b92ff97c271e66b719cd1f9add0f1e3a2a887d6b12",
+    "models/visuals/F5.svg": "2c0eb53990f2289ab06ad9985babb6572c28ca716757c20a2093cd1fba5c0ba9",
+    "models/visuals/README.md": "ec1a484f72f9dc6b7178253198fc73925a2edaaece407543dba814e2d00899d9",
+    "operations/handover-005.md": "51145879e62c55d145aff32c577c10f7e37ca7cc7ec5ac1412da821f0206bb45",
+    "operations/issues.md": "bef7ae7a51048e2df5df59c17607b56a86ba280d672438e7e59b5be6c9112dfc",
+    "operations/progress-005.md": "eecf5902b84cd73d4ea281ca1777f3e420d05c9f63f20b6f62e9227e2a8ab2d2",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_visual_attributes.py": "44554a2060638e65a4d6fc2a3781b150fb0f991ce5662024fe3218d53b626882",
+    "tests/test_visual_contract.py": "554b1503a549b0963ea6dbb32451f8e6d86dda4b888835a5c31dfbe7ab254cb5",
+    "tests/test_visual_evolution.py": "b52e6a5c7d1847679dfd65509140f4e201536b4c793971e55a156ceb4062ff33",
+    "tests/test_visual_export.py": "d91d2d2576d2df5b109971d8d1d08db2ca981032c2c313bdc8d87b72a479029c",
+    "tests/test_visual_integration.py": "f2146a723f7800add19e16e167e82cd55dc28edb0799e40f96bda0e2b665799f",
+    "tests/test_visual_overlay.py": "1ad3d650afbb9f80ef3be00342abf50b85dd8aa9e88190d054ed84c2f7ded1e6",
+    "tests/test_visual_terrain.py": "0254a49804281e6cc58d62363273dd4e8bd96276f7b5ed90715a3257833ed3a8",
+    "verification/attributes-005-E/quality.json": "e1dc9679a7f5b37cf213ae08eab6a98731b72efacb0ab7d0834f696517285253",
+    "verification/attributes-005-E/timeline.json": "8fcdd95c76ecd82d1bb7c7159be6b011e217a8d4603d7fe1999149ea8f32291a",
+    "verification/attributes-005-E/weights.json": "f61164953c4b5f49af84a3e65393c9351b30272495f2bf9bd69115c2c0182605",
+    "verification/evolution-005-D/chain.json": "ca22c37340fc05c3ed30a92b8b10a8d49dcea939886e18a8afdea47f939f4698",
+    "verification/evolution-005-D/map.json": "2d03156cf0799c375b6c12d40fc3ed111beac970a0c704b12c095fd95793584b",
+    "verification/evolution-005-D/saddle.json": "65e69d4302fa2cb7a28d48a232d663acb16b40f40d5310c6d10caa112c2a0655",
+    "verification/evolution-005-D/stable.json": "b5bc7a337ff4b6347b334b5e0ecdf8d45505b719e5c45ec7ef0a52d747f09065",
+    "verification/evolution-005-D/switch.json": "abae257e99b37115737a9071d73f43147e4ad00643bea49d574e24276e431c25",
+    "verification/replay_005_F.py": "874c83c334eb39c229d55e9b32ca87c8dfc8b26ce979e2ec1efc0fee3bf7ba89",
+    "verification/terrain-005-C/attributes.json": "450168a31fb8cffc7da411bc4fe4c0cb4b562418f076f13e18f443aca5171ba4",
+    "verification/terrain-005-C/constrained.json": "82ebfd39621e836d534c62dace502c008a3ceacfd649c133a9594bdf6e68c073",
+    "verification/terrain-005-C/convex.json": "0826788a75e171ecb29eecbfe7524472e075cb890a7571fb1ea183eee0fc9c7a",
+    "verification/terrain-005-C/saddle.json": "c60458010b27a80f858018801c99e4efd0f49c25e86c71a88bddf3f5215db9db",
+    "verification/visual-005-F/overlay-source.json": "ab00de8554b7cdab24e07c5cc4d4d626ebd01ebbbafb3f83f137f0cb09ac92c5"
+  }
+}

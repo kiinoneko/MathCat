@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-19",
+  "branch": "directive-005",
+  "base_sha": "e6676ac57ba2a09ee82be4244204fe069ba52f94",
+  "tested_sha": "707518e93dfd8e47a6f4921cb2b6de20df9aedd5",
+  "scope": "第005-G号。小規模な単純グラフの断面比較、確認辺での分析と既存E・C・D・Fへの接続。",
+  "reviewer": "Codex（実装担当による検算）",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 261,
+    "added": 33,
+    "total": 294,
+    "seconds": 95.977,
+    "by_module": {
+      "contract": 5,
+      "structure": 4,
+      "measures": 5,
+      "groups": 4,
+      "series": 4,
+      "bridge": 4,
+      "integration": 7
+    }
+  },
+  "ci": {
+    "G1": {
+      "sha": "a1a6c2ee23c3f42613086b6f0f1598a3eb2e7cd6",
+      "run": 50381889738,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155436619195
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155436619534
+        ]
+      ]
+    },
+    "G2": {
+      "sha": "bb59e31fe2fefbf45094a22686082faea75a7426",
+      "run": 50382047664,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155437193268
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155437193824
+        ]
+      ]
+    },
+    "G3": {
+      "sha": "41a4ab1f499101a6bd3f3bc3c62cdec6d6b5b5a9",
+      "run": 50382205977,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155437748222
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155437748975
+        ]
+      ]
+    },
+    "G4": {
+      "sha": "946dd7471a95e15acee466a2190d2b0f8ab78045",
+      "run": 50382356061,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155438246015
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155438246824
+        ]
+      ]
+    },
+    "G5": {
+      "sha": "407bd5c1b273464849773a3335f0ee4075510447",
+      "run": 50382491773,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155438729715
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155438730241
+        ]
+      ]
+    },
+    "G6": {
+      "sha": "09c2bcaba91d1e738a1e8185cf533c9c0a9019ca",
+      "run": 50382732967,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155439583918
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155439584183
+        ]
+      ]
+    },
+    "G7": {
+      "sha": "707518e93dfd8e47a6f4921cb2b6de20df9aedd5",
+      "run": 50383355964,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155441769655
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155441770737
+        ]
+      ]
+    }
+  },
+  "ci_scope": "各段階のpushで両環境合格。目録登録分はGitHubの履歴とActionsで確認。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "python -m verification.replay_005_G --write /tmp/g7-final",
+    "python -m verification.replay_005_G --strict-images"
+  ],
+  "checks": [
+    "小規模グラフ128通りの全単純路と最短費用・到達・媒介を比較",
+    "16頂点240辺、非連結、孤立、同率、強弱連結、入力拒否",
+    "2三角形の分割Q=5/14、層間の一致度6/7、未確認辺の区別",
+    "CSV各行とJSON、PNGの全49セルと断面ハッシュを照合",
+    "架空例2件、断面5件、全21出力を各2回生成し一致。初回固定のPCA、静的・動的地形、実行計画を再現"
+  ],
+  "references": [
+    "models/network/layers.json",
+    "models/network/linked.json",
+    "models/network/README.md"
+  ],
+  "limitations": [
+    "16頂点・8断面・262144バイト、正整数費用。強さは比較用",
+    "群は無向射影による貪欲分割。中心性は権限や因果の指標ではない",
+    "実データによる校正・実証は未実施。MC-ISSUE-028〜030"
+  ],
+  "environment": {
+    "commit_sha": "707518e93dfd8e47a6f4921cb2b6de20df9aedd5",
+    "dirty": false,
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0"
+    },
+    "python": "3.12.16",
+    "source_sha256": "702ae1f4f23bc9a814846422ab80951b5443c08e6ef6348bc5ea65aba6408526",
+    "system": "Linux"
+  },
+  "render_packages": {
+    "matplotlib": "3.10.8",
+    "contourpy": "1.3.3",
+    "pillow": "13.0.0"
+  },
+  "outputs": {
+    "layers.json": "21c3205ac2606a3e13b22053da9977923481f6435020c09415075bc89edd8f87",
+    "layers.csv": "5d864c513eeab33018561c64c4b27a4f892e726fb9ee809d14887f1c127bf0d5",
+    "layers.0.png": "ff9ff25deb3894b30372179afb7db10ec9c49bf7d17af4691612eb0b60eddd22",
+    "layers.1.png": "c10e9266130a83f50dac9680ccc7db18c6327e4443ee72ea726da3da3b73cc10",
+    "layers.2.png": "83cf3a4e2c6dbe893636547657246df9637a9336e788bb2d7df5761898f63591",
+    "linked.json": "5106c2863ff046c5871a259e51f95f4454e321a723394f897a81a9f2b7ee5f94",
+    "linked.csv": "eb54d1a9e007d983e7a2838b9327ace3d3a91d92c96f66ba991633b1c702a25b",
+    "linked.0.png": "ef78e3fb3663d606fda437d3c0c244727ab44f50a420cbe7046d9a2f68820408",
+    "linked.1.png": "d638d0c6d618b96161966356f7f5d1912c9a2d2ad40436fe6222b2f245841dea",
+    "linked.attributes.json": "f687ef13c41f9175a08cf1b2014c7ecacf625c587b3b6698aadd1dcde952256a",
+    "linked.attributes.csv": "23f17f4232537c4135d37b374b40475b61b1e22d827d3de593bdca39237c3261",
+    "linked.attributes.png": "3968b579fa59f9a0a9a0021dfcabfbf333e508cd88efd3711acbfc647525313d",
+    "linked.terrain.json": "25e31819537d850fcb566d2c847514ff33d5f4105b6a74e18445875c010cea66",
+    "linked.terrain.csv": "69fa2de69ffda92ab5e735f5d8998f6881b6965efb792846167c81a02a072f7b",
+    "linked.terrain.png": "8f5852587936648e9d9c3e31da4cc9eb03b7b3aacffed212f60549b69a868190",
+    "linked.evolution.json": "5b7a5f0ddf657e9608d684e8519918409aaf0270b773efc040474af811705719",
+    "linked.evolution.csv": "7bd94a04208a79372a432d9fe3836166742a4a193b452760d8ee0755d7aca0ed",
+    "linked.evolution.png": "b16db520adabb132575f830e884f9943abfb21073951cb71a8ae49ecd6c9ae29",
+    "linked.overlay.json": "15332704a29172e7b52599b03a1e8474d466fd6a9e3f46f5d1c50515b889e945",
+    "linked.overlay.csv": "f64f69209353a309256ff417f2ede827e8698155d251cf0d1cbe1a3094a69709",
+    "linked.overlay.png": "a1dd4548df40560f5bf951b4712481ac1802fc7f8ed66d44d0b416a345e4c75f"
+  },
+  "hash_scope": "G号変更ファイル（本目録を除く）と再利用した主要ファイル。各目録は記録時のコミットと照合。",
+  "sha256": {
+    ".github/workflows/verify.yml": "455acca1e7410e2c5f6ff749e31ec93d1c567d02b151bb773d73f5acfafdc392",
+    "README.md": "e141156856640b9e7326f402c08d18de0c2638e4346f99c2fab60c15b97b479c",
+    "implementations/attributes/output.py": "4d626d32399de6e5be11343c69d0950d5079b03a27f01eb0e2477666285e9583",
+    "implementations/centrality.py": "2d97ce40224862b1a46a005972c22741b34edcaacb1b2f92618265e655b875da",
+    "implementations/network/__init__.py": "cc02e2465e5f99ddcd4e73ba613a5861a33357114daf39143f2735ad36e58426",
+    "implementations/network/__main__.py": "0cf4bc900c14b04752e3922ddaba8e311181d8a9b92e011323f8dde8946b70cf",
+    "implementations/network/bridge.py": "d02bd10771c7e89b470a05630c24fe0741afd27be701c1ba29f313757db43d5f",
+    "implementations/network/contract.py": "2c6d7ff432261ffb29101def67eecc5a3e276bd47da2a527b7cfb6b998010a8f",
+    "implementations/network/groups.py": "a489c6945609dc9e28d7e2f6083289fc110693f915fac004e4d1fb6a25ef8874",
+    "implementations/network/measures.py": "4a6ae139ea515bb6ef4c5f00a5f5349656f1d96c0464e494e367b9daaf25dc41",
+    "implementations/network/output.py": "3eb9eda569cab07e854184f0672bffe0942e7879603a19e8c4ce35f65ae53e8b",
+    "implementations/network/series.py": "193cd81ec11cdc5df00e21de0994c11eaa4268798b330050e24137cbe9930849",
+    "implementations/network/structure.py": "ee9a9937c3dbe6129bd0a5a47123c47d3c81f2bc3c81551eec3b03e30b68f4a1",
+    "implementations/networks.py": "ff952617852a46bb09d3d92f388beaee75296229322ee6c5f6c86365259f3b0c",
+    "implementations/visualization/export.py": "137cf01e1c438f325d9ded0411d6d57b8cbf959715769af8b260545703bbe2cb",
+    "interfaces/network-result.schema.json": "f95c019af97edf40f50fb348880484e253faac41b7b02c1bca988d0ccc6d6eb2",
+    "interfaces/network.schema.json": "466becf5a7d17c060f85314c4c06e84a57f58f186b01c30700998b3200c4bef9",
+    "models/network/README.md": "44e1382b8e9404b29cf59a1e67373bfa06f6ed9dc16852c72ce2a98bd9d22dc6",
+    "models/network/layers.0.png": "ff9ff25deb3894b30372179afb7db10ec9c49bf7d17af4691612eb0b60eddd22",
+    "models/network/layers.1.png": "c10e9266130a83f50dac9680ccc7db18c6327e4443ee72ea726da3da3b73cc10",
+    "models/network/layers.json": "5e6fdce6873dffeff4646dd6cf3d3d0f777d119df90113309443299c8b5fd233",
+    "models/network/linked.json": "4894d4b4413d8f4cc91cf3be66b185fa8c72fd0e0c0038b97409231e233a8f02",
+    "models/network/linked.overlay.png": "a1dd4548df40560f5bf951b4712481ac1802fc7f8ed66d44d0b416a345e4c75f",
+    "operations/handover-005.md": "6b9ee826bb1d8c3b589851569761c82e1c5676cdd565c1222435eea2ab261c4e",
+    "operations/issues.md": "34f2e16ee980f05d975696c29178f519646eed351115fb36a3fb2f450bdb38e8",
+    "operations/progress-005.md": "fbb779daad06da200f3f2e5e72eddfc7b39bd7d3b3737afa096de8eb9090bb9c",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_network_bridge.py": "2fc0e1946cdd731b2ed32d3bdc8fcb9539cd02f5d7325cf06928fafbfd43361b",
+    "tests/test_network_contract.py": "ff402d6385fde5815fe15930b42c3118232a1a08cc898f262c7acadea90c75fc",
+    "tests/test_network_groups.py": "7aa5b0bb6763ef52541f15b388d7930f9237c649fed87639e310b6d819df8b49",
+    "tests/test_network_integration.py": "be5c6e91d35c92bd62782d17373bf099a975488087d7999325d05ad9118b0ddd",
+    "tests/test_network_measures.py": "35c8ebf8f4a1b50c829497841854616c2cd08bac2903414bcc6a0f31947b8c74",
+    "tests/test_network_series.py": "482132e4d63f299fcced049860c01bfa6e6d7d68a3724b8f53f05c326a0d94c3",
+    "tests/test_network_structure.py": "e988cd823a480c7431bb27e12deee93bc88a8babaa2da9ba50397b3f357f8535",
+    "verification/network-005-G/layers.csv": "5d864c513eeab33018561c64c4b27a4f892e726fb9ee809d14887f1c127bf0d5",
+    "verification/network-005-G/layers.json": "21c3205ac2606a3e13b22053da9977923481f6435020c09415075bc89edd8f87",
+    "verification/network-005-G/linked.json": "5106c2863ff046c5871a259e51f95f4454e321a723394f897a81a9f2b7ee5f94",
+    "verification/replay_005_E.py": "f78c5c848883b048c54e84b3602f34060f844fb121eed32a04738199494a48fa",
+    "verification/replay_005_G.py": "fe03916e6a0406c7f1dc07f297c1de4daeb2c53cf4c67e9d4fe0c7864df6d0f8"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version":"0.1.0",
+  "catalog":"interfaces/capabilities.json",
+  "selection":"既存機能を検索し、条件・尺度・単位・版・限界を確認して利用側が確定。曖昧な指令から値や重みを生成しない。",
+  "intents":{
+    "検査":{"function":"model","needs":["登録票","手法と知識ID"]},
+    "連続計算":{"function":"pipeline","needs":["登録票","型付き工程","呼出上限"]},
+    "地形":{"function":"terrain","needs":["座標","基準","場と制約"]},
+    "変化":{"function":"evolution","needs":["初期状態","時間則","時間軸"]},
+    "分類":{"function":"attributes","needs":["属性尺度","対象行","欠測規則","重み・乱数種"]},
+    "描画":{"function":"visualization","needs":["対応する検査済み結果","原典","表示設定"]},
+    "経路":{"function":"method.dijkstra","needs":["非負重み有向グラフ","始点"]},
+    "関係":{"function":"network","needs":["頂点","辺","方向と観測範囲"]},
+    "推定":{"function":"uncertainty","needs":["標本と抽出設計","誤差・欠測規則","推定条件"]},
+    "配分":{"function":"decision","needs":["候補又は変数","目的と制約又は容量","仮定"]}
+  },
+  "procedure":[
+    {"phase":"select","check":"機能ID、理論専用の除外、適用条件と既存参照例"},
+    {"phase":"prepare","check":"版、出典、原記録、変換根拠、単位、尺度、型、上限"},
+    {"phase":"run","check":"依存順と分岐、同一依頼中の重複抑制、失敗した枝の隔離"},
+    {"phase":"verify","check":"応答の照合、数学的保証・検算・実証の区分、適用限界"},
+    {"phase":"handover","check":"依頼と応答、提供版、検査結果と未完了箇所を保存"}
+  ],
+  "checkpoint":["branch","commit_sha","request_sha256","source","environment","completed","pending","reason","next_check"],
+  "resume":["作業差分・退避と先頭SHA、進捗台帳、CIを照合","完了済み工程を保持し未完了の工程から再開","計算が途中で切れた依頼は元の入力と提供版を照合して再実行","未検証の中間値を読み込まない"]
+}

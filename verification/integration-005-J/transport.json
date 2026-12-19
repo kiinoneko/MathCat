@@ -1,0 +1,61 @@
+{
+  "calls": 2,
+  "request_sha256": "d10c1dd48b03eded3b50362ecfdf388fe9088359988ce607e4ef5b72e2e599a5",
+  "results": {
+    "allocation": {
+      "cut_capacity": "5",
+      "feasible": true,
+      "flow": {
+        "a": {
+          "b": "1",
+          "t": "2"
+        },
+        "b": {
+          "t": "3"
+        },
+        "s": {
+          "a": "3",
+          "b": "2"
+        },
+        "t": {}
+      },
+      "global_guaranteed": true,
+      "source_side": [
+        "a",
+        "s"
+      ],
+      "status": "optimal",
+      "unit": "kg",
+      "value": "5"
+    },
+    "shortest": {
+      "distances": {
+        "a": "2",
+        "b": "3",
+        "s": "0",
+        "t": "4"
+      },
+      "paths": {
+        "a": [
+          "s",
+          "a"
+        ],
+        "b": [
+          "s",
+          "a",
+          "b"
+        ],
+        "s": [
+          "s"
+        ],
+        "t": [
+          "s",
+          "a",
+          "b",
+          "t"
+        ]
+      },
+      "unbounded": []
+    }
+  }
+}

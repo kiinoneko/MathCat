@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathCat 属性分析結果 v0.1.0",
+  "$defs": {
+    "vector": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "number"}},
+    "matrix": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/vector"}},
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "units", "mean", "sd", "weights", "axes"],
+      "properties": {
+        "keys": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "units": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "mean": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "sd": {"$ref": "#/$defs/vector"},
+        "weights": {"$ref": "#/$defs/vector"},
+        "axes": {"$ref": "#/$defs/matrix"}
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "categories", "local_scores", "baseline_scores", "error", "labels"],
+      "properties": {
+        "id": {"type": "string"},
+        "status": {"type": "object", "additionalProperties": {"enum": ["missing", "unknown", "present"]}},
+        "categories": {"type": "object", "additionalProperties": {"anyOf": [{"type": "string"}, {"type": "null"}]}},
+        "local_scores": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "baseline_scores": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "error": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kmeans", "hierarchy"],
+          "properties": {
+            "kmeans": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
+            "hierarchy": {"anyOf": [{"type": "integer"}, {"type": "null"}]}
+          }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "time", "local_frame", "points"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit"],
+          "properties": {"value": {"type": "number"}, "unit": {"type": "string"}}
+        },
+        "local_frame": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]},
+        "points": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"$ref": "#/$defs/point"}}
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ids", "excluded", "statuses", "categories", "numeric", "units", "raw", "statistics", "active", "weights", "z", "minmax"],
+      "properties": {
+        "ids": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"type": "string"}},
+        "excluded": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}},
+        "statuses": {
+          "type": "object",
+          "additionalProperties": {"type": "object", "additionalProperties": {"enum": ["missing", "unknown", "present"]}}
+        },
+        "categories": {"type": "object"},
+        "numeric": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "units": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "raw": {"$ref": "#/$defs/matrix"},
+        "statistics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["mean", "exact_mean", "sd", "constant", "iqr_flags"],
+            "properties": {
+              "mean": {"type": "number"},
+              "exact_mean": {"type": "string"},
+              "sd": {"type": "number"},
+              "constant": {"type": "boolean"},
+              "iqr_flags": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}}
+            }
+          }
+        },
+        "active": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}},
+        "weights": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "number"}},
+        "z": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "items": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "number"}}
+        },
+        "minmax": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "items": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "number"}}
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "n", "denominator", "units", "covariance", "correlation", "collinearity", "causal_inference"],
+      "properties": {
+        "keys": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "n": {"type": "integer"},
+        "denominator": {"type": "integer"},
+        "units": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "covariance": {"$ref": "#/$defs/matrix"},
+        "correlation": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {"anyOf": [{"type": "number"}, {"type": "null"}]}
+          }
+        },
+        "collinearity": {
+          "type": "object",
+          "required": ["status", "rank", "condition", "vif"],
+          "properties": {
+            "status": {"type": "string"},
+            "rank": {"type": "integer"},
+            "condition": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+            "vif": {"type": "object"}
+          }
+        },
+        "causal_inference": {"enum": [false]}
+      }
+    },
+    "reduction": {
+      "type": "object",
+      "required": ["status", "requested", "retained", "rank", "scores", "frame", "discarded_fraction"],
+      "properties": {
+        "status": {"enum": ["ok", "no_variation"]},
+        "requested": {"type": "integer"},
+        "retained": {"type": "integer"},
+        "rank": {"type": "integer"},
+        "scores": {"anyOf": [{"$ref": "#/$defs/matrix"}, {"type": "null"}]},
+        "frame": {"anyOf": [{"$ref": "#/$defs/frame"}, {"type": "null"}]},
+        "discarded_fraction": {"anyOf": [{"type": "number"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"status": {"enum": ["ok"]}}},
+      "then": {
+        "type": "object",
+        "required": ["frame", "scores", "discarded_fraction", "frame_sha256", "retained_fraction", "eigenvalues", "explained", "cumulative", "svd", "row_error", "reconstruction_norm", "tied_after", "cuts_tie", "restored"],
+        "properties": {
+          "frame": {"$ref": "#/$defs/frame"},
+          "scores": {"$ref": "#/$defs/matrix"},
+          "discarded_fraction": {"type": "number"},
+          "frame_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "retained_fraction": {"type": "number"},
+          "eigenvalues": {"$ref": "#/$defs/vector"},
+          "explained": {"$ref": "#/$defs/vector"},
+          "cumulative": {"$ref": "#/$defs/vector"},
+          "svd": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["u", "singular", "vt", "residual"],
+            "properties": {
+              "u": {"$ref": "#/$defs/matrix"},
+              "singular": {"$ref": "#/$defs/vector"},
+              "vt": {"$ref": "#/$defs/matrix"},
+              "residual": {"type": "number"}
+            }
+          },
+          "row_error": {"$ref": "#/$defs/vector"},
+          "reconstruction_norm": {"type": "number"},
+          "tied_after": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "integer"}},
+          "cuts_tie": {"type": "boolean"},
+          "restored": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["raw", "keys", "units", "rmse"],
+            "properties": {
+              "raw": {"$ref": "#/$defs/matrix"},
+              "keys": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+              "units": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+              "rmse": {"$ref": "#/$defs/vector"}
+            }
+          }
+        }
+      },
+      "else": {
+        "type": "object",
+        "required": ["frame", "retained", "scores", "discarded_fraction"],
+        "properties": {
+          "frame": {"type": "null"},
+          "retained": {"enum": [0]},
+          "scores": {"type": "null"},
+          "discarded_fraction": {"type": "null"}
+        }
+      }
+    },
+    "partition": {
+      "type": "object",
+      "required": ["labels", "members", "silhouette", "mean_silhouette"],
+      "properties": {
+        "labels": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "integer"}},
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}}
+        },
+        "silhouette": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]},
+        "mean_silhouette": {"anyOf": [{"type": "number"}, {"type": "null"}]}
+      }
+    },
+    "groups": {
+      "type": "object",
+      "required": ["status", "ids", "geometry", "cosine", "kmeans", "hierarchy", "k", "seed"],
+      "properties": {
+        "status": {"enum": ["ok", "no_variation", "insufficient_distinct_points", "no_converged_start"]},
+        "ids": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "string"}},
+        "geometry": {
+          "anyOf": [{"type": "object", "required": ["distances", "similarities"], "properties": {"distances": {"$ref": "#/$defs/matrix"}, "similarities": {"$ref": "#/$defs/matrix"}}}, {"type": "null"}]
+        },
+        "cosine": {
+          "anyOf": [{"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"anyOf": [{"type": "number"}, {"type": "null"}]}}}, {"type": "null"}]
+        },
+        "kmeans": {"anyOf": [{"$ref": "#/$defs/partition"}, {"type": "null"}]},
+        "hierarchy": {"anyOf": [{"$ref": "#/$defs/partition"}, {"type": "null"}]},
+        "k": {"type": "integer"},
+        "seed": {"type": "integer"}
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "request", "request_sha256", "execution", "empirical_status", "environment", "knowledge", "matrix", "relations", "reduction", "groups"],
+      "properties": {
+        "schema_version": {"enum": ["0.1.0"]},
+        "request": {"type": "object"},
+        "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "execution": {"enum": ["ok"]},
+        "empirical_status": {"enum": ["not_tested"]},
+        "environment": {
+          "type": "object",
+          "required": ["commit_sha", "source_sha256", "packages"],
+          "properties": {
+            "commit_sha": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+            "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "packages": {"type": "object"}
+          }
+        },
+        "knowledge": {"type": "object", "additionalProperties": {"type": "string"}},
+        "matrix": {"$ref": "#/$defs/attributes"},
+        "relations": {"$ref": "#/$defs/relations"},
+        "reduction": {"$ref": "#/$defs/reduction"},
+        "groups": {"$ref": "#/$defs/groups"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "baseline", "alternative", "kind", "changes", "ids", "baseline_only", "alternative_only", "discarded_fractions", "distance_delta", "frozen", "partitions"],
+      "properties": {
+        "schema_version": {"enum": ["0.1.0"]},
+        "baseline": {"$ref": "#/$defs/snapshot"},
+        "alternative": {"$ref": "#/$defs/snapshot"},
+        "kind": {"enum": ["scenario", "time"]},
+        "changes": {"type": "object"},
+        "ids": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}},
+        "baseline_only": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}},
+        "alternative_only": {"type": "array", "minItems": 0, "maxItems": 16, "items": {"type": "string"}},
+        "discarded_fractions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"anyOf": [{"type": "number"}, {"type": "null"}]}
+        },
+        "distance_delta": {
+          "anyOf": [{"type": "array", "minItems": 0, "maxItems": 16, "items": {"$ref": "#/$defs/vector"}}, {"type": "null"}]
+        },
+        "frozen": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {"status": {"enum": ["ok", "no_baseline_variation_or_pairs", "missing_baseline_attributes"]}}
+        },
+        "partitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kmeans", "hierarchy"],
+          "properties": {
+            "kmeans": {"anyOf": [{"type": "object"}, {"type": "null"}]},
+            "hierarchy": {"anyOf": [{"type": "object"}, {"type": "null"}]}
+          }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["specification", "frame_sha256", "static", "dynamic", "endpoint"],
+      "properties": {
+        "specification": {"type": "object"},
+        "frame_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "static": {
+          "type": "object",
+          "required": ["execution", "scene", "pipeline"],
+          "properties": {"execution": {"enum": ["ok"]}, "scene": {"type": "object"}, "pipeline": {"type": "object"}}
+        },
+        "dynamic": {
+          "anyOf": [{"type": "object", "required": ["execution", "samples", "segments"], "properties": {"execution": {"enum": ["ok"]}, "samples": {"type": "array", "minItems": 2, "maxItems": 51, "items": {"type": "object"}}, "segments": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "object"}}}}, {"type": "null"}]
+        },
+        "endpoint": {
+          "anyOf": [{"type": "object", "additionalProperties": false, "required": ["id", "supplied_projection", "modeled", "residual"], "properties": {"id": {"type": "string"}, "supplied_projection": {"$ref": "#/$defs/vector"}, "modeled": {"$ref": "#/$defs/vector"}, "residual": {"$ref": "#/$defs/vector"}}}, {"type": "null"}]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "job_sha256", "kind", "analysis", "connection", "coordinate_unit", "baseline_frame", "views"],
+  "properties": {
+    "schema_version": {"enum": ["0.1.0"]},
+    "job_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "kind": {"enum": ["single", "scenario", "time"]},
+    "analysis": {"type": "object"},
+    "connection": {"anyOf": [{"$ref": "#/$defs/connection"}, {"type": "null"}]},
+    "coordinate_unit": {"enum": ["1"]},
+    "baseline_frame": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]},
+    "views": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/view"}}
+  },
+  "if": {"properties": {"kind": {"enum": ["single"]}}},
+  "then": {"properties": {"analysis": {"$ref": "#/$defs/snapshot"}, "views": {"maxItems": 1}}},
+  "else": {"properties": {"analysis": {"$ref": "#/$defs/comparison"}, "views": {"minItems": 2}}}
+}

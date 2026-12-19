@@ -1,0 +1,1217 @@
+{
+  "schema_version": "0.1.0",
+  "purpose": "既存の架空モデルの重み、発展則、分類、未知の辺に対する感度を個別に検算する。",
+  "scenarios": {
+    "terrain": {
+      "baseline": {
+        "schema_version": "0.1.0",
+        "id": "MC-MOD-005301",
+        "run_id": "static-1",
+        "name": "架空例1　凸地形",
+        "purpose": "既存二次モデルの計算例と格子の最小点を照合する。",
+        "data_basis": "simulated",
+        "assumptions": [
+          "架空の特性値を同じ時点で比較する。",
+          "基準点と評価条件は検算用の仮定である。"
+        ],
+        "limitations": [
+          "係数間の相互作用を置かない。",
+          "現実の因果や実測値への適合性は検証していない。"
+        ],
+        "space": {
+          "target_set": {
+            "definition": "指定した属性の組で表す仮想状態",
+            "unit_of_analysis": "一つの状態",
+            "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+          },
+          "dimension": 2,
+          "axes": [
+            {
+              "key": "u",
+              "meaning": "第1属性",
+              "kind": "abstract",
+              "unit": "1",
+              "scale": "interval",
+              "basis": {
+                "kind": "assumed",
+                "reason": "解析解と照合するための架空の連続座標。"
+              },
+              "bounds": [
+                null,
+                null
+              ],
+              "normalization": {
+                "mode": "affine",
+                "origin": 0,
+                "span": 1,
+                "reason": "初めから無次元のため恒等変換。"
+              },
+              "weight": 2,
+              "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+            },
+            {
+              "key": "v",
+              "meaning": "第2属性",
+              "kind": "abstract",
+              "unit": "1",
+              "scale": "interval",
+              "basis": {
+                "kind": "assumed",
+                "reason": "解析解と照合するための架空の連続座標。"
+              },
+              "bounds": [
+                null,
+                null
+              ],
+              "normalization": {
+                "mode": "affine",
+                "origin": 0,
+                "span": 1,
+                "reason": "初めから無次元のため恒等変換。"
+              },
+              "weight": 4,
+              "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+            }
+          ],
+          "reference": {
+            "axes": [
+              "u",
+              "v"
+            ],
+            "units": [
+              "1",
+              "1"
+            ],
+            "values": [
+              1,
+              2
+            ]
+          },
+          "reference_reason": "既存の対角モデルと同じ基準点を使う。",
+          "points": [
+            {
+              "id": "probe",
+              "role": "evaluation",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                3,
+                -1
+              ]
+            },
+            {
+              "id": "g01",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "g02",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": "g03",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                3
+              ]
+            },
+            {
+              "id": "g11",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "g12",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "g13",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                3
+              ]
+            },
+            {
+              "id": "g21",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                1
+              ]
+            },
+            {
+              "id": "g22",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "g23",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "p": 2,
+        "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+        "field": {
+          "role": "potential",
+          "sense": "min",
+          "kind": "diagonal",
+          "reason": "正の対角係数から既知の大域最小値を検算する。"
+        },
+        "constraints": []
+      },
+      "alternative": {
+        "schema_version": "0.1.0",
+        "id": "MC-MOD-005301",
+        "run_id": "static-1",
+        "name": "架空例1　凸地形",
+        "purpose": "既存二次モデルの計算例と格子の最小点を照合する。",
+        "data_basis": "simulated",
+        "assumptions": [
+          "架空の特性値を同じ時点で比較する。",
+          "基準点と評価条件は検算用の仮定である。"
+        ],
+        "limitations": [
+          "係数間の相互作用を置かない。",
+          "現実の因果や実測値への適合性は検証していない。"
+        ],
+        "space": {
+          "target_set": {
+            "definition": "指定した属性の組で表す仮想状態",
+            "unit_of_analysis": "一つの状態",
+            "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+          },
+          "dimension": 2,
+          "axes": [
+            {
+              "key": "u",
+              "meaning": "第1属性",
+              "kind": "abstract",
+              "unit": "1",
+              "scale": "interval",
+              "basis": {
+                "kind": "assumed",
+                "reason": "解析解と照合するための架空の連続座標。"
+              },
+              "bounds": [
+                null,
+                null
+              ],
+              "normalization": {
+                "mode": "affine",
+                "origin": 0,
+                "span": 1,
+                "reason": "初めから無次元のため恒等変換。"
+              },
+              "weight": 4,
+              "weight_reason": "感度の確認用に初回の2倍とする。"
+            },
+            {
+              "key": "v",
+              "meaning": "第2属性",
+              "kind": "abstract",
+              "unit": "1",
+              "scale": "interval",
+              "basis": {
+                "kind": "assumed",
+                "reason": "解析解と照合するための架空の連続座標。"
+              },
+              "bounds": [
+                null,
+                null
+              ],
+              "normalization": {
+                "mode": "affine",
+                "origin": 0,
+                "span": 1,
+                "reason": "初めから無次元のため恒等変換。"
+              },
+              "weight": 4,
+              "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+            }
+          ],
+          "reference": {
+            "axes": [
+              "u",
+              "v"
+            ],
+            "units": [
+              "1",
+              "1"
+            ],
+            "values": [
+              1,
+              2
+            ]
+          },
+          "reference_reason": "既存の対角モデルと同じ基準点を使う。",
+          "points": [
+            {
+              "id": "probe",
+              "role": "evaluation",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                3,
+                -1
+              ]
+            },
+            {
+              "id": "g01",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "g02",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                2
+              ]
+            },
+            {
+              "id": "g03",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                0,
+                3
+              ]
+            },
+            {
+              "id": "g11",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "g12",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "g13",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                3
+              ]
+            },
+            {
+              "id": "g21",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                1
+              ]
+            },
+            {
+              "id": "g22",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "g23",
+              "role": "grid",
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "p": 2,
+        "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+        "field": {
+          "role": "potential",
+          "sense": "min",
+          "kind": "diagonal",
+          "reason": "正の対角係数から既知の大域最小値を検算する。"
+        },
+        "constraints": []
+      }
+    },
+    "evolution": {
+      "baseline": {
+        "schema_version": "0.1.0",
+        "id": "MC-MOD-005402",
+        "run_id": "dynamic-2",
+        "purpose": "収縮と周期2の振動を同じ離散時計で観察する。",
+        "initial_basis": {
+          "kind": "simulated",
+          "reason": "解析的に検算できる架空の開始状態。"
+        },
+        "law_basis": {
+          "kind": "assumed",
+          "reason": "手計算による照合を目的に固定した架空の係数。"
+        },
+        "mode": "discrete",
+        "time": {
+          "start": 0,
+          "step": 1,
+          "steps": 4,
+          "unit": "step"
+        },
+        "initial": "probe",
+        "terrain": {
+          "schema_version": "0.1.0",
+          "id": "MC-MOD-005412",
+          "run_id": "section-2",
+          "name": "架空の動的地形2の初期断面",
+          "purpose": "収縮と周期2の振動を同じ離散時計で観察する。",
+          "data_basis": "simulated",
+          "assumptions": [
+            "架空の特性値を同じ時点で比較する。",
+            "基準点と評価条件は検算用の仮定である。"
+          ],
+          "limitations": [
+            "架空の初期断面であり現実の因果や観測への適合は未検証。"
+          ],
+          "space": {
+            "target_set": {
+              "definition": "指定した属性の組で表す仮想状態",
+              "unit_of_analysis": "一つの状態",
+              "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+            },
+            "dimension": 2,
+            "axes": [
+              {
+                "key": "u",
+                "meaning": "第1属性",
+                "kind": "abstract",
+                "unit": "1",
+                "scale": "interval",
+                "basis": {
+                  "kind": "assumed",
+                  "reason": "解析解と照合するための架空の連続座標。"
+                },
+                "bounds": [
+                  null,
+                  null
+                ],
+                "normalization": {
+                  "mode": "affine",
+                  "origin": 0,
+                  "span": 1,
+                  "reason": "初めから無次元のため恒等変換。"
+                },
+                "weight": 2,
+                "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+              },
+              {
+                "key": "v",
+                "meaning": "第2属性",
+                "kind": "abstract",
+                "unit": "1",
+                "scale": "interval",
+                "basis": {
+                  "kind": "assumed",
+                  "reason": "解析解と照合するための架空の連続座標。"
+                },
+                "bounds": [
+                  null,
+                  null
+                ],
+                "normalization": {
+                  "mode": "affine",
+                  "origin": 0,
+                  "span": 1,
+                  "reason": "初めから無次元のため恒等変換。"
+                },
+                "weight": 4,
+                "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+              }
+            ],
+            "reference": {
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                2
+              ]
+            },
+            "reference_reason": "既存の対角モデルと同じ基準点を使う。",
+            "points": [
+              {
+                "id": "probe",
+                "role": "evaluation",
+                "axes": [
+                  "u",
+                  "v"
+                ],
+                "units": [
+                  "1",
+                  "1"
+                ],
+                "values": [
+                  3,
+                  -1
+                ]
+              }
+            ]
+          },
+          "p": 2,
+          "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+          "field": {
+            "role": "potential",
+            "sense": "min",
+            "kind": "diagonal",
+            "reason": "正の対角係数から既知の大域最小値を検算する。"
+          },
+          "constraints": []
+        },
+        "rule": {
+          "kind": "diagonal_map",
+          "rates": [
+            0.5,
+            -1
+          ],
+          "offsets": [
+            1,
+            0
+          ]
+        }
+      },
+      "alternative": {
+        "schema_version": "0.1.0",
+        "id": "MC-MOD-005402",
+        "run_id": "dynamic-2",
+        "purpose": "収縮と周期2の振動を同じ離散時計で観察する。",
+        "initial_basis": {
+          "kind": "simulated",
+          "reason": "解析的に検算できる架空の開始状態。"
+        },
+        "law_basis": {
+          "kind": "assumed",
+          "reason": "収縮率を1/4と仮定して比較する。"
+        },
+        "mode": "discrete",
+        "time": {
+          "start": 0,
+          "step": 1,
+          "steps": 4,
+          "unit": "step"
+        },
+        "initial": "probe",
+        "terrain": {
+          "schema_version": "0.1.0",
+          "id": "MC-MOD-005412",
+          "run_id": "section-2",
+          "name": "架空の動的地形2の初期断面",
+          "purpose": "収縮と周期2の振動を同じ離散時計で観察する。",
+          "data_basis": "simulated",
+          "assumptions": [
+            "架空の特性値を同じ時点で比較する。",
+            "基準点と評価条件は検算用の仮定である。"
+          ],
+          "limitations": [
+            "架空の初期断面であり現実の因果や観測への適合は未検証。"
+          ],
+          "space": {
+            "target_set": {
+              "definition": "指定した属性の組で表す仮想状態",
+              "unit_of_analysis": "一つの状態",
+              "inclusion_rule": "全属性が宣言した閉区間または実数域に属する。"
+            },
+            "dimension": 2,
+            "axes": [
+              {
+                "key": "u",
+                "meaning": "第1属性",
+                "kind": "abstract",
+                "unit": "1",
+                "scale": "interval",
+                "basis": {
+                  "kind": "assumed",
+                  "reason": "解析解と照合するための架空の連続座標。"
+                },
+                "bounds": [
+                  null,
+                  null
+                ],
+                "normalization": {
+                  "mode": "affine",
+                  "origin": 0,
+                  "span": 1,
+                  "reason": "初めから無次元のため恒等変換。"
+                },
+                "weight": 2,
+                "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+              },
+              {
+                "key": "v",
+                "meaning": "第2属性",
+                "kind": "abstract",
+                "unit": "1",
+                "scale": "interval",
+                "basis": {
+                  "kind": "assumed",
+                  "reason": "解析解と照合するための架空の連続座標。"
+                },
+                "bounds": [
+                  null,
+                  null
+                ],
+                "normalization": {
+                  "mode": "affine",
+                  "origin": 0,
+                  "span": 1,
+                  "reason": "初めから無次元のため恒等変換。"
+                },
+                "weight": 4,
+                "weight_reason": "既存の MC-MOD-000001 の試験条件。"
+              }
+            ],
+            "reference": {
+              "axes": [
+                "u",
+                "v"
+              ],
+              "units": [
+                "1",
+                "1"
+              ],
+              "values": [
+                1,
+                2
+              ]
+            },
+            "reference_reason": "既存の対角モデルと同じ基準点を使う。",
+            "points": [
+              {
+                "id": "probe",
+                "role": "evaluation",
+                "axes": [
+                  "u",
+                  "v"
+                ],
+                "units": [
+                  "1",
+                  "1"
+                ],
+                "values": [
+                  3,
+                  -1
+                ]
+              }
+            ]
+          },
+          "p": 2,
+          "distance_reason": "二次変化と比較できるよう加重ユークリッド距離を仮定。",
+          "field": {
+            "role": "potential",
+            "sense": "min",
+            "kind": "diagonal",
+            "reason": "正の対角係数から既知の大域最小値を検算する。"
+          },
+          "constraints": []
+        },
+        "rule": {
+          "kind": "diagonal_map",
+          "rates": [
+            0.25,
+            -1
+          ],
+          "offsets": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "attributes": {
+      "baseline": {
+        "schema_version": "0.1.0",
+        "run_id": "first",
+        "purpose": "同じ対象で属性重みだけを変える。",
+        "population": "同じ方法で記述した架空の対象群",
+        "basis": "simulated",
+        "time": {
+          "value": 0,
+          "unit": "step"
+        },
+        "attributes": [
+          {
+            "key": "x",
+            "meaning": "第一指標",
+            "unit": "1",
+            "scale": "interval",
+            "weight": 9,
+            "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "属性 x"
+            }
+          },
+          {
+            "key": "y",
+            "meaning": "第二指標",
+            "unit": "1",
+            "scale": "interval",
+            "weight": 1,
+            "weight_reason": "等重みの検算用仮定。",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "属性 y"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "p1",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "行 1"
+            },
+            "values": {
+              "x": -1,
+              "y": -1
+            }
+          },
+          {
+            "id": "p2",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "行 2"
+            },
+            "values": {
+              "x": -1,
+              "y": 1
+            }
+          },
+          {
+            "id": "p3",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "行 3"
+            },
+            "values": {
+              "x": 1,
+              "y": -1
+            }
+          },
+          {
+            "id": "p4",
+            "source": {
+              "title": "第005-E号の架空データ first",
+              "locator": "行 4"
+            },
+            "values": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "settings": {
+          "missing": "complete_cases",
+          "components": 1,
+          "k": 2,
+          "seed": 17,
+          "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+        }
+      },
+      "alternative": {
+        "schema_version": "0.1.0",
+        "run_id": "second",
+        "purpose": "同じ対象で属性重みだけを変える。",
+        "population": "同じ方法で記述した架空の対象群",
+        "basis": "simulated",
+        "time": {
+          "value": 0,
+          "unit": "step"
+        },
+        "attributes": [
+          {
+            "key": "x",
+            "meaning": "第一指標",
+            "unit": "1",
+            "scale": "interval",
+            "weight": 1,
+            "weight_reason": "等重みの検算用仮定。",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "属性 x"
+            }
+          },
+          {
+            "key": "y",
+            "meaning": "第二指標",
+            "unit": "1",
+            "scale": "interval",
+            "weight": 9,
+            "weight_reason": "座標の倍率を重みの平方根にする検算用仮定。",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "属性 y"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "p1",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "行 1"
+            },
+            "values": {
+              "x": -1,
+              "y": -1
+            }
+          },
+          {
+            "id": "p2",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "行 2"
+            },
+            "values": {
+              "x": -1,
+              "y": 1
+            }
+          },
+          {
+            "id": "p3",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "行 3"
+            },
+            "values": {
+              "x": 1,
+              "y": -1
+            }
+          },
+          {
+            "id": "p4",
+            "source": {
+              "title": "第005-E号の架空データ second",
+              "locator": "行 4"
+            },
+            "values": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "settings": {
+          "missing": "complete_cases",
+          "components": 1,
+          "k": 2,
+          "seed": 17,
+          "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+        }
+      }
+    },
+    "network": {
+      "schema_version": "0.1.0",
+      "time_unit": "step",
+      "strength_unit": "score",
+      "cost_unit": "tick",
+      "basis": "simulated",
+      "frames": [
+        {
+          "layer": "links",
+          "time": 0,
+          "directed": false,
+          "coverage": "partial",
+          "source": "H6 synthetic / uncertain bridge",
+          "nodes": [
+            {
+              "id": "a",
+              "source": "G7 / vertex a"
+            },
+            {
+              "id": "b",
+              "source": "G7 / vertex b"
+            },
+            {
+              "id": "c",
+              "source": "G7 / vertex c"
+            },
+            {
+              "id": "d",
+              "source": "G7 / vertex d"
+            },
+            {
+              "id": "e",
+              "source": "G7 / vertex e"
+            },
+            {
+              "id": "f",
+              "source": "G7 / vertex f"
+            },
+            {
+              "id": "g",
+              "source": "G7 / vertex g"
+            }
+          ],
+          "edges": [
+            {
+              "u": "a",
+              "v": "b",
+              "status": "present",
+              "cost": 1,
+              "strength": 10,
+              "source": "G7 / a-b"
+            },
+            {
+              "u": "a",
+              "v": "c",
+              "status": "present",
+              "cost": 2,
+              "strength": 9,
+              "source": "G7 / a-c"
+            },
+            {
+              "u": "b",
+              "v": "c",
+              "status": "present",
+              "cost": 3,
+              "strength": 8,
+              "source": "G7 / b-c"
+            },
+            {
+              "u": "d",
+              "v": "e",
+              "status": "present",
+              "cost": 5,
+              "strength": 6,
+              "source": "G7 / d-e"
+            },
+            {
+              "u": "d",
+              "v": "f",
+              "status": "present",
+              "cost": 6,
+              "strength": 5,
+              "source": "G7 / d-f"
+            },
+            {
+              "u": "e",
+              "v": "f",
+              "status": "present",
+              "cost": 7,
+              "strength": 4,
+              "source": "G7 / e-f"
+            },
+            {
+              "u": "a",
+              "v": "d",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "a",
+              "v": "e",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "a",
+              "v": "f",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "a",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "b",
+              "v": "d",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "b",
+              "v": "e",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "b",
+              "v": "f",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "b",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "c",
+              "v": "d",
+              "status": "unknown",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "c",
+              "v": "e",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "c",
+              "v": "f",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "c",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "d",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "e",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            },
+            {
+              "u": "f",
+              "v": "g",
+              "status": "absent",
+              "source": "H6 synthetic",
+              "cost": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    "reason": "既存の凸地形、離散系、重み変更、三角形2群の例を基準に比較し確率を仮定しない。"
+  }
+}
