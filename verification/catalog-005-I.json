@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-19",
+  "branch": "directive-005",
+  "base_sha": "8b55afa854c172ff83a25349da58cc3941c62409",
+  "resume_sha": "c418ea69fe6d87ed3579029025d0079acad5f501",
+  "tested_sha": "90f74e1bdeb5b54ea4b5149a780a5127945668c5",
+  "scope": "第005-I号。LP・凸QP、有限選択、2線形目的の前線、最大流、有限シナリオの最悪時評価、C〜H接続。",
+  "reviewer": "Codex（実装担当による検算）",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "result": "pass",
+  "tests": {
+    "prior": 333,
+    "added": 40,
+    "total": 373,
+    "seconds": 103.55,
+    "by_module": {
+      "contract": 5,
+      "continuous": 6,
+      "frontier": 5,
+      "allocation": 5,
+      "scenarios": 5,
+      "links": 6,
+      "integration": 8
+    }
+  },
+  "ci": {
+    "I1": {
+      "sha": "772df866902b1278cb4891e2fbeda16bd72159e4",
+      "run": 50388952659,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155461434740
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155461435222
+        ]
+      ]
+    },
+    "I2": {
+      "sha": "7c1781ae6d93474980e6144ae5048b827a8f3280",
+      "run": 50389147793,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155462096988
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155462097345
+        ]
+      ]
+    },
+    "I3": {
+      "sha": "c418ea69fe6d87ed3579029025d0079acad5f501",
+      "run": 50389337875,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155462766791
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155462767186
+        ]
+      ]
+    },
+    "I4": {
+      "sha": "db5ed94cf7051bb5f3ff2ea428bd688a6665446e",
+      "run": 50441050791,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155637145847
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155637146201
+        ]
+      ]
+    },
+    "I5": {
+      "sha": "a160fde23cf0e052cd446f032e5f06541e988822",
+      "run": 50441174747,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155637556555
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155637556864
+        ]
+      ]
+    },
+    "I6": {
+      "sha": "7db3d1bcc50471022cca1e031747422ace9f94a9",
+      "run": 50441369951,
+      "jobs": [
+        [
+          "verify (3.12)",
+          "success",
+          155638188328
+        ],
+        [
+          "verify (3.11)",
+          "success",
+          155638188739
+        ]
+      ]
+    },
+    "I7": {
+      "sha": "90f74e1bdeb5b54ea4b5149a780a5127945668c5",
+      "run": 50441659106,
+      "jobs": [
+        [
+          "verify (3.11)",
+          "success",
+          155639158751
+        ],
+        [
+          "verify (3.12)",
+          "success",
+          155639159085
+        ]
+      ]
+    }
+  },
+  "ci_scope": "各工程のpushで両環境合格。最終資料の登録分はGitHubの履歴とActionsで照合。",
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m implementations.registry",
+    "python -m implementations.render --check",
+    "python -m implementations.catalog --check",
+    "python -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python -m implementations.composite_model < models/examples/composite-model.json",
+    "python -m implementations.pipeline --catalog",
+    "python -m implementations.pipeline < interfaces/examples/markov-entropy.pipeline.json",
+    "python -m verification.replay_005_I --write /tmp/i7-final",
+    "python -m verification.replay_005_I --strict-images"
+  ],
+  "checks": [
+    "目的の向き・尺度と重み、次元・単位・重複・欠損・不適切な入力の拒否",
+    "LP最適値10と等式付き凸QPの最小値2/3、3/4。矛盾、改善方向、活性集合256で未判定",
+    "連続前線の折点(4/3,4/3)、有限非支持解、配点変更、同率ID保持、全8組と最悪時得点の独立全列挙",
+    "最大流と最小カット5。証明不一致時の未判定。基準を含む共通案なしと最悪時の同率保持",
+    "Cの二次目的とDの5時点の解析値、Eの群と候補の整合、Hの信頼区間両端を用いた制約感度",
+    "4入力・10出力を各2回生成しバイト照合。FのCSVとJSONの値、PNG内の結果ダイジェストを確認"
+  ],
+  "additional_checks": [
+    "flow.jsonにbからaの逆辺を加え、6辺の各容量0,1,2の全729通りで全4カットの最小容量と最大流が一致。",
+    "0〜1整数8変数で合計4以下の合計最大化。256候補のうち実行可能163、同率最適70。二項係数で検算。"
+  ],
+  "references": [
+    "models/decision/portfolio.json",
+    "models/decision/surface.json",
+    "models/decision/limits.json",
+    "models/decision/flow.json"
+  ],
+  "limitations": [
+    "連続4変数、有限8変数256候補、目的6、明示制約16。入力した二進浮動小数点値を有理数化。",
+    "有限ケース8条件、最大流は完全な有向1断面。図は2目的32点まで。MC-ISSUE-034〜036",
+    "目的、重み、仮定、現実の妥当性は未実証。実行可能性と最適性は別判定。"
+  ],
+  "environment": {
+    "source_sha256": "2165b3c368379c0c3df0e0751b2a0273f7bbcdfdfb91d56795d25274f1bb82af",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0"
+    }
+  },
+  "render_packages": {
+    "matplotlib": "3.10.8",
+    "contourpy": "1.3.3",
+    "pillow": "13.0.0"
+  },
+  "outputs": {
+    "portfolio.json": "d348d98b11903496289ad2f7fc0d715c6ce887f32aa6c9b244f23ce417d71c68",
+    "portfolio.csv": "f59c5f8d1f912e6aa155f20213ff8a17c22072016b47e0d6fe4fd1c6dd16359c",
+    "portfolio.png": "622364460f5d9b708b70d56870093749a0289499030588488fcee77a6ff7eff9",
+    "surface.json": "764b464788fe63b1ccfa039bdcd7fe032412d49ea34969e540880bee1f2251fc",
+    "surface.csv": "1ebbda1680d7be0fcd2e55e1e5d66e94a3dd10dd872b6ec3258acd4a7c2a5243",
+    "limits.json": "11dc7f5bd0e8d87c73156336a40e1a54773013e6afab790c73e7ba784cdd69a9",
+    "limits.csv": "a1c924b553727f5ebd1952c3dba97b53a2284396d82e6982d6becf76e01be0d0",
+    "limits.png": "cb47f5c324af0b22e66de82f98c5a3787898811f9458106e8437ccd58b504a46",
+    "flow.json": "14bb5655c9877bc7c2366c841c1eade83b11da0c22494423b0bec5384166e6a1",
+    "flow.csv": "ad6dd57aa9155e800d19bb9b4a628b73c7acd4a7775da3f9586b45214b4654d3"
+  },
+  "hash_scope": "I号変更ファイル（本目録を除く）と再利用した主要ファイル。資料登録コミットで照合。",
+  "sha256": {
+    ".github/workflows/verify.yml": "455acca1e7410e2c5f6ff749e31ec93d1c567d02b151bb773d73f5acfafdc392",
+    "README.md": "c661ffc9ff77ddfe01ba3314c851b67bd82846a386504d4dbfaf22516379dc72",
+    "implementations/attributes/analysis.py": "e2757d44c17ee11d5d9b76303a436b3ee38eca55d211c13b3d6a51ea35a8c66b",
+    "implementations/attributes/matrix.py": "c665cfb1bfb5530fcc15eb8e2a2df4535215a83c3998771b768c5903ea686007",
+    "implementations/core.py": "231d204c39be8a580b9086bff658804a45440e69da06c9fba1f7f7ea8889b936",
+    "implementations/decision/__init__.py": "b474be3a3e2a2ef0e45ce7e47c037128a91a1ea1335f8fb59ab793367f66a200",
+    "implementations/decision/__main__.py": "c3d8ad4af8f2070e474b71d541ef19829f12346afb36fe39565b839166338a0a",
+    "implementations/decision/algebra.py": "d0551b3064a5bc346498d314337f225c1acdf1ff6f1e48a0caacc70e1fd53a30",
+    "implementations/decision/allocation.py": "e229db7e7fb4f3189eea7bdb708313bf7a2fe95fa098c7e23d52fe7c582067be",
+    "implementations/decision/analysis.py": "0d37209c74bf29c80b2cc811309a16d00541a1d23afb8dba71c8206e36653ccd",
+    "implementations/decision/continuous.py": "de4f8fb0151f492ad0d73878b1dba92d9ea7ea16257be4232c135d0498415e8c",
+    "implementations/decision/contract.py": "9cb778f29f52962ac9fdecefd8a7de0da418036ec77f5f62086350cdcea3fbc9",
+    "implementations/decision/frontier.py": "713a64d2d357c4287d5d848892707e47e57c9b15e6b5323b3f75dcb2d34e451f",
+    "implementations/decision/scenarios.py": "a5d2b8a9bffa255e9ed760ed8ddf6020afcb6db3f7733e6a38fc0b72d52c3140",
+    "implementations/evolution/output.py": "9d683e59cbc387050c8e71569ac9762a70e33f5f52c90110e9441cf9915f7185",
+    "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
+    "implementations/network/contract.py": "2c6d7ff432261ffb29101def67eecc5a3e276bd47da2a527b7cfb6b998010a8f",
+    "implementations/networks.py": "ff952617852a46bb09d3d92f388beaee75296229322ee6c5f6c86365259f3b0c",
+    "implementations/optimization.py": "191f2addbec191a5ea0e73b2f528b017278b7955dff803e47120baab5f9f830e",
+    "implementations/pipeline/control.py": "7df8b8af3e4f148d29a83c24854c965178687ab1e342d900b755a9f4d3a6e158",
+    "implementations/pipeline/history.py": "f521f388648ee81b29ada4d6eaffc14c25e78ddbcab7e0ca3613106ef3272328",
+    "implementations/registry.py": "f1a04812549a11081bb09a95d489129a6222c4d74760fece344f20bec9d48163",
+    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/terrain/analysis.py": "2ebb00b798304f5eb57a8e2019fe843f8dd79b0d6f735af0b5edfdee3a7848ef",
+    "implementations/terrain/feasible.py": "34727663773e8404b720954fe96b7c791b1b5e829ca248210e16df611224dccb",
+    "implementations/uncertainty/analysis.py": "f5ba2417f33d41214893c59bf0bb0e9cb6ee92e31161af95e64e1158f94592a0",
+    "implementations/uncertainty/estimate.py": "4a9e01995799ffbe498d62a940e80f128222578cdfbf48fd8b8067eb7f82e5ed",
+    "implementations/visualization/decision.py": "cd79d3fd0ccd54b11a4d73a7b462bc961e368a9d42b9f2738c7c60103cad90a8",
+    "implementations/visualization/export.py": "137cf01e1c438f325d9ded0411d6d57b8cbf959715769af8b260545703bbe2cb",
+    "implementations/visualization/style.py": "b526603bda1d031fe19a361effe25caf899009f04e25ff63b6667604d65e2b1a",
+    "interfaces/decision-result.schema.json": "28307111604e79dde1c20e49feadc03c6a872904a8e73a1addf1e645170730a2",
+    "interfaces/decision.schema.json": "d69a94ef874c67178b64bc0b65575873cacf52f2c49675efa025d368f49e8ff6",
+    "models/decision/README.md": "ddd7233fc009a7291afca3e39b91da3d07a0b801886c24e45c5097a753acebc2",
+    "models/decision/flow.json": "bcf892ae80343078b6cdab96ef3e771291dc6727af6c2cc9b0726eaec85ac671",
+    "models/decision/limits.json": "2c04cfd7ee2a7de5a29244a7ebcb0a85cfc5ef5b50b3293b11255f31a2eaee86",
+    "models/decision/limits.png": "cb47f5c324af0b22e66de82f98c5a3787898811f9458106e8437ccd58b504a46",
+    "models/decision/portfolio.json": "460084b72ac21f52e853574ec500e723284de23c300dca98961b025be9c64821",
+    "models/decision/portfolio.png": "622364460f5d9b708b70d56870093749a0289499030588488fcee77a6ff7eff9",
+    "models/decision/surface.json": "e833749f52b2f18663b5584a9c3d2c9f29acf4e8ff775388beca7dbfc43eac4c",
+    "operations/handover-005.md": "3480689431db6a7367eccaa7b77295d1ce10c584eaacc26d56c83a37c9634229",
+    "operations/issues.md": "63f9031ace12208b3bfefd2d374c7ad49b4a6f0ec35d76104ca6c0f2c0cb0c86",
+    "operations/progress-005.md": "b61aa98541625c8418679fbb238e4ff5b3c6ea968d1dc65a09f1eb0365a4bbbd",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_decision_allocation.py": "3c7ce36265d7d6d4daa7d9a18abee7ddf954fc38949e44466f1fc81ce4870010",
+    "tests/test_decision_continuous.py": "7559824d2b4ee2d163d79458ad5adb781e022cc7d17be516f83fc32df9dd879b",
+    "tests/test_decision_contract.py": "72ea03545a640eb74719618889405d8ab51a928fac6b38ae563cfcf87013ab31",
+    "tests/test_decision_frontier.py": "df3964d66a808405412d30bd32fc6335f19c3f8b3ec1e97394e12b760afc9107",
+    "tests/test_decision_integration.py": "9b4729716db16d591c9685e33881b8266c72a3e1f4f9ae9b379e17ac53921f2a",
+    "tests/test_decision_links.py": "15b1e00fb1c45c32d171fd3f7a36414802450d8cc6795511f7538813c598d153",
+    "tests/test_decision_scenarios.py": "52c35c476eecee2c97ac6f83112248d12f8e35e5e2458467ea2048604e278bc8",
+    "verification/decision-005-I/flow.csv": "ad6dd57aa9155e800d19bb9b4a628b73c7acd4a7775da3f9586b45214b4654d3",
+    "verification/decision-005-I/flow.json": "14bb5655c9877bc7c2366c841c1eade83b11da0c22494423b0bec5384166e6a1",
+    "verification/decision-005-I/limits.csv": "a1c924b553727f5ebd1952c3dba97b53a2284396d82e6982d6becf76e01be0d0",
+    "verification/decision-005-I/limits.json": "11dc7f5bd0e8d87c73156336a40e1a54773013e6afab790c73e7ba784cdd69a9",
+    "verification/decision-005-I/portfolio.csv": "f59c5f8d1f912e6aa155f20213ff8a17c22072016b47e0d6fe4fd1c6dd16359c",
+    "verification/decision-005-I/portfolio.json": "d348d98b11903496289ad2f7fc0d715c6ce887f32aa6c9b244f23ce417d71c68",
+    "verification/decision-005-I/surface.csv": "1ebbda1680d7be0fcd2e55e1e5d66e94a3dd10dd872b6ec3258acd4a7c2a5243",
+    "verification/decision-005-I/surface.json": "764b464788fe63b1ccfa039bdcd7fe032412d49ea34969e540880bee1f2251fc",
+    "verification/replay_005_I.py": "a357329f1f87fff8711f8cc2e7bbbc5e1f6697b690ac0405538f09a9828449aa"
+  }
+}

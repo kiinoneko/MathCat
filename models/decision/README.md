@@ -62,3 +62,17 @@ JSON は依頼全体とその SHA-256 を保持し、有理数の計算結果を
 | [surface.json](surface.json) | (u−1)²+2(v−2)² の一意な最小点 (1,2)。初期値22、時刻1で u の上限制約が活性化する。 |
 | [limits.json](limits.json) | 同率 p2・p4。平均の信頼区間下端を上限にすると両案が実行不能になり、共通集合では p1・p3 が同率。 |
 | [flow.json](flow.json) | s と a を始点側に置くカットの容量は 2+1+2=5 kg。実際の流量と一致。 |
+
+[保存した数値とCSV](../../verification/decision-005-I/)・[検証目録](../../verification/catalog-005-I.json)・[課題034〜036](../../operations/issues.md)。資料登録時点で `python -m verification.replay_005_I --strict-images` を実行すると、対象ファイルと10出力の SHA-256 を照合する。描画環境が違うときはオプションを外し、画像差を分けて確認する。
+
+### 予算・時間・容量の制約
+
+左は利益と作業量、右は制約ごとの余裕。行7が選択案で、容量を使い切り、予算と時間に各1単位の余裕がある。Box は上下限のいずれかに等しいと橙色になるため、0〜1の整数選択では全行が橙色になる。
+
+![8候補の目的値と制約の余裕](portfolio.png)
+
+### 同率案と上限の感度
+
+基準ケースでは行2・4が同率。信頼区間の下端を上限としたときの変化は [数値結果](../../verification/decision-005-I/limits.json) の connections.interval.sensitivity に記録した。
+
+![属性4候補と変位上限までの余裕](limits.png)

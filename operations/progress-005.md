@@ -4,7 +4,8 @@
 
 ## 現在地
 
-- **005-A〜H の指定範囲を完了**。Iの進行は末尾参照。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- **005-A〜I の指定範囲を完了**。再開時は先頭と [Actions](https://github.com/kiinoneko/MathCat/actions?query=branch%3Adirective-005) の両ジョブ、未反映の差分を確認する。
+- I の検査確定点は 90f74e1bdeb5b54ea4b5149a780a5127945668c5。[参照4例・図](../models/decision/README.md)・[検証目録](../verification/catalog-005-I.json)。
 - H の検査確定点は 38afd9c4620f00d9063f8db1ed2ef70213f794d4。[参照例・図](../models/uncertainty/README.md)・[検証目録](../verification/catalog-005-H.json)。
 - G の検査確定点は 707518e93dfd8e47a6f4921cb2b6de20df9aedd5。[2入力と図](../models/network/README.md)・[検証目録](../verification/catalog-005-G.json)。
 - F の実装・検査確定点は `012a61d98c8d1efefd7dd1ae2cd69f19c16efbf7`。[参照図13例](../models/visuals/README.md)・[検証目録](../verification/catalog-005-F.json) を参照。
@@ -20,7 +21,7 @@
 | 005-F | 分布・概念地形可視化 | [指定範囲完了](../models/visualization.md) |
 | 005-G | ネットワーク複合分析 | [指定範囲完了](../models/network/README.md) |
 | 005-H | 統計・不確実性評価 | [指定範囲完了](../models/uncertainty/README.md) |
-| 005-I | 多目的最適化・制約付き意思決定 | 進行中 |
+| 005-I | 多目的最適化・制約付き意思決定 | [指定範囲完了](../models/decision/README.md) |
 | 005-J | 統合検査・外部連携・報告・PR | 未着手 |
 
 ## 005-A の記録
@@ -539,3 +540,19 @@ C/Dの同一初期点、漸化式と境界・余裕、Eの候補と群、Fの図
 ### I7　解析解・全探索・判定限界と4参照モデルの出力を統合検証
 
 二次式と漸化式、独立全列挙、同率、配点・制約変更、非有界・実行不能・実上限256での打切りを検査。I累計40件合格。4入力からのJSON・CSV・PNG計10出力は各2回一致。I4〜I6の両CI合格を確認。
+
+### I号　検査確定記録
+
+| 工程 | コミット | GitHub Actions |
+|---|---|---|
+| I1 | [772df86690](https://github.com/kiinoneko/MathCat/commit/772df866902b1278cb4891e2fbeda16bd72159e4) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50388952659) |
+| I2 | [7c1781ae6d](https://github.com/kiinoneko/MathCat/commit/7c1781ae6d93474980e6144ae5048b827a8f3280) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50389147793) |
+| I3 | [c418ea69fe](https://github.com/kiinoneko/MathCat/commit/c418ea69fe6d87ed3579029025d0079acad5f501) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50389337875) |
+| I4 | [db5ed94cf7](https://github.com/kiinoneko/MathCat/commit/db5ed94cf7051bb5f3ff2ea428bd688a6665446e) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50441050791) |
+| I5 | [a160fde23c](https://github.com/kiinoneko/MathCat/commit/a160fde23cf0e052cd446f032e5f06541e988822) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50441174747) |
+| I6 | [7db3d1bcc5](https://github.com/kiinoneko/MathCat/commit/7db3d1bcc50471022cca1e031747422ace9f94a9) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50441369951) |
+| I7 | [90f74e1bde](https://github.com/kiinoneko/MathCat/commit/90f74e1bdeb5b54ea4b5149a780a5127945668c5) | [3.11・3.12 合格](https://github.com/kiinoneko/MathCat/actions/runs/50441659106) |
+
+I7 の未変更ツリーで Python 3.12.16 により既存333件・追加40件の計373件合格。登録庫39件・計算対応23件・接続26操作を維持し、表示・索引、経路探索、複合モデル、マルコフ連鎖と情報量の例を検査。4参照例・10出力の再現性、容量729通りでのカットとの一致と256整数候補中の同率最適70件を確認した。
+
+[検証目録](../verification/catalog-005-I.json)・[保存した数値とCSV](../verification/decision-005-I/)・[参照モデルと図](../models/decision/README.md)・[課題034〜036](issues.md)・[引継書](handover-005.md)を登録。最終資料を含むコミットのSHAとCIはブランチ先頭とActionsで照合する。J号未着手。PR作成・mainへの統合なし。

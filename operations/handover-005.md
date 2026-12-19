@@ -154,6 +154,21 @@ python -m unittest discover -s tests
 
 H7の未変更環境で3依頼からJSON・CSV各3件、PNG2件を採取。目録のハッシュと同一実装・依存環境で照合する。--strict-images は同じ描画環境での画像一致を要求する。--write は新規ディレクトリに現在の結果を生成する。正規標本の平均と二値標本の比率、独立誤差の伝播、指定シナリオの感度を区別する。未知の誤差に0を代入しない。中心性を権限とみなさない。実データの校正、実証、外部査読は未実施。[課題016、020、028、031〜033](issues.md)を継続する。各時点の目録は当時の資料登録コミットで検査する。
 
+## 第005-I号　多目的最適化・制約付き意思決定
+
+H完了時の 8b55afa854c172ff83a25349da58cc3941c62409 を継承。復旧時点 c418ea69fe6d87ed3579029025d0079acad5f501 までのI1〜I3を保持し、I4から再開した。I7検査確定点は 90f74e1bdeb5b54ea4b5149a780a5127945668c5。登録庫39件、計算対応23件、接続26操作は維持。Iは専用のJSON契約とCLIで提供する。
+
+- [仕様と4参照例](../models/decision/README.md)・[検証目録](../verification/catalog-005-I.json)・[数値とCSV](../verification/decision-005-I/)・[課題034〜036](issues.md)
+- [入力正本](../interfaces/decision.schema.json)・[出力正本](../interfaces/decision-result.schema.json)・[検証手順](../verification/replay_005_I.py)
+
+```sh
+python -m implementations.decision < models/decision/portfolio.json
+python -m verification.replay_005_I --strict-images
+python -m unittest discover -s tests -v
+```
+
+既存333件と追加40件。手元の描画環境が異なる場合は通常の再生で画像差を分離する。各号の目録には進捗台帳など更新対象も含まれるため、過去の目録は当時の資料登録コミットで照合する。比較は明示された目的・制約・ケースに限り、局所探索だけで大域性を主張しない。配点の妥当性、現実の最善策、因果、実証や外部査読は未判定。
+
 ## 再開地点
 
-第005-H号の指定範囲まで完了。I・Jは未着手。新たな指令を待つ。再開時は[進捗台帳](progress-005.md)、先頭コミット、作業差分、最終資料登録分を含むActionsの両ジョブを照合する。H号のPR作成・mainへの反映は行っていない。
+第005-I号の指定範囲まで完了。J号は未着手。新たな指令を待つ。再開時は[進捗台帳](progress-005.md)、ブランチ先頭、作業差分、退避、最終資料登録分を含むActionsの両ジョブを確認する。PR作成とmainへの統合は実施していない。
