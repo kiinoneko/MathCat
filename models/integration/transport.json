@@ -1,0 +1,178 @@
+{
+  "job": {
+    "id": "transport",
+    "purpose": "交通・ネットワーク。最短所要時間と最大輸送量を区別する。",
+    "schema_version": "0.1.0",
+    "steps": {
+      "routes": {
+        "function": "network",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "basis": "simulated",
+          "time_unit": "step",
+          "cost_unit": "min",
+          "strength_unit": "1",
+          "frames": [
+            {
+              "layer": "transport",
+              "time": 0,
+              "directed": true,
+              "coverage": "complete",
+              "source": "J6 transport",
+              "nodes": [
+                {
+                  "id": "s",
+                  "source": "J6 transport / stops"
+                },
+                {
+                  "id": "a",
+                  "source": "J6 transport / stops"
+                },
+                {
+                  "id": "b",
+                  "source": "J6 transport / stops"
+                },
+                {
+                  "id": "t",
+                  "source": "J6 transport / stops"
+                }
+              ],
+              "edges": [
+                {
+                  "u": "s",
+                  "v": "a",
+                  "source": "J6 transport / arcs",
+                  "status": "present",
+                  "cost": 2,
+                  "strength": null,
+                  "attributes": {
+                    "capacity": 4
+                  }
+                },
+                {
+                  "u": "s",
+                  "v": "b",
+                  "source": "J6 transport / arcs",
+                  "status": "present",
+                  "cost": 6,
+                  "strength": null,
+                  "attributes": {
+                    "capacity": 2
+                  }
+                },
+                {
+                  "u": "a",
+                  "v": "b",
+                  "source": "J6 transport / arcs",
+                  "status": "present",
+                  "cost": 1,
+                  "strength": null,
+                  "attributes": {
+                    "capacity": 1
+                  }
+                },
+                {
+                  "u": "a",
+                  "v": "t",
+                  "source": "J6 transport / arcs",
+                  "status": "present",
+                  "cost": 5,
+                  "strength": null,
+                  "attributes": {
+                    "capacity": 2
+                  }
+                },
+                {
+                  "u": "b",
+                  "v": "t",
+                  "source": "J6 transport / arcs",
+                  "status": "present",
+                  "cost": 1,
+                  "strength": null,
+                  "attributes": {
+                    "capacity": 3
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "dispatch": {
+        "function": "decision",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "purpose": "1時間帯に輸送可能な量を比較",
+          "source": "J6 transport / arcs",
+          "assumptions": "架空の全経路既知、積替え損失なし、所要時間は流量を制限しない。",
+          "uncertainty": "容量を固定。",
+          "allocation": {
+            "source": "s",
+            "sink": "t",
+            "unit": "kg"
+          }
+        },
+        "transfers": [
+          {
+            "from": "routes",
+            "port": "capacity",
+            "reason": "同じ有向辺の容量をkgで使用"
+          }
+        ]
+      }
+    },
+    "max_calls": 2,
+    "source": {
+      "repository": "fixture/transport",
+      "revision": "v1",
+      "locator": "models/integration/transport.json#/raw",
+      "basis": "simulated"
+    }
+  },
+  "raw": {
+    "stops": [
+      "s",
+      "a",
+      "b",
+      "t"
+    ],
+    "arcs": [
+      [
+        "s",
+        "a",
+        2,
+        4
+      ],
+      [
+        "s",
+        "b",
+        6,
+        2
+      ],
+      [
+        "a",
+        "b",
+        1,
+        1
+      ],
+      [
+        "a",
+        "t",
+        5,
+        2
+      ],
+      [
+        "b",
+        "t",
+        1,
+        3
+      ]
+    ]
+  },
+  "mapping": {
+    "routes": "arcs は始点、終点、所要分、容量kg",
+    "dispatch": "同一断面のsからt。所要分を容量に転用しない"
+  }
+}

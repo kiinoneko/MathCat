@@ -1,0 +1,262 @@
+{
+  "job": {
+    "id": "public",
+    "purpose": "経済・行政。納税者負担の上限と仮定を変更して共通実行可能な事業の組合せを比較。",
+    "schema_version": "0.1.0",
+    "steps": {
+      "portfolio": {
+        "function": "decision",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "purpose": "架空の三つの公共事業の便益点と作業量を比較",
+          "source": "J6 public / baseline, shift",
+          "assumptions": "納税者負担を予算単位で制限。事業間の相乗効果は考慮しない。",
+          "uncertainty": "確率未設定の2条件。",
+          "model": {
+            "domain": "integer",
+            "variables": [
+              {
+                "id": "a",
+                "meaning": "事業aの採否",
+                "unit": "1",
+                "lower": 0,
+                "upper": 1
+              },
+              {
+                "id": "b",
+                "meaning": "事業bの採否",
+                "unit": "1",
+                "lower": 0,
+                "upper": 1
+              },
+              {
+                "id": "c",
+                "meaning": "事業cの採否",
+                "unit": "1",
+                "lower": 0,
+                "upper": 1
+              }
+            ],
+            "objectives": [
+              {
+                "id": "gain",
+                "unit": "pt",
+                "sense": "max",
+                "linear": [
+                  5,
+                  4,
+                  7
+                ],
+                "scale": 1,
+                "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+                "weight": 1
+              },
+              {
+                "id": "effort",
+                "unit": "h",
+                "sense": "min",
+                "linear": [
+                  2,
+                  1,
+                  4
+                ],
+                "scale": 1,
+                "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+                "weight": 1
+              }
+            ],
+            "constraints": [
+              {
+                "id": "funds",
+                "coefficients": [
+                  2,
+                  3,
+                  4
+                ],
+                "relation": "le",
+                "rhs": 6,
+                "unit": "cu",
+                "source": "J6 public / funds",
+                "resource": "budget"
+              },
+              {
+                "id": "hours",
+                "coefficients": [
+                  2,
+                  1,
+                  4
+                ],
+                "relation": "le",
+                "rhs": 5,
+                "unit": "h",
+                "source": "J6 public / hours",
+                "resource": "time"
+              },
+              {
+                "id": "slots",
+                "coefficients": [
+                  1,
+                  1,
+                  1
+                ],
+                "relation": "le",
+                "rhs": 2,
+                "unit": "slot",
+                "source": "J6 public / slots",
+                "resource": "capacity"
+              }
+            ]
+          },
+          "scenarios": {
+            "robust": true,
+            "cases": [
+              {
+                "id": "shift",
+                "reason": "予算を1縮小し利益を変更。",
+                "model": {
+                  "domain": "integer",
+                  "variables": [
+                    {
+                      "id": "a",
+                      "meaning": "事業aの採否",
+                      "unit": "1",
+                      "lower": 0,
+                      "upper": 1
+                    },
+                    {
+                      "id": "b",
+                      "meaning": "事業bの採否",
+                      "unit": "1",
+                      "lower": 0,
+                      "upper": 1
+                    },
+                    {
+                      "id": "c",
+                      "meaning": "事業cの採否",
+                      "unit": "1",
+                      "lower": 0,
+                      "upper": 1
+                    }
+                  ],
+                  "objectives": [
+                    {
+                      "id": "gain",
+                      "unit": "pt",
+                      "sense": "max",
+                      "linear": [
+                        2,
+                        5,
+                        9
+                      ],
+                      "scale": 1,
+                      "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+                      "weight": 1
+                    },
+                    {
+                      "id": "effort",
+                      "unit": "h",
+                      "sense": "min",
+                      "linear": [
+                        2,
+                        1,
+                        4
+                      ],
+                      "scale": 1,
+                      "reason": "架空の検算。各目的の1単位を1点に換算し、重み指定時は同点扱い。",
+                      "weight": 1
+                    }
+                  ],
+                  "constraints": [
+                    {
+                      "id": "funds",
+                      "coefficients": [
+                        2,
+                        3,
+                        4
+                      ],
+                      "relation": "le",
+                      "rhs": 5,
+                      "unit": "cu",
+                      "source": "J6 public / funds",
+                      "resource": "budget"
+                    },
+                    {
+                      "id": "hours",
+                      "coefficients": [
+                        2,
+                        1,
+                        4
+                      ],
+                      "relation": "le",
+                      "rhs": 5,
+                      "unit": "h",
+                      "source": "J6 public / hours",
+                      "resource": "time"
+                    },
+                    {
+                      "id": "slots",
+                      "coefficients": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "relation": "le",
+                      "rhs": 2,
+                      "unit": "slot",
+                      "source": "J6 public / slots",
+                      "resource": "capacity"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "max_calls": 1,
+    "source": {
+      "repository": "fixture/public",
+      "revision": "v1",
+      "locator": "models/integration/public.json#/raw",
+      "basis": "simulated"
+    }
+  },
+  "raw": {
+    "funds": [
+      2,
+      3,
+      4
+    ],
+    "hours": [
+      2,
+      1,
+      4
+    ],
+    "slots": [
+      1,
+      1,
+      1
+    ],
+    "limits": [
+      6,
+      5,
+      2
+    ],
+    "baseline": [
+      5,
+      4,
+      7
+    ],
+    "shift": [
+      2,
+      5,
+      9
+    ],
+    "new_budget": 5
+  },
+  "mapping": {
+    "portfolio": "3案の負担・時間・枠数を制約に使用。baseline と shift は仮の便益点、new_budget は変更後上限"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "job": {
+    "id": "industry",
+    "purpose": "工学・生産管理。利用可能長の仮定で工程選択が変わるか調べる。",
+    "schema_version": "0.1.0",
+    "steps": {
+      "features": {
+        "function": "attributes",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "baseline": {
+            "schema_version": "0.1.0",
+            "run_id": "first",
+            "purpose": "工程案の評価点と必要長を比較",
+            "population": "架空の工程案4件",
+            "basis": "simulated",
+            "time": {
+              "value": 0,
+              "unit": "step"
+            },
+            "attributes": [
+              {
+                "key": "score",
+                "meaning": "工程評価点",
+                "unit": "pt",
+                "scale": "ratio",
+                "weight": 1,
+                "weight_reason": "架空例で標準化後の各軸を等しく扱う",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "score"
+                }
+              },
+              {
+                "key": "length",
+                "meaning": "所要長",
+                "unit": "m",
+                "scale": "ratio",
+                "weight": 1,
+                "weight_reason": "架空例で標準化後の各軸を等しく扱う",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "length"
+                }
+              }
+            ],
+            "records": [
+              {
+                "id": "p1",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "p1"
+                },
+                "values": {
+                  "score": 3,
+                  "length": 7
+                }
+              },
+              {
+                "id": "p2",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "p2"
+                },
+                "values": {
+                  "score": 4,
+                  "length": 8
+                }
+              },
+              {
+                "id": "p3",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "p3"
+                },
+                "values": {
+                  "score": 6,
+                  "length": 9
+                }
+              },
+              {
+                "id": "p4",
+                "source": {
+                  "title": "J6 industry",
+                  "locator": "p4"
+                },
+                "values": {
+                  "score": 8,
+                  "length": 10
+                }
+              }
+            ],
+            "settings": {
+              "missing": "complete_cases",
+              "components": 1,
+              "k": 2,
+              "seed": 17,
+              "reason": "1軸への射影と2群への分割を既知の例で検算する。"
+            }
+          }
+        }
+      },
+      "sample": {
+        "function": "uncertainty",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "purpose": "平均利用可能長の推定",
+          "sample": {
+            "population": "架空の独立な反復測定による材料の利用可能長",
+            "unit": "m",
+            "conditions": "同じ測定方法と機器で長さを反復記録",
+            "source": "J6 industry / available",
+            "basis": "simulated",
+            "design": "iid",
+            "bias": "assumed_absent",
+            "missing": "mcar",
+            "measurement": {
+              "sd": null,
+              "reason": "記録値の分布を扱い、機器の誤差は不明。"
+            },
+            "reason": "仮想の独立正規標本で1行を値に関係なく欠測とした。",
+            "model": "normal",
+            "confidence": 0.95,
+            "rows": [
+              {
+                "id": "r0",
+                "value": 8,
+                "source": "available row 0"
+              },
+              {
+                "id": "r1",
+                "value": 9,
+                "source": "available row 1"
+              },
+              {
+                "id": "r2",
+                "value": 10,
+                "source": "available row 2"
+              },
+              {
+                "id": "r3",
+                "value": null,
+                "source": "available row 3"
+              },
+              {
+                "id": "r4",
+                "value": 11,
+                "source": "available row 4"
+              },
+              {
+                "id": "r5",
+                "value": 12,
+                "source": "available row 5"
+              }
+            ]
+          }
+        }
+      },
+      "nominal": {
+        "function": "decision",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "purpose": "所要長を制限して工程案を比較",
+          "source": "J6 industry / options、available",
+          "assumptions": "評価点1と長さ1mを等配点と仮定",
+          "uncertainty": "平均の下側端点と点推定は感度比較用",
+          "model": {
+            "domain": "choices",
+            "variables": [
+              {
+                "id": "score",
+                "meaning": "工程評価点",
+                "unit": "pt",
+                "lower": null,
+                "upper": null
+              },
+              {
+                "id": "length",
+                "meaning": "所要長",
+                "unit": "m",
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "objectives": [
+              {
+                "id": "quality",
+                "unit": "pt",
+                "sense": "max",
+                "linear": [
+                  1,
+                  0
+                ],
+                "scale": 1,
+                "reason": "架空例で評価点1と長さ1mを等配点とする",
+                "weight": 1
+              },
+              {
+                "id": "usage",
+                "unit": "m",
+                "sense": "min",
+                "linear": [
+                  0,
+                  1
+                ],
+                "scale": 1,
+                "reason": "架空例で評価点1と長さ1mを等配点とする",
+                "weight": 1
+              }
+            ],
+            "constraints": [
+              {
+                "id": "length",
+                "coefficients": [
+                  0,
+                  1
+                ],
+                "relation": "le",
+                "unit": "m",
+                "source": "J6 industry / available",
+                "resource": "capacity"
+              }
+            ]
+          }
+        },
+        "transfers": [
+          {
+            "from": "features",
+            "port": "choices",
+            "reason": "工程別の原単位の実測形式を維持"
+          },
+          {
+            "from": "sample",
+            "port": "mean",
+            "reason": "利用可能長の平均に基づく制約仮定",
+            "constraint": "length"
+          }
+        ]
+      },
+      "conservative": {
+        "function": "decision",
+        "version": "0.1.0",
+        "input": {
+          "schema_version": "0.1.0",
+          "purpose": "所要長を制限して工程案を比較",
+          "source": "J6 industry / options、available",
+          "assumptions": "評価点1と長さ1mを等配点と仮定",
+          "uncertainty": "平均の下側端点と点推定は感度比較用",
+          "model": {
+            "domain": "choices",
+            "variables": [
+              {
+                "id": "score",
+                "meaning": "工程評価点",
+                "unit": "pt",
+                "lower": null,
+                "upper": null
+              },
+              {
+                "id": "length",
+                "meaning": "所要長",
+                "unit": "m",
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "objectives": [
+              {
+                "id": "quality",
+                "unit": "pt",
+                "sense": "max",
+                "linear": [
+                  1,
+                  0
+                ],
+                "scale": 1,
+                "reason": "架空例で評価点1と長さ1mを等配点とする",
+                "weight": 1
+              },
+              {
+                "id": "usage",
+                "unit": "m",
+                "sense": "min",
+                "linear": [
+                  0,
+                  1
+                ],
+                "scale": 1,
+                "reason": "架空例で評価点1と長さ1mを等配点とする",
+                "weight": 1
+              }
+            ],
+            "constraints": [
+              {
+                "id": "length",
+                "coefficients": [
+                  0,
+                  1
+                ],
+                "relation": "le",
+                "unit": "m",
+                "source": "J6 industry / available",
+                "resource": "capacity"
+              }
+            ]
+          }
+        },
+        "transfers": [
+          {
+            "from": "features",
+            "port": "choices",
+            "reason": "工程別の原単位の実測形式を維持"
+          },
+          {
+            "from": "sample",
+            "port": "low",
+            "reason": "利用可能長の平均に基づく制約仮定",
+            "constraint": "length"
+          }
+        ]
+      }
+    },
+    "max_calls": 4,
+    "source": {
+      "repository": "fixture/industry",
+      "revision": "v1",
+      "locator": "models/integration/industry.json#/raw",
+      "basis": "simulated"
+    }
+  },
+  "raw": {
+    "options": [
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        8,
+        10
+      ]
+    ],
+    "available": [
+      8,
+      9,
+      10,
+      null,
+      11,
+      12
+    ]
+  },
+  "mapping": {
+    "features": "options の列は工程評価点と所要長",
+    "sample": "available は長さの反復測定、null は欠測",
+    "nominal": "全工程案に平均長を適用",
+    "conservative": "同じ工程案に平均の信頼区間の下端を適用"
+  }
+}
