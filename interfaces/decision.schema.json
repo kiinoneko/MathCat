@@ -3,13 +3,20 @@
   "title":"MathCat decision v0.1.0",
   "type":"object","additionalProperties":false,
   "required":["schema_version","purpose","source","assumptions","uncertainty"],
-  "anyOf":[{"required":["model"]}],
+  "oneOf":[{"required":["model"]},{"required":["allocation"]}],
   "properties":{
     "schema_version":{"const":"0.1.0"},
     "purpose":{"$ref":"#/$defs/text"},
     "source":{"$ref":"#/$defs/text"},
     "assumptions":{"$ref":"#/$defs/text"},
     "uncertainty":{"$ref":"#/$defs/text"},
+    "allocation":{
+      "type":"object","additionalProperties":false,"required":["source","sink","unit","network"],
+      "properties":{
+        "source":{"$ref":"#/$defs/key"},"sink":{"$ref":"#/$defs/key"},
+        "unit":{"$ref":"#/$defs/text"},"network":{"type":"object"}
+      }
+    },
     "model":{"$ref":"#/$defs/model"}
   },
   "$defs":{
