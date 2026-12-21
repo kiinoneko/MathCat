@@ -11,3 +11,12 @@
 - 修正前に test_chain が失敗し、修正後に25試験が合格した。CPython 3.12.16 と requirements-visual.txt の依存版を使用。
 - 再現コマンドは `PYTHONPATH=tests python3 -B -m unittest -v test_exchange_methods test_differential test_integration_exchange test_integration_regression test_pipeline_engine`。
 - [検査コード](../tests/test_exchange_methods.py)と[変更箇所](../implementations/pipeline/control.py)の照合値は最終検証目録に記録する。規格の再利用と時間比較は別工程とする。
+
+## 工程2　同じ依頼内の規格検査を選択的に再利用
+
+2026-12-22 JST。Python のローカル交換に限り、呼出し側が明示して規格検査を再利用できる。無指定時と個別の pack / serve / check は従来の検査を行う。局所変数を内部処理に渡し、終了・例外の双方で消去する。関数の差替え、スレッド間の共有、常駐の状態を要しない。JSON からは選択できない。
+
+- 8工程の依頼で規格検査68回から7回、個別データ検査68回、演算8回。既存の呼出しとの応答・証跡の一致を確認した。
+- 3スレッドの6依頼で一つを中断し、他の処理、同一スレッドでの再試行、全状態の解放を確認。規格の同サイズ・同時刻更新、読取失敗、破損、復旧、対象外、形式制約、部分失敗も点検した。
+- 変更前の登録検証37件について全対象のハッシュを照合後、変更した共通実装の参照だけを更新し再検証の経緯を追記した。知識、証明、数学の計算実装、JSON 形式は変更していない。
+- `PYTHONPATH=tests python3 -B -m unittest -v test_schema_reuse test_service test_registry test_integration_operations` の23件が合格。登録39件、表示・索引・機能目録・経路CLIの出力例を照合した。

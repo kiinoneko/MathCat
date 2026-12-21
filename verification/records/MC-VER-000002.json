@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "内積展開、消去と符号、特性式・重根の核を点検。 実対称固有値分解・条件数の導出と適用条件を確認。 一般実正方行列の複素固有対と分解の導出と適用条件を確認。",
   "source_check": "SymPy 1.14.0 Matrix API Matrix.dot, norm, det, eigenvects, LUsolve（配布版参照、歴史的原著未確認）",
-  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 三次対称行列の既知固有値、残差、条件数、非対称拒否。 第004号 実回転と伸縮を合わせた三次の複素分解を再構成。Jordanブロックの逆抑止を確認。 追加のJSON入力分岐をテスト。",
+  "implementation_check": "既知解7系、長方形積、重根・虚根、特異系拒否。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で分断された数式を証明・実装と照合して復元。回帰検査と記号のまとまりを確認。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 三次対称行列の既知固有値、残差、条件数、非対称拒否。 第004号 実回転と伸縮を合わせた三次の複素分解を再構成。Jordanブロックの逆抑止を確認。 追加のJSON入力分岐をテスト。 第006号（2026-12-22）共通検査処理の更新に伴う再検証。従前の記録は e2bffdbe、方法と範囲は verification/catalog-006.json を参照。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -27,7 +27,7 @@
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/linear.py": "dfe937e41278f41211cf4577cae1cd196e43c9f61d47ac0808cf1c3700faed90",
-    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/service.py": "f92a252589b7a1ef420da546af9e31f019f55785a299c1434a2fb3fadedb2b80",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
     "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",

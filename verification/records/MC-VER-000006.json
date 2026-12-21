@@ -8,7 +8,7 @@
   "independent_review": false,
   "proof_check": "活性行の階数増加、凸性の等価条件、固有方向の収縮を確認。 線形計画・整数計画・混合整数計画の導出と適用条件を確認。 箱制約への射影勾配降下の導出と適用条件を確認。 有限候補の多目的選択とパレート判定の導出と適用条件を確認。",
   "source_check": "SciPy 1.17.0 optimize.linprog 目的・不等式制約・上下限の標準形。二次目的については内部導出を参照。（配布版参照、歴史的原著未確認）",
-  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 連続・混合・整数の上限問題、感度、実行不能と非有界を確認。 第004号 上限停止と勾配非零の境界最適点。 第004号 非凸な候補、同点、重み0の拒否。 追加のJSON入力分岐をテスト。",
+  "implementation_check": "交点最適解・実行不能・半正定値と反復停止を検査。1次元の過大幅検査で見つけた問題は絶対行和の直接計算で修正。 第002号の共通ファイル更新時にも全件回帰検査。差分と検査結果はoperations/progress.md参照。 第003号で文献を追加し、実装ありの全件を回帰検査。規格の分岐・表示と手法の対応を点検。 第004号 連続・混合・整数の上限問題、感度、実行不能と非有界を確認。 第004号 上限停止と勾配非零の境界最適点。 第004号 非凸な候補、同点、重み0の拒否。 追加のJSON入力分岐をテスト。 第006号（2026-12-22）共通検査処理の更新に伴う再検証。従前の記録は e2bffdbe、方法と範囲は verification/catalog-006.json を参照。",
   "commands": [
     "python -m unittest discover -s tests -v",
     "python -m implementations.registry",
@@ -27,7 +27,7 @@
     "implementations/dependencies.md": "7ad439430a7179131114bcf61568118aa4ea8b7ad519410434c61f4fb96eb062",
     "implementations/exact.py": "7e931514dfb3cb89f52f40893540288cb173555e5abcac9ca7dcfaa062799089",
     "implementations/optimization.py": "191f2addbec191a5ea0e73b2f528b017278b7955dff803e47120baab5f9f830e",
-    "implementations/service.py": "e9d9c970a5109de2389208fbf815c2d0d6c31667e5001ba6fa8c2bc9e025b929",
+    "implementations/service.py": "f92a252589b7a1ef420da546af9e31f019f55785a299c1434a2fb3fadedb2b80",
     "interfaces/extended.md": "a39898ee6c21a9827615f8983d5aaa577fcc698f4910578759c86b4cbdc73c33",
     "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
     "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",

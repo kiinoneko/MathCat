@@ -11,9 +11,27 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def validate_schema(value, schema_path):
-    schema = read(schema_path)
-    Draft202012Validator.check_schema(schema)
+# Only these local, self-contained schemas are eligible within one exchange.
+_EXCHANGE_SCHEMAS = frozenset(ROOT / name for name in (
+    "interfaces/exchange.schema.json", "interfaces/integration.schema.json",
+    "interfaces/integration-result.schema.json", "interfaces/request.schema.json",
+    "interfaces/response.schema.json", "governance/knowledge.schema.json",
+    "verification/record.schema.json",
+))
+
+
+def validate_schema(value, schema_path, *, _checked=None):
+    if _checked is None or schema_path not in _EXCHANGE_SCHEMAS:
+        schema = read(schema_path)
+        Draft202012Validator.check_schema(schema)
+    else:
+        # Evict before I/O. Only a successful schema check can restore this entry.
+        previous = _checked.pop(schema_path, None)
+        raw = schema_path.read_bytes()
+        schema = json.loads(raw.decode("utf-8"))
+        if previous != raw:
+            Draft202012Validator.check_schema(schema)
+        _checked[schema_path] = raw
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(value)
 
 
@@ -26,8 +44,8 @@ def local_path(root, name):
     return path
 
 
-def validate_record(record, root=ROOT):
-    validate_schema(record, root / "governance/knowledge.schema.json")
+def validate_record(record, root=ROOT, *, _checked=None):
+    validate_schema(record, root / "governance/knowledge.schema.json", _checked=_checked)
     if record["verification"]["status"] == "candidate":
         raise ValueError("candidate belongs in inbox")
     tax = read(root / "taxonomy/msc2020-crosswalk.json")
@@ -55,7 +73,7 @@ def validate_record(record, root=ROOT):
     if record["verification"]["status"] == "verified":
         path = local_path(root, record["verification"]["record"])
         audit = read(path)
-        validate_schema(audit, root / "verification/record.schema.json")
+        validate_schema(audit, root / "verification/record.schema.json", _checked=_checked)
         if audit["result"] != "pass" or record["id"] not in audit["target_ids"]:
             raise ValueError("verification does not cover record")
         required = {f"knowledge/records/{record['id']}.json", record["proof"]["path"]}

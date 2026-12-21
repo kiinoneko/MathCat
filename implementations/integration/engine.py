@@ -65,9 +65,9 @@ def resolve(step, functions):
     return meta
 
 
-def invoke(name, data, meta):
+def invoke(name, data, meta, *, _checked=None):
     plan_limits(data)
-    validate_schema(data,ROOT/meta["input"])
+    validate_schema(data,ROOT/meta["input"], _checked=_checked)
     if name.startswith("method."):
         if name != "method."+data["method"]:
             raise ValueError("method identity mismatch")
@@ -79,13 +79,13 @@ def invoke(name, data, meta):
                     any(type(v) not in (int,float) for v in row) for row in matrix)):
                 raise ValueError("numeric transition matrix required")
         operation_limits(data["method"],data["data"])
-        result = service.handle(data)
+        result = service.handle(data, _checked=_checked)
         if result["status"] != "ok":
             raise ValueError(result["errors"][0]["message"])
     else:
         result = HANDLERS[name](data)
     if meta["output"]:
-        validate_schema(result,ROOT/meta["output"])
+        validate_schema(result,ROOT/meta["output"], _checked=_checked)
     # Normalize tuples and JSON object keys before any inter-step transfer.
     result = json.loads(json.dumps(result,allow_nan=False))
     status = "ok"
@@ -96,9 +96,9 @@ def invoke(name, data, meta):
     return status,result
 
 
-def run(job):
+def run(job, *, _checked=None):
     plan_limits(job)
-    validate_schema(job, ROOT/"interfaces/integration.schema.json")
+    validate_schema(job, ROOT/"interfaces/integration.schema.json", _checked=_checked)
     steps = job["steps"]
     functions = read(PATH)["functions"]
     metadata = {k:resolve(step,functions) for k,step in steps.items()}
@@ -143,7 +143,7 @@ def run(job):
                 continue
             calls += 1
             rec["called"] = True
-            status,value = invoke(name,data,meta)
+            status,value = invoke(name,data,meta, _checked=_checked)
             if len(json.dumps(value,ensure_ascii=False).encode()) > 8*MAX_BYTES:
                 raise ValueError("step result exceeds byte limit")
             rec.update(status=status,result=value,result_sha256=digest(value))
@@ -160,5 +160,5 @@ def run(job):
     result = dict(schema_version=VERSION,id=job["id"],purpose=job["purpose"],status=status,
                   source=deepcopy(job["source"]),request_sha256=digest(job),environment=environment(),
                   order=order,calls=calls,steps=records,empirical_status="not_tested")
-    validate_schema(result,ROOT/"interfaces/integration-result.schema.json")
+    validate_schema(result,ROOT/"interfaces/integration-result.schema.json", _checked=_checked)
     return result

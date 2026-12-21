@@ -65,33 +65,33 @@ def envelope(request=None):
     }
 
 
-def error(response, status, message):
+def error(response, status, message, *, _checked=None):
     response.update(status=status, result=None, errors=[{"code": status, "message": message}])
-    validate_schema(response, ROOT / "interfaces/response.schema.json")
+    validate_schema(response, ROOT / "interfaces/response.schema.json", _checked=_checked)
     return response
 
 
-def handle(request):
+def handle(request, *, _checked=None):
     response = envelope(request)
     try:
-        validate_schema(request, ROOT / "interfaces/request.schema.json")
+        validate_schema(request, ROOT / "interfaces/request.schema.json", _checked=_checked)
     except ValidationError as exc:
-        return error(response, "invalid_input", exc.message)
+        return error(response, "invalid_input", exc.message, _checked=_checked)
     if request["method"] not in METHODS:
-        return error(response, "unsupported_method", "手法が実装されていません")
+        return error(response, "unsupported_method", "手法が実装されていません", _checked=_checked)
     identifier, function, alternatives = METHODS[request["method"]]
     try:
         record = read(ROOT / f"knowledge/records/{identifier}.json")
         if record["verification"]["status"] != "verified":
             raise ValueError("提供停止中の知識")
-        validate_record(record)
+        validate_record(record, _checked=_checked)
     except (OSError, ValueError, KeyError, ValidationError) as exc:
-        return error(response, "verification_failed", str(exc))
+        return error(response, "verification_failed", str(exc), _checked=_checked)
     try:
         result = function(**request["data"])
         json.dumps(result, allow_nan=False)
     except (TypeError, ValueError, ArithmeticError) as exc:
-        return error(response, "invalid_input", str(exc))
+        return error(response, "invalid_input", str(exc), _checked=_checked)
     precision = record["implementation"]["method"]
     if function in (dijkstra, cauchy_schwarz, quadratic_potential):
         precision = "入力のint/float値を有理数として厳密計算。"
@@ -104,7 +104,7 @@ def handle(request):
                      "依頼元contextは申告であり、実証的妥当性・因果関係は検証していない。"],
         limitations=record["limitations"], alternatives=alternatives,
     )
-    validate_schema(response, ROOT / "interfaces/response.schema.json")
+    validate_schema(response, ROOT / "interfaces/response.schema.json", _checked=_checked)
     return response
 
 
