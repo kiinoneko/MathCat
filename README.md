@@ -14,6 +14,14 @@
 
 **第005号の作業ブランチ**　[複合モデル登録](governance/composite-model.md)・[数理機能の接続](interfaces/pipeline.md)・[静的概念地形](models/static-terrain.md)・[動的概念地形](models/dynamic-terrain.md)・[多次元属性分析](models/attribute-analysis.md)・[分布と地形の可視化](models/visualization.md)・[ネットワーク複合分析](models/network/README.md)・[統計と不確実性の評価](models/uncertainty/README.md)・[多目的最適化と資源配分](models/decision/README.md)を利用できます。[進捗と適用範囲](operations/progress-005.md)も確認してください。
 
+## 第006号　外部接続と規格検査
+
+合成関数の微分を交換経由で利用できるよう、次数検査の対象を局所展開に限定した。直接実行と交換の両方で登録例を照合する。同期処理の1依頼内で規格検査の再利用を選択できる。既定は無効。入力・応答の検査は毎回実行する。
+
+[利用例と適用条件](interfaces/exchange.md) ・ [進捗と再現手順](operations/progress-006.md) ・ [検証目録](verification/catalog-006.json)
+
+第005-J号の目録と再生プログラムは当時の保存版に対応する。第006号では `python -m verification.replay_006` で更新分を含む検証と4分野の再生を行う。第005-J号の保存版を再検査する場合は基準コミット e2bffdbe を使用する。
+
 ## 統合利用
 
 [利用ガイド](interfaces/integration.md)・[機能目録](interfaces/capabilities.json)・[外部交換仕様](interfaces/exchange.md)・[架空の4分野で試す](models/integration/README.md)・[統合検証目録](verification/catalog-005-J.json)
@@ -24,7 +32,7 @@ Python 3.11 / 3.12 と requirements-visual.txt の環境で、目的から利用
 python -m implementations.integration --guide 配分
 python -m implementations.integration --search 経路
 python -m implementations.integration.catalog --check
-python -m verification.replay_005_J
+python -m verification.replay_006
 ```
 
 ## 数学の手法を探す

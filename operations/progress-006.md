@@ -20,3 +20,32 @@
 - 3スレッドの6依頼で一つを中断し、他の処理、同一スレッドでの再試行、全状態の解放を確認。規格の同サイズ・同時刻更新、読取失敗、破損、復旧、対象外、形式制約、部分失敗も点検した。
 - 変更前の登録検証37件について全対象のハッシュを照合後、変更した共通実装の参照だけを更新し再検証の経緯を追記した。知識、証明、数学の計算実装、JSON 形式は変更していない。
 - `PYTHONPATH=tests python3 -B -m unittest -v test_schema_reuse test_service test_registry test_integration_operations` の23件が合格。登録39件、表示・索引・機能目録・経路CLIの出力例を照合した。
+
+## 工程3　回帰試験と処理時間の比較
+
+2026-12-22 JST。既存403件と新規14件の計417件が合格した。所要141.705秒。追加した試験は微分と交換4件、規格検査の再利用と分離10件。各工程の部分試験はこの合計に加算しない。
+
+[計測処理](../verification/benchmark_006.py)では同じ修正版の同じ依頼を使い、各条件で通常と再利用の実行順を交互に入れ替えた。3条件の順列を一度ずつ使い、各6組、計36回の実行を行った。全18組で依頼・応答・確認結果が一致し、実行回数が計画通りで、実時間・CPU時間ともに再利用側が短かった。
+
+| 公開例に基づく条件 | 通常の実時間 | 再利用の実時間 | 実時間短縮率 | 通常のCPU時間 | 再利用のCPU時間 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 合成関数の微分1件 | 288.60 ms | 155.77 ms | 46.02% | 287.09 ms | 154.23 ms |
+| 二次ポテンシャル8件 | 1618.50 ms | 196.87 ms | 87.84% | 1616.39 ms | 195.34 ms |
+| 最短経路と二次ポテンシャル各4件 | 1610.52 ms | 206.89 ms | 87.15% | 1608.11 ms | 205.23 ms |
+
+時刻と各試行のナノ秒値は[計測記録](../verification/benchmark-006.json)を参照。表の時間は各方式の中央値。短縮率は1から再利用側の中央値を通常側の中央値で割った値を引いたもの。起動・入力作成・結果の比較を除き、依頼生成から確認までを同一プロセス内で計測した。計測用の作業領域には Git 履歴を含めていない。依存版は requirements-visual.txt に従った。環境や処理内容で差が変わるため、費用、電力、実運用での短縮率は推定しない。
+
+### 再現手順
+
+リポジトリ直下で依存版を合わせて実行する。保存結果の照合に処理時間の再計測は必要ない。再計測する場合のみ `python3 -B -m verification.benchmark_006` を別の出力先で実行する。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
+python3 -B -m unittest discover -s tests -v
+python3 -B -m implementations.registry
+python3 -B -m implementations.render --check
+python3 -B -m implementations.catalog --check
+python3 -B -m implementations.integration.catalog --check
+python3 -B -m implementations.service < interfaces/examples/dijkstra.request.json
+python3 -B -m verification.replay_006
+```

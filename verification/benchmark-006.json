@@ -1,0 +1,302 @@
+{
+  "start_utc": "2026-12-21T21:36:44.298686+00:00",
+  "end_utc": "2026-12-21T21:37:09.152838+00:00",
+  "trials": [
+    {
+      "pair": 1,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 340247226,
+      "cpu_ns": 338274950
+    },
+    {
+      "pair": 1,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1650558785,
+      "cpu_ns": 1648656316
+    },
+    {
+      "pair": 1,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1784262053,
+      "cpu_ns": 1780201960
+    },
+    {
+      "pair": 1,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 145145587,
+      "cpu_ns": 143184946
+    },
+    {
+      "pair": 1,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 191643229,
+      "cpu_ns": 190234909
+    },
+    {
+      "pair": 1,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 181547504,
+      "cpu_ns": 180101751
+    },
+    {
+      "pair": 2,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 170448606,
+      "cpu_ns": 167387175
+    },
+    {
+      "pair": 2,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 202530103,
+      "cpu_ns": 200835245
+    },
+    {
+      "pair": 2,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 186647097,
+      "cpu_ns": 184986299
+    },
+    {
+      "pair": 2,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 275456231,
+      "cpu_ns": 273750508
+    },
+    {
+      "pair": 2,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1613757588,
+      "cpu_ns": 1611217952
+    },
+    {
+      "pair": 2,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1612628269,
+      "cpu_ns": 1610980693
+    },
+    {
+      "pair": 3,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1624371782,
+      "cpu_ns": 1621805724
+    },
+    {
+      "pair": 3,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 283999753,
+      "cpu_ns": 282487931
+    },
+    {
+      "pair": 3,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1607281209,
+      "cpu_ns": 1604992841
+    },
+    {
+      "pair": 3,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 202097759,
+      "cpu_ns": 200437722
+    },
+    {
+      "pair": 3,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 157101730,
+      "cpu_ns": 155429219
+    },
+    {
+      "pair": 3,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 222395336,
+      "cpu_ns": 219709467
+    },
+    {
+      "pair": 4,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 221039529,
+      "cpu_ns": 219674795
+    },
+    {
+      "pair": 4,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 211258943,
+      "cpu_ns": 209626333
+    },
+    {
+      "pair": 4,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 154441243,
+      "cpu_ns": 153032467
+    },
+    {
+      "pair": 4,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1671637015,
+      "cpu_ns": 1669917755
+    },
+    {
+      "pair": 4,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1761946853,
+      "cpu_ns": 1760299536
+    },
+    {
+      "pair": 4,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 293192563,
+      "cpu_ns": 291688705
+    },
+    {
+      "pair": 5,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1604955644,
+      "cpu_ns": 1599448826
+    },
+    {
+      "pair": 5,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 261614234,
+      "cpu_ns": 260273327
+    },
+    {
+      "pair": 5,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1610829910,
+      "cpu_ns": 1609122916
+    },
+    {
+      "pair": 5,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 180793363,
+      "cpu_ns": 179173232
+    },
+    {
+      "pair": 5,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 158982552,
+      "cpu_ns": 157651065
+    },
+    {
+      "pair": 5,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 225170887,
+      "cpu_ns": 223777829
+    },
+    {
+      "pair": 6,
+      "reuse": true,
+      "profile": "mixed",
+      "elapsed_ns": 230563139,
+      "cpu_ns": 229249942
+    },
+    {
+      "pair": 6,
+      "reuse": true,
+      "profile": "batch",
+      "elapsed_ns": 181983307,
+      "cpu_ns": 180602630
+    },
+    {
+      "pair": 6,
+      "reuse": true,
+      "profile": "chain",
+      "elapsed_ns": 135243529,
+      "cpu_ns": 133717077
+    },
+    {
+      "pair": 6,
+      "reuse": false,
+      "profile": "mixed",
+      "elapsed_ns": 1603048167,
+      "cpu_ns": 1601412149
+    },
+    {
+      "pair": 6,
+      "reuse": false,
+      "profile": "batch",
+      "elapsed_ns": 1569622523,
+      "cpu_ns": 1568075270
+    },
+    {
+      "pair": 6,
+      "reuse": false,
+      "profile": "chain",
+      "elapsed_ns": 313917816,
+      "cpu_ns": 312525683
+    }
+  ],
+  "summary": {
+    "chain": {
+      "elapsed_ns": {
+        "plain": 288596158.0,
+        "reuse": 155771486.5,
+        "reduction": 0.46024407400461653,
+        "faster_pairs": 6
+      },
+      "cpu_ns": {
+        "plain": 287088318.0,
+        "reuse": 154230843.0,
+        "reduction": 0.46277562223900726,
+        "faster_pairs": 6
+      }
+    },
+    "batch": {
+      "elapsed_ns": {
+        "plain": 1618500025.5,
+        "reuse": 196870494.0,
+        "reduction": 0.8783623781907688,
+        "faster_pairs": 6
+      },
+      "cpu_ns": {
+        "plain": 1616393208.5,
+        "reuse": 195336315.5,
+        "reduction": 0.8791529718927299,
+        "faster_pairs": 6
+      }
+    },
+    "mixed": {
+      "elapsed_ns": {
+        "plain": 1610519398.5,
+        "reuse": 206894523.0,
+        "reduction": 0.8715355287289948,
+        "faster_pairs": 6
+      },
+      "cpu_ns": {
+        "plain": 1608105396.5,
+        "reuse": 205230789.0,
+        "reduction": 0.8723772773559,
+        "faster_pairs": 6
+      }
+    }
+  }
+}
