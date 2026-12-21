@@ -45,7 +45,8 @@ def argument_limits(value):
 def operation_limits(method, data):
     if data.get("steps", 0) > 100 or data.get("n", 0) > 100000:
         raise ValueError("operation budget exceeded")
-    if method == "differential" and data["order"] > 16:
+    # Only local expansions have an order. The chain form forbids that key.
+    if method == "differential" and data.get("op") == "local" and data["order"] > 16:
         raise ValueError("derivative order limit exceeded")
     if method == "markov":
         # Bound rational growth before exact powering of fractional stochastic rows.
