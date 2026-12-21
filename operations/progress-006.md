@@ -49,3 +49,14 @@ python3 -B -m implementations.integration.catalog --check
 python3 -B -m implementations.service < interfaces/examples/dijkstra.request.json
 python3 -B -m verification.replay_006
 ```
+
+## 工程4　4分野の出力と検証記録の照合
+
+2026-12-22 JST。科学・産業・公共・交通の公開例を通常の個別操作と検査再利用ありの一括操作で実行した。全4分野で応答全体が一致し、受領結果は成功。第005-J号の保存値に対し、JSON 4件、CSV 4件、PNG 2件の全10件で SHA-256 が一致した。描画環境で差が出る場合は rendering_differences に記録されるため、画像の一致は別途確認する。
+
+[検証目録](../verification/catalog-006.json)の63ファイルを第005-J号の93ファイルに重ね、重複を除いた139ファイルと知識39件を照合した。変更前の目録と実行記録は元の版に残してある。検証目録自身を照合するには配布元の Git 履歴も確認する。
+
+### 引継ぎ
+
+- 第006号はローカルの CPython 3.12.16 で検証した。以後の再開時は基準版、対象ブランチの先頭、未反映の差分、CIの実行対象を照合する。過去の試験結果を新たなCIの結果として扱わない。
+- 既存の個別操作は引き続き利用できる。検査の再利用は明示的に選ぶ場合だけ有効。運用範囲の拡大は[継続課題 MC-ISSUE-041](issues.md)の確認後に判断する。独立審査、他のシステムでの採用、現実の実証は未実施。

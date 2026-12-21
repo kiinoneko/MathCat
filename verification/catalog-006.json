@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-22",
+  "branch": "directive-006",
+  "base_sha": "e2bffdbe270f5ed60d0cab2572a310fc7babb9e5",
+  "scope": "Local synchronous exchange. Differential input forms, all 23 callable methods, request-local schema validation and four public examples.",
+  "independent_review": false,
+  "formal_proof": false,
+  "empirical_status": "not_tested",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "contourpy": "1.3.3",
+      "jsonschema": "4.26.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "MPLBACKEND": "Agg"
+    }
+  },
+  "baseline_failure": {
+    "record": "MC-KN-000023",
+    "test": "test_exchange_methods.ExchangeMethods.test_chain",
+    "direct": "ok",
+    "exchange": "failed",
+    "error": "KeyError: 'order'"
+  },
+  "tests": {
+    "run": 417,
+    "prior": 403,
+    "added": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 141.705,
+    "focused_subsets": {
+      "methods_and_limits": 25,
+      "reuse_and_registry": 23
+    }
+  },
+  "checks": {
+    "registered_knowledge": 39,
+    "registered_methods": 23,
+    "unchanged_wire_version": "0.1.0",
+    "updated_record_pins": 37,
+    "render": "ok",
+    "catalog": "ok",
+    "integration_catalog": "ok",
+    "route_example": "matched",
+    "eight_step_case": {
+      "calls": 8,
+      "instance_checks_per_mode": 68,
+      "schema_checks_plain": 68,
+      "schema_checks_reuse": 7
+    },
+    "concurrency": {
+      "threads": 3,
+      "requests": 6,
+      "deliberate_interruptions": 1,
+      "distinct_states": 6,
+      "cleared_states": 6
+    }
+  },
+  "benchmark": {
+    "file": "verification/benchmark-006.json",
+    "pairs": 18,
+    "matching_pairs": 18,
+    "mode": "same code with reuse off/on, single process, no Git metadata"
+  },
+  "commands": [
+    "export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg",
+    "python3 -B -m unittest discover -s tests -v",
+    "python3 -B -m implementations.registry",
+    "python3 -B -m implementations.render --check",
+    "python3 -B -m implementations.catalog --check",
+    "python3 -B -m implementations.integration.catalog --check",
+    "python3 -B -m implementations.service < interfaces/examples/dijkstra.request.json",
+    "python3 -B -m verification.replay_006",
+    "python3 -B -m verification.benchmark_006"
+  ],
+  "limitations": [
+    "Local CPython 3.12 only. No independent review or external deployment.",
+    "No evidence about asynchronous work, multiple processes, sustained load, peak memory, energy or monetary cost."
+  ],
+  "hash_scope": "Changed files relative to base, excluding this manifest, plus the previous manifest, replay module, seven local schemas and dependency lists. Overlays the 005-J sha256 map for this revision only.",
+  "sha256": {
+    "README.md": "c6c12a63a0d22ec2b8b636363bcb752fa8d62ce680f5c5534763f7d15cec01ed",
+    "governance/knowledge.schema.json": "1839bcd7556c5a70ff0d7a2af7747a0720725d14c847fc0900cf5b16ae6b8a12",
+    "implementations/integration/adapter.py": "bcec82a37a8bcba7fbae151b3e9338ca7d1a986762215132f90bc42dfa39db32",
+    "implementations/integration/engine.py": "2140799ad73b0356102f294d485267bda379e6b6dc7e1ffbf87871be157dcb0b",
+    "implementations/pipeline/control.py": "4be09798dcdc8bc875bd26c4aeebffe16c6ba5502bb8cb72d41793ecc9e517a6",
+    "implementations/registry.py": "86d4f5d06694595bba00b631d148c77db3183edc7a406627cb30855ebc9daad0",
+    "implementations/service.py": "f92a252589b7a1ef420da546af9e31f019f55785a299c1434a2fb3fadedb2b80",
+    "interfaces/exchange.md": "95a0d2a96bfdd3d14163d85571d78926b66b0853e384350216519f7b486185bf",
+    "interfaces/exchange.schema.json": "2c9d3e94310075e4b04a10774bd74d8a478e7f8d3e8e8424e3d05a3becefc492",
+    "interfaces/integration-result.schema.json": "ba5cd32ecb974af81c6152b521ca89a0e27f9d9cf65844b09a80cc3f894e6ec0",
+    "interfaces/integration.schema.json": "1e16f2a83dcfb39d1fd3e98aaadd0f39bfd7345b98a2bb0ab6c58d69ba5307a4",
+    "interfaces/request.schema.json": "d8c28b12c7a0e30cad27aec02f2eccf1c735811592d022ade79e9150afea4721",
+    "interfaces/response.schema.json": "36ac92af1fbd5507df9eab2377509812b8eb39df2a84107a5abac39263d69295",
+    "operations/handover-006.md": "3acb64d9ec086e3ee68afe04eeb764eecf952352d20ca82ea408640c2c0480cb",
+    "operations/issues.md": "4cdb39c86c06d47d15772a005e8fb998d3a219ba069ab904078ed1cca1afb766",
+    "operations/progress-006.md": "5ceadf47852a163f98434fac529f118a319f43c5fddfc8b4ce2aabc42a4af8b2",
+    "requirements-dev.txt": "1fc65316ecb37b883ce80c86921640888c22de20427a8fb68fb316c93714aaef",
+    "requirements-visual.txt": "2cddff4b2b644162e54e2eff94a456c0e6ffb94ae5f65a8e42ef42cf2f4e6ca4",
+    "tests/test_exchange_methods.py": "bb3071cd3359e2b64742d11c8dc82e51dce8193d2824bb049caae2614af88add",
+    "tests/test_schema_reuse.py": "1d87adcc7fb79744f9bd93af6ba97efd7d936e074cee649a029f6f48c3c88262",
+    "verification/benchmark-006.json": "673fe3ff672c5187ff9f83650794c228b4b1193f3decf932d4e2013589377bac",
+    "verification/benchmark_006.py": "4ebabccd7c7ee73271490552d0ed8e25272f42e7bfb6fc0a6be1f16842d332ec",
+    "verification/catalog-005-J.json": "95af4cb3dbb3c5327e0d2424f7a48a7b6b6dd5d74d9f63e855389afa547aa680",
+    "verification/record.schema.json": "599d8c541cb6b4219a07319b0f780b82709f4a8f67e953ac687a9c271b3cfc28",
+    "verification/records/MC-VER-000001.json": "ce0278602ce5ef51e5d0c3bc9c6d9c19f4adedc6d7daac4cc8ee6ea8556a147e",
+    "verification/records/MC-VER-000002.json": "5acb2da67075aa9560bfdf9109736836c396d29f1888243caad17decbdec9c01",
+    "verification/records/MC-VER-000003.json": "7aa06d4c52fafc8ac77deda321ae135ed214f4698154e6d1026b76c2bd0b76ba",
+    "verification/records/MC-VER-000004.json": "2637275fdb46deb725dc12aaafe435fd7a9764cbcd8f25a63bba7a0c8c9d89e4",
+    "verification/records/MC-VER-000005.json": "00b90d08806b216c0f2742c73466a430d154db23177b2ab69ee4826ad6cdf736",
+    "verification/records/MC-VER-000006.json": "5dd25f3538486170e5df95689310ae163c4f6f913f50238ca9ed6b4b6b31c52c",
+    "verification/records/MC-VER-000007.json": "e07a473f9713f00b94c7ed5d60acbeafd8705f71340a21067d7c57ebc0c2d174",
+    "verification/records/MC-VER-000008.json": "1a2e27892bd59add06c8fa160492a14c5e2b13dbbfac109571aaef0c2369f63f",
+    "verification/records/MC-VER-000009.json": "f31fc142ae9ca6cffbf0882b2ce5150dedbbfb7721ec0d5126a1f4afceeb002b",
+    "verification/records/MC-VER-000010.json": "026e217613f44ba1932a28f4d818628e9856ee84864424716b62c3d20d5d810e",
+    "verification/records/MC-VER-000011.json": "28238820eddb5bbdc1c4c98ee539e3caaf4b9b6cdccfde359fbb6bb941801ee4",
+    "verification/records/MC-VER-000012.json": "3156cecbfdf73cc9c895a8929fcec3729b8643f89e717e0a4e1922271c3416c9",
+    "verification/records/MC-VER-000013.json": "21cf17f8b0662b31a6119c496603de264fc3ac3b33a32347f8299145748618c9",
+    "verification/records/MC-VER-000014.json": "0997b9253134f934db8e863673f78a9e4dde18c3386c932758c9e4062a068183",
+    "verification/records/MC-VER-000015.json": "95c97f829fd8c3d9c381ee117f7f18e5b1c8680fd9ecc93a068f3520ad03f5c9",
+    "verification/records/MC-VER-000016.json": "ed00acaa5fde04b1eac2e3195c8b67dd270bb160a3ec11112ac37434c8de705a",
+    "verification/records/MC-VER-000017.json": "58df9ba845b38e9a474e6d8eb11a1c4e8a6f7bc1376487d99bf6c321fecda2d2",
+    "verification/records/MC-VER-000018.json": "dfb82aa304174df36b4a5de28f1a09c7307225f545b288043de9b147025a6cb8",
+    "verification/records/MC-VER-000019.json": "2282fd72ff8b98a6f77365ebfbe0d4e95fee1d03368d17639101d8fe45ae4d24",
+    "verification/records/MC-VER-000020.json": "78546a0fb8e964d23e3169a2952f4d1764db30c7132883d6c404969e6018cfe1",
+    "verification/records/MC-VER-000021.json": "3b7c6a8f2e058bd758cf23b8dafb020a4e35925c3f647e953138cd06b76fa3f3",
+    "verification/records/MC-VER-000022.json": "ab3f9be597d6fb36a3da1026ed383a9805d026cb5ecd2a79e098ef9569abc2e7",
+    "verification/records/MC-VER-000023.json": "eaa9d3f1888b8b05c6e20dbe152c14349e6798d1ead6a035971a6652bb6f0e86",
+    "verification/records/MC-VER-000024.json": "3818c4e7f3a312f087204921640c27be7863662649c8c959c39d883b11e77e4b",
+    "verification/records/MC-VER-000025.json": "d4c9f273e1bce6e9a80946f79c2daa337749b2d7e0f129409638c759f31e472c",
+    "verification/records/MC-VER-000026.json": "4c7ff05772b417bfc06ebbac2ff182ec0952ec76e33cd4d7b931758ed580b9a5",
+    "verification/records/MC-VER-000027.json": "9a98f23e514df730de3b23183032e7ba95cf445d670aff35fa793b8f68198c93",
+    "verification/records/MC-VER-000028.json": "35b9905317b2a158dccea919a709917de79d64e45899d8bb8ffaff0b81dccf7e",
+    "verification/records/MC-VER-000029.json": "fa38624a856211ba70b377cec28e144062298168647bb26656b84be51e6e9c38",
+    "verification/records/MC-VER-000030.json": "947839fe35be23335c31aba6c51228f3200136a437e87dbf2d35f10826498c5a",
+    "verification/records/MC-VER-000031.json": "9580b320266aec255b6fa8bace30779c63c5dbb3443f3c42ac46e9ac2fc639e3",
+    "verification/records/MC-VER-000032.json": "25564f83eb9a99cabb8736fd83925858997f633dcded99df98b061becb914b30",
+    "verification/records/MC-VER-000033.json": "3550f23b22077f46924205471ebc133652c50a6317fce2a3aa290f0867bc7dbb",
+    "verification/records/MC-VER-000034.json": "ce21d30f0655b4d5432afdd8e324091d02caf942b36b88fb399804cd87865466",
+    "verification/records/MC-VER-000035.json": "b8d14b23816b4ee596f123b10ec483e5c4351cfc7c32c403a38d33c132e612a6",
+    "verification/records/MC-VER-000036.json": "dd1f01b0a5bfefa652458c4e35cd94fa1daf947430056fa25109719731b8ee43",
+    "verification/records/MC-VER-000037.json": "1010ec6e7917ec79a7bf05a27a8092bb819c820970686d6c1c53bac0cd9b9d78",
+    "verification/replay_005_J.py": "36056001e269bdd414dc11621077b2bff779c66f5a80c1f5a82999a7cb8d1dfe",
+    "verification/replay_006.py": "d06a95e8ea53113ad7fde18f2a94b2290e7a7f2adbbad3e98019bf94507ebda4"
+  },
+  "replay": {
+    "files": 139,
+    "records": 39,
+    "domains": [
+      "science",
+      "industry",
+      "public",
+      "transport"
+    ],
+    "outputs": {
+      "science.json": "37aecc0bf49cec7cf8973af170a3379925504f1214635d4e9ae12a24563cb583",
+      "science.csv": "89b437fe225f3f4d0ba5cb83c2f7e2bcc30a1fd8e7369b01211f537d34142f04",
+      "industry.json": "c6cd98e9e6911df19e4cfcac19e1bd3ddf7c7c1993da0eb783c3f406bb5ef5b7",
+      "industry.csv": "56d6bc5661b3a0821cae58323b07a4cf59665c46c1efae374290d67b1a3902bd",
+      "public.json": "6567dd5f00e2ab88d67b41efc775a1cbbb9af9a998ed2fedf745f107092538ed",
+      "public.csv": "4c1ae708d97600cf8a27c5f1c5bf786eb697cb2d76c8d13727aac0bf37b9f5a7",
+      "public.png": "647ef07c22f8d65412a3d2755e86ea525d4bb0620fd12bca0e877d6a8fc7fe49",
+      "transport.json": "9f135f4c53dac287c496648ed6bcee98042641e93548b3cf985cf716e882f1c5",
+      "transport.csv": "61d4735c0b3cd6aa3f06304aa87a96cd7bd65674a74d52ef73d6ffd0e929e08a",
+      "transport.png": "3f622099a425fa5a3acc653ec0bfc86692e5dadc1c771bfa36b5eece805925c5"
+    },
+    "rendering_differences": []
+  }
+}
